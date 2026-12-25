@@ -84,22 +84,22 @@
     table.data-table th:first-child { z-index: 6; background: var(--card-soft); text-align: left; }
     table.data-table tr.active-month-row td { background: var(--indigo-bg); }
     table.data-table tr.active-month-row td:first-child { background: var(--indigo-bg); }
-    .active-month-row { background: var(--indigo-bg); font-weight: 750; }
-    .monthly-card-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
-    .m-summary-card { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 11px; cursor: pointer; display: flex; flex-direction: column; gap: 7px; }
-    .m-summary-card.active-month-card { background: var(--indigo-bg); border-color: var(--indigo); }
-    .m-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
-    .m-card-month { font-size: 13px; font-weight: 850; color: var(--text); }
-    .m-card-nw-wrap { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
-    .m-card-nw-lbl { font-size: 10px; font-weight: 750; color: var(--text-dim); }
-    .m-card-nw-val { font-size: 12.5px; font-weight: 850; color: var(--blue); }
+    .monthly-card-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .m-summary-card { background: var(--card); border: 1.5px solid var(--border-strong); border-radius: 18px; padding: 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; }
+    .m-summary-card.active-month-card { background: var(--card); border-color: var(--indigo); }
+    .m-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .m-card-month { font-size: 16px; font-weight: 850; color: var(--text); }
+    .m-card-nw-wrap { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .m-card-nw-lbl { font-size: 12px; font-weight: 750; color: var(--text-dim); }
+    .m-card-nw-val { font-size: 17px; font-weight: 900; color: var(--blue); }
     .m-delta-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
     .m-delta-up { background: var(--green-bg); color: var(--green-dark); }
     .m-delta-down { background: var(--red-bg); color: var(--red-dark); }
-    .m-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 8px; }
-    .m-cell { display: flex; flex-direction: column; min-width: 0; }
-    .m-cell-lbl { font-size: 9.5px; font-weight: 750; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.2px; }
-    .m-cell-val { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 12px; }
+    .m-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .m-cell-lbl { font-size: 10.5px; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.4px; }
+    .m-cell-val { font-size: 15px; font-weight: 850; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .active-month-row { background: var(--indigo-bg); font-weight: 750; }
     .input, .select, .calc-input, .calc-symbol-input { width: 100%; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-family: var(--font); }
     .filter-grid, .policy-grid, .calc-total-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .chip { border: 1px solid var(--border); background: var(--card); color: var(--text-muted); border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 750; cursor: pointer; }
@@ -123,6 +123,19 @@
     .calc-total-card { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; border-radius: 20px; padding: 16px; }
     .calc-total-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 10px; }
 
+    .daily-banner { background: linear-gradient(135deg, #0284c7 0%, #4f46e5 55%, #7c3aed 100%); color: #fff; border-radius: 20px; padding: 15px 16px; box-shadow: var(--shadow-md); }
+    .daily-total-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .daily-total-amt { font-size: 26px; font-weight: 900; line-height: 1.05; }
+    .daily-meta-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .daily-pill { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.24); border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 800; color: #fff; }
+    .daily-simple-list { display: flex; flex-direction: column; gap: 6px; max-height: 52dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-top: 8px; }
+    .daily-simple-row { display: grid; grid-template-columns: 56px 1fr 90px; gap: 6px; align-items: center; }
+    .daily-date-tag { font-size: 11px; font-weight: 800; color: var(--text-muted); background: var(--card-soft); border: 1px solid var(--border); border-radius: 9px; padding: 7px 4px; text-align: center; }
+    .daily-simple-row.has-val .daily-date-tag { background: var(--indigo-bg); color: var(--indigo); border-color: transparent; }
+    .daily-row-inp { width: 100%; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 9px; padding: 7px 8px; font-size: 12.5px; font-family: var(--font); outline: none; }
+    .daily-row-inp:focus { border-color: var(--indigo); }
+    .daily-row-amt { text-align: right; font-weight: 800; }
+    .daily-chart-svg { width: 100%; height: 132px; display: block; margin-top: 8px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 6px; }
     .notes-banner { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: #fff; border-radius: 20px; padding: 14px 16px; }
     .sheet-toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
     .sheet-toolbar .btn-sm { flex: 1; font-size: 11px; padding: 6px 6px; }
@@ -144,14 +157,18 @@
     table.excel-grid td.active-cell { outline: 2px solid var(--blue); outline-offset: -2px; }
     .excel-cell-input { width: 100%; height: 100%; border: none; outline: none; background: transparent; color: var(--text); padding: 6px 8px; font-size: 12.5px; }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); z-index: 40; }
-    .nav-btn { border: none; background: transparent; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 2px; border-radius: 10px; font-size: 9.5px; font-weight: 700; cursor: pointer; }
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(8, 1fr); padding: 6px 2px calc(8px + env(safe-area-inset-bottom)); z-index: 40; }
+    .nav-btn { border: none; background: transparent; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 1px; border-radius: 10px; font-size: 8.5px; font-weight: 700; cursor: pointer; }
     .nav-btn.active { background: var(--indigo-bg); color: var(--indigo); font-weight: 850; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
     .modal-backdrop.open { display: flex; }
-    .modal-sheet { width: 100%; max-width: 460px; background: var(--card); border-radius: 22px 22px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); max-height: 86dvh; overflow-y: auto; }
-    .form-stack { display: flex; flex-direction: column; gap: 10px; }
-    .form-lbl { font-size: 11px; font-weight: 750; color: var(--text-muted); display: block; margin-bottom: 3px; }
+    .modal-sheet { width: 100%; max-width: 460px; background: var(--card); border-radius: 22px 22px 0 0; padding: 20px 18px calc(26px + env(safe-area-inset-bottom)); max-height: 90dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .modal-title { font-size: 17px; font-weight: 850; }
+    .form-stack { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+    .form-lbl { font-size: 12.5px; font-weight: 800; color: var(--text-muted); display: block; margin-bottom: 6px; }
+    .modal-sheet .input, .modal-sheet .select { padding: 12px 14px; font-size: 15.5px; border-radius: 12px; min-height: 46px; }
+    .modal-sheet .btn-sm { padding: 12px 14px; font-size: 14.5px; border-radius: 12px; min-height: 46px; }
+    .modal-head .btn-sm { min-height: 38px; padding: 6px 12px; }
     .empty-state { text-align: center; padding: 22px 12px; color: var(--text-dim); font-size: 13px; border: 1px dashed var(--border-strong); border-radius: 16px; }
     .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px); background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 750; padding: 9px 16px; border-radius: 999px; z-index: 80; transition: transform 0.25s ease; }
     .toast.show { transform: translateX(-50%) translateY(0); }
@@ -242,7 +259,7 @@
       <section class="tab-panel" id="tab-history">
         <div class="card" style="display:flex;flex-direction:column;gap:8px;">
           <input class="input" type="text" id="histSearch" placeholder="Search notes, payee, category..." />
-          <div class="filter-grid"><select class="select" id="histAccFilter"></select><select class="select" id="histScopeFilter"><option value="month">Selected Month</option><option value="all">All Months</option></select></div>
+          <div class="filter-grid" style="gap:12px;"><select class="select" id="histAccFilter"></select><select class="select" id="histScopeFilter"><option value="month">Selected Month</option><option value="all">All Months</option></select></div>
           <div class="chip-row" id="histTypeChips">
             <button class="chip active" data-type="all">All</button><button class="chip" data-type="income">Income</button><button class="chip" data-type="expense">Expense</button><button class="chip" data-type="transfer">Transfer</button><button class="chip" data-type="bill">Bill</button>
           </div>
@@ -292,6 +309,46 @@
         </div>
       </section>
 
+      <section class="tab-panel" id="tab-daily">
+        <div class="daily-banner">
+          <div class="header-top">
+            <span style="font-size:15.5px;font-weight:850;">Daily Expenses</span>
+            <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">Separate · Notes only</span>
+          </div>
+          <div class="daily-total-row">
+            <div>
+              <div class="item-sub" style="color:rgba(255,255,255,0.88);" id="dailyMonthSub">December 2026 Total</div>
+              <div class="daily-total-amt tabular" id="dailyMonthTotal">Rs. 0</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="month-nav-btn" type="button" id="dailyPrevMonthBtn">&lt;</button>
+              <select class="select" id="dailyMonthSelect" style="width:auto;padding:5px 8px;font-size:11.5px;font-weight:800;"></select>
+              <button class="month-nav-btn" type="button" id="dailyNextMonthBtn">&gt;</button>
+            </div>
+          </div>
+          <div class="daily-meta-pills" id="dailyMetaPills"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Month Dates (Edit directly)</span>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-sm" type="button" id="dailyCsvBtn">CSV</button>
+              <button class="btn-sm btn-danger" type="button" id="dailyClearMonthBtn">Clear</button>
+            </div>
+          </div>
+          <div class="daily-simple-list" id="dailySimpleList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Monthly Graph</span>
+            <span class="badge badge-purple tabular" id="dailyPeakBadge">Peak: Rs. 0</span>
+          </div>
+          <svg class="daily-chart-svg" viewBox="0 0 360 120" id="dailyGraphSvg"></svg>
+        </div>
+      </section>
+
       <section class="tab-panel" id="tab-notes">
         <div class="notes-banner">
           <div class="header-top"><span style="font-size:15.5px;font-weight:850;">Notes Sheet</span><span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;" id="sheetDimBadge">25 × 6</span></div>
@@ -320,6 +377,7 @@
       <button class="nav-btn" data-tab="monthly"><span>📅</span><span>Monthly</span></button>
       <button class="nav-btn" data-tab="history"><span>🕒</span><span>History</span></button>
       <button class="nav-btn" data-tab="calc"><span>🧮</span><span>Calc</span></button>
+      <button class="nav-btn" data-tab="daily"><span>📝</span><span>Daily</span></button>
       <button class="nav-btn" data-tab="notes"><span>📊</span><span>Notes</span></button>
     </nav>
   </div>
@@ -421,8 +479,13 @@
             return el;
           }).join('') +
           `<text x="60" y="64" text-anchor="middle" font-size="12" font-weight="850" fill="${dark?'#f1f5f9':'#0f172a'}">${fmtCompact(centerTotal)}</text>`;
+        const posSum = segs.reduce((s, x) => s + Math.max(0, x.v), 0);
         legEl.innerHTML = segs.length
-          ? segs.map(s => `<div class="legend-row"><span><span class="legend-dot" style="background:${s.c}"></span>${esc(s.l)}</span><strong class="tabular">${Math.round((Math.max(0,s.v)/sum)*100)}%</strong></div>`).join('')
+          ? segs.map(s => {
+              const v = Math.max(0, s.v);
+              const pct = posSum > 0 ? Math.round((v / posSum) * 100) : 0;
+              return `<div class="legend-row"><span><span class="legend-dot" style="background:${s.c}"></span>${esc(s.l)}</span><strong class="tabular">${pct}%</strong></div>`;
+            }).join('')
           : `<div class="item-sub">No data yet</div>`;
       }
 
@@ -437,9 +500,9 @@
         const tx = existing || { type: mode || 'expense', date: todayISO(), accountId: state.accounts[0]?.id || '', toAccountId: state.accounts[1]?.id || state.accounts[0]?.id || '', category: mode === 'income' ? 'Shop Profit' : 'Groceries', payee: '', note: '', amount: '' };
         openModal(existing ? 'Edit Transaction' : `New ${tx.type.toUpperCase()}`, `
           <div><label class="form-lbl">Type</label><select class="select" name="type"><option value="income" ${tx.type==='income'?'selected':''}>Income</option><option value="expense" ${tx.type==='expense'?'selected':''}>Expense</option><option value="transfer" ${tx.type==='transfer'?'selected':''}>Transfer</option><option value="bill" ${tx.type==='bill'?'selected':''}>Bill</option></select></div>
-          <div class="filter-grid"><div><label class="form-lbl">Date</label><input class="input" type="date" name="date" value="${esc(tx.date)}" required /></div><div><label class="form-lbl">Amount</label><input class="input tabular" type="number" step="any" name="amount" value="${esc(tx.amount)}" required /></div></div>
-          <div class="filter-grid"><div><label class="form-lbl">Account</label><select class="select" name="accountId">${accOpts(tx.accountId)}</select></div><div><label class="form-lbl">To Account</label><select class="select" name="toAccountId">${accOpts(tx.toAccountId)}</select></div></div>
-          <div class="filter-grid"><div><label class="form-lbl">Category</label><input class="input" name="category" value="${esc(tx.category)}" /></div><div><label class="form-lbl">Paid To / From</label><input class="input" name="payee" value="${esc(tx.payee||'')}" /></div></div>
+          <div class="filter-grid" style="gap:12px;"><div><label class="form-lbl">Date</label><input class="input" type="date" name="date" value="${esc(tx.date)}" required /></div><div><label class="form-lbl">Amount</label><input class="input tabular" type="number" step="any" name="amount" value="${esc(tx.amount)}" required /></div></div>
+          <div class="filter-grid" style="gap:12px;"><div><label class="form-lbl">Account</label><select class="select" name="accountId">${accOpts(tx.accountId)}</select></div><div><label class="form-lbl">To Account</label><select class="select" name="toAccountId">${accOpts(tx.toAccountId)}</select></div></div>
+          <div class="filter-grid" style="gap:12px;"><div><label class="form-lbl">Category</label><input class="input" name="category" value="${esc(tx.category)}" /></div><div><label class="form-lbl">Paid To / From</label><input class="input" name="payee" value="${esc(tx.payee||'')}" /></div></div>
           <div><label class="form-lbl">Note</label><input class="input" name="note" value="${esc(tx.note||'')}" /></div>
           <button class="btn-sm btn-primary btn-full" type="submit">Save</button>
         `, (fd) => {
@@ -452,18 +515,29 @@
 
       function openAccountModal(existing) {
         const a = existing || { name: '', type: 'Bank', opening: 0 };
+        const curBal = existing ? accountBalance(existing.id) : 0;
+        const txDelta = existing ? (curBal - (Number(existing.opening) || 0)) : 0;
         openModal(existing ? 'Edit Account' : 'Add Account', `
-          <div><label class="form-lbl">Name</label><input class="input" name="name" value="${esc(a.name)}" required /></div>
-          <div><label class="form-lbl">Type</label><input class="input" name="type" value="${esc(a.type||'Bank')}" /></div>
-          <div><label class="form-lbl">Opening / Base Amount (Rs.)</label><input class="input tabular" type="number" step="any" name="opening" value="${esc(a.opening)}" required /></div>
-          <button class="btn-sm btn-primary btn-full" type="submit">${existing ? 'Save Changes' : 'Add'}</button>
+          <div><label class="form-lbl">Account Name</label><input class="input" name="name" value="${esc(a.name)}" required /></div>
+          <div><label class="form-lbl">Type (Bank / Wallet / Cash)</label><input class="input" name="type" value="${esc(a.type||'Bank')}" /></div>
+          ${existing
+            ? `<div><label class="form-lbl">Current Balance / Amount (Rs.)</label><input class="input tabular" type="number" step="any" name="balance" value="${esc(curBal)}" required /></div>
+               <div class="item-sub">Opening base: ${fmtPKR(a.opening)} · Tx net: ${fmtPKR(txDelta)}</div>`
+            : `<div><label class="form-lbl">Opening / Base Amount (Rs.)</label><input class="input tabular" type="number" step="any" name="opening" value="${esc(a.opening)}" required /></div>`
+          }
+          <button class="btn-sm btn-primary btn-full" type="submit">${existing ? 'Save Changes' : 'Add Account'}</button>
         `, fd => {
+          const nameVal = String(fd.get('name') || '').trim();
+          const typeVal = String(fd.get('type') || 'Bank').trim();
           if (existing) {
-            existing.name = String(fd.get('name'));
-            existing.type = String(fd.get('type')||'Bank');
-            existing.opening = Number(fd.get('opening'))||0;
+            const targetBal = Number(fd.get('balance'));
+            const safeTarget = Number.isFinite(targetBal) ? targetBal : 0;
+            const currentTxDelta = accountBalance(existing.id) - (Number(existing.opening) || 0);
+            existing.name = nameVal;
+            existing.type = typeVal;
+            existing.opening = safeTarget - currentTxDelta;
           } else {
-            state.accounts.push({ id: uid('acc'), name: String(fd.get('name')), type: String(fd.get('type')||'Bank'), opening: Number(fd.get('opening'))||0 });
+            state.accounts.push({ id: uid('acc'), name: nameVal, type: typeVal, opening: Number(fd.get('opening')) || 0 });
           }
           saveState(); closeModal(); render(); toast(existing ? 'Account updated' : 'Account added');
         });
@@ -475,7 +549,7 @@
           <div><label class="form-lbl">Category</label><select class="select" name="category">${ASSET_CATS.map(c=>`<option ${c===a.category?'selected':''}>${c}</option>`).join('')}</select></div>
           <div><label class="form-lbl">Name</label><input class="input" name="name" value="${esc(a.name)}" required /></div>
           <div><label class="form-lbl">Qty</label><input class="input" name="qty" value="${esc(a.qty||'')}" /></div>
-          <div class="filter-grid">
+          <div class="filter-grid" style="gap:12px;">
             <div><label class="form-lbl">Cost (Rs.)</label><input class="input tabular" type="number" step="any" name="cost" value="${esc(a.cost)}" required /></div>
             <div><label class="form-lbl">Current Value (Rs.)</label><input class="input tabular" type="number" step="any" name="value" value="${esc(a.value)}" required /></div>
           </div>
@@ -529,12 +603,14 @@
         document.getElementById('savingsBadge').textContent = `${inc>0?Math.round(((inc-sp)/inc)*100):0}% saved`;
         const unpaid = state.bills.filter(b=>!b.paidMonths?.[mk]).reduce((s,b)=>s+(Number(b.amount)||0),0);
         document.getElementById('safeToSpendBadge').textContent = `Safe: ${fmtCompact(cash-unpaid)}`;
-        renderRing('ringChart', 'ringLegend', [
+        const otherAssets = Math.max(0, assets - psx - cr);
+        const segs = [
           { l:'Cash', v:Math.max(0,cash), c:'#10b981' },
           { l:'PSX', v:Math.max(0,psx), c:'#2563eb' },
           { l:'Crypto', v:Math.max(0,cr), c:'#7c3aed' },
-          { l:'Other', v:Math.max(0,assets-psx-cr), c:'#f59e0b' }
-        ], net);
+          { l:'Other', v:otherAssets, c:'#f59e0b' }
+        ];
+        renderRing('ringChart', 'ringLegend', segs, net);
       }
 
       function renderAccounts() {
@@ -573,16 +649,14 @@
         document.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { state.assets = state.assets.filter(x => x.id !== b.dataset.ds); saveState(); render(); });
       }
 
-function renderMonthly() {
+      function renderMonthly() {
         const mk = toMonthKey(curYear, curMonth), set = new Set([mk, ...state.transactions.map(t=>t.month).filter(Boolean)]);
         const monthsAsc = Array.from(set).sort();
         const assetsTotal = totalAssets();
-        const fmtNum = (n) => `${(Number(n)||0)<0?'-':''}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
-        const fmtSigned = (n) => `${(Number(n)||0)>=0?'+':'-'}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
-
-        // Show total across all liquid accounts in Banks (matching Accounts tab)
         const exactAccountsTotal = totalCash();
         const exactCashOnly = state.accounts.filter(a => String(a.type||'').trim().toLowerCase() === 'cash').reduce((s, a) => s + accountBalance(a.id), 0);
+        const fmtNum = (n) => `${(Number(n)||0)<0?'-':''}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
+        const fmtSigned = (n) => `${(Number(n)||0)>=0?'+':'-'}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
 
         const monthStats = {};
         let prevNW = null;
@@ -591,6 +665,7 @@ function renderMonthly() {
           const txs = state.transactions.filter(t => t.month === m);
           const inc = txs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount)||0), 0);
           const sp = txs.filter(t => t.type === 'expense' || t.type === 'bill').reduce((s, t) => s + (Number(t.amount)||0), 0);
+
           let adjAccounts = exactAccountsTotal;
           for (const t of state.transactions) {
             if (!t.month || t.month <= m) continue;
@@ -629,7 +704,7 @@ function renderMonthly() {
               <div class="m-cell"><span class="m-cell-lbl">Spent</span><span class="m-cell-val c-red">${fmtNum(st.sp)}</span></div>
               <div class="m-cell"><span class="m-cell-lbl">Net</span><span class="m-cell-val ${st.net>=0?'c-green':'c-red'}">${fmtNum(st.net)}</span></div>
               <div class="m-cell"><span class="m-cell-lbl">Banks</span><span class="m-cell-val">${fmtNum(st.banks)}</span></div>
-              <div class="m-cell"><span class="m-cell-lbl">Accounts</span><span class="m-cell-val">${fmtNum(st.banks)}</span></div>
+              <div class="m-cell"><span class="m-cell-lbl">Cash</span><span class="m-cell-val">${fmtNum(st.cash)}</span></div>
               <div class="m-cell"><span class="m-cell-lbl">Assets</span><span class="m-cell-val c-purple">${fmtNum(st.assets)}</span></div>
             </div>
           </div>`;
@@ -823,6 +898,121 @@ function renderMonthly() {
       window.calcRowDel = (id) => { calcRows = calcRows.filter(x => x.id !== id); saveCalc(); renderCalc(); };
       window.calcToggleBd = (id) => { expandedBreakdowns[id] = !expandedBreakdowns[id]; renderCalc(); };
 
+      /* Standalone Daily Expense Notes (NOT linked to state / accounts / net worth) */
+      const DAILY_KEY = 'my_money_daily_notes_v1';
+      let dailyYear = curYear, dailyMonth = curMonth;
+      let dailyStore = loadJSON(DAILY_KEY, () => ({}));
+      const saveDaily = () => localStorage.setItem(DAILY_KEY, JSON.stringify(dailyStore));
+
+      function getDailyDayMap(mk) {
+        const raw = dailyStore[mk];
+        const map = {};
+        if (!raw) return map;
+        if (Array.isArray(raw)) {
+          for (const e of raw) {
+            const iso = e.date || '';
+            if (!iso) continue;
+            if (!map[iso]) map[iso] = { name: '', amount: 0 };
+            map[iso].name = map[iso].name ? `${map[iso].name}, ${e.name}` : (e.name || '');
+            map[iso].amount += Number(e.amount) || 0;
+          }
+          return map;
+        }
+        return raw;
+      }
+
+      function populateDailyMonthSelect(mk) {
+        const sel = document.getElementById('dailyMonthSelect');
+        if (!sel) return;
+        const keys = new Set([toMonthKey(curYear, curMonth), mk, ...Object.keys(dailyStore)]);
+        const sorted = Array.from(keys).sort().reverse();
+        sel.innerHTML = sorted.map(k => {
+          const [y, m] = k.split('-').map(Number);
+          return `<option value="${k}" ${k===mk?'selected':''}>${MONTHS_SHORT[(m||1)-1]} ${y}</option>`;
+        }).join('');
+      }
+
+      function syncDailyTotalsAndGraph() {
+        const mk = toMonthKey(dailyYear, dailyMonth);
+        const daysInMonth = new Date(dailyYear, dailyMonth + 1, 0).getDate();
+        const dayMap = getDailyDayMap(mk);
+        const fmtNum = (n) => `${(Number(n)||0)<0?'-':''}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
+
+        let monthTotal = 0, loggedDays = 0, peakDayVal = 0;
+        const vals = [];
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dd = String(d).padStart(2, '0');
+          const iso = `${mk}-${dd}`;
+          const row = dayMap[iso];
+          const v = row ? (Number(row.amount) || 0) : 0;
+          vals.push({ d, v });
+          if (v > 0) { monthTotal += v; loggedDays++; if (v > peakDayVal) peakDayVal = v; }
+          const rowEl = document.querySelector(`[data-daily-row="${iso}"]`);
+          if (rowEl) rowEl.classList.toggle('has-val', Boolean((row && row.name) || v > 0));
+        }
+        const avgDay = loggedDays > 0 ? monthTotal / loggedDays : 0;
+        document.getElementById('dailyMonthSub').textContent = `${MONTHS_FULL[dailyMonth]} ${dailyYear} Total`;
+        document.getElementById('dailyMonthTotal').textContent = `Rs. ${fmtNum(monthTotal)}`;
+        document.getElementById('dailyMetaPills').innerHTML =
+          `<span class="daily-pill tabular">${loggedDays} active days</span>` +
+          `<span class="daily-pill tabular">Avg/day: Rs. ${fmtNum(avgDay)}</span>`;
+        document.getElementById('dailyPeakBadge').textContent = `Peak: Rs. ${fmtNum(peakDayVal)}`;
+
+        const svg = document.getElementById('dailyGraphSvg');
+        const maxV = peakDayVal || 1;
+        const barW = Math.max(5, (344 / daysInMonth) - 2);
+        let barsSvg = '';
+        for (const item of vals) {
+          const h = item.v > 0 ? Math.max(4, Math.round((item.v / maxV) * 90)) : 2;
+          const x = 8 + (item.d - 1) * (344 / daysInMonth);
+          const y = 102 - h;
+          const fill = item.v > 0 ? (item.v === peakDayVal ? '#7c3aed' : '#0284c7') : 'rgba(148,163,184,0.25)';
+          barsSvg += `<rect x="${x.toFixed(1)}" y="${y}" width="${barW.toFixed(1)}" height="${h}" rx="2" fill="${fill}"></rect>`;
+          if (item.d === 1 || item.d === 10 || item.d === 20 || item.d === daysInMonth) {
+            barsSvg += `<text x="${(x + barW/2).toFixed(1)}" y="116" text-anchor="middle" font-size="9" fill="#64748b">${item.d}</text>`;
+          }
+        }
+        svg.innerHTML = barsSvg;
+      }
+
+      function renderDaily() {
+        const mk = toMonthKey(dailyYear, dailyMonth);
+        populateDailyMonthSelect(mk);
+        const daysInMonth = new Date(dailyYear, dailyMonth + 1, 0).getDate();
+        const dayMap = getDailyDayMap(mk);
+        if (Array.isArray(dailyStore[mk])) { dailyStore[mk] = dayMap; saveDaily(); }
+
+        const listEl = document.getElementById('dailySimpleList');
+        const rows = [];
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dd = String(d).padStart(2, '0');
+          const iso = `${mk}-${dd}`;
+          const row = dayMap[iso] || { name: '', amount: '' };
+          const amtVal = (row.amount === 0 || row.amount === '0' || !row.amount) ? '' : row.amount;
+          const hasVal = Boolean(row.name || (Number(row.amount)||0) > 0);
+          rows.push(`<div class="daily-simple-row ${hasVal?'has-val':''}" data-daily-row="${iso}">
+            <div class="daily-date-tag tabular">${dd} ${MONTHS_SHORT[dailyMonth]}</div>
+            <input class="daily-row-inp" type="text" placeholder="Expense name" value="${esc(row.name||'')}" oninput="dailyEdit('${iso}','name',this.value)" />
+            <input class="daily-row-inp daily-row-amt tabular" type="number" step="any" min="0" placeholder="0" value="${esc(amtVal)}" oninput="dailyEdit('${iso}','amount',this.value)" />
+          </div>`);
+        }
+        listEl.innerHTML = rows.join('');
+        syncDailyTotalsAndGraph();
+      }
+
+      window.dailyEdit = (iso, field, val) => {
+        const mk = iso.slice(0, 7);
+        const dayMap = getDailyDayMap(mk);
+        if (!dayMap[iso]) dayMap[iso] = { name: '', amount: 0 };
+        if (field === 'name') dayMap[iso].name = val;
+        else dayMap[iso].amount = val === '' ? 0 : (Math.max(0, Number(val) || 0));
+        if (!dayMap[iso].name && !(Number(dayMap[iso].amount) > 0)) delete dayMap[iso];
+        if (Object.keys(dayMap).length === 0) delete dailyStore[mk];
+        else dailyStore[mk] = dayMap;
+        saveDaily();
+        syncDailyTotalsAndGraph();
+      };
+
       const colLbl = (i)=>{ let s='',n=i; while(n>=0){ s=String.fromCharCode((n%26)+65)+s; n=Math.floor(n/26)-1; } return s; };
       const refRC = (ref)=>{ const m=String(ref).toUpperCase().match(/^([A-Z]+)(\d+)$/); if(!m)return null; let c=0; for(let i=0;i<m[1].length;i++)c=c*26+(m[1].charCodeAt(i)-64); return {r:parseInt(m[2],10)-1,c:c-1}; };
       const rawCell = (r,c)=>sheetData.cells[`${colLbl(c)}${r+1}`]||'';
@@ -852,7 +1042,7 @@ function renderMonthly() {
       window.sheetInput = (r,c,v)=>{ const k=`${colLbl(c)}${r+1}`; if(!v)delete sheetData.cells[k]; else sheetData.cells[k]=v; saveSheet(); document.getElementById('formulaBarInput').value=v; };
       window.sheetBlur = (r,c,inp)=>{ const raw=rawCell(r,c); if(raw.startsWith('='))inp.value=evalCell(raw); };
 
-      function render(){ document.getElementById('activeMonthLabel').textContent=`${MONTHS_FULL[curMonth]} ${curYear}`; renderHome(); renderAccounts(); renderAssets(); renderMonthly(); renderHistory(); renderCalc(); renderNotes(); }
+      function render(){ document.getElementById('activeMonthLabel').textContent=`${MONTHS_FULL[curMonth]} ${curYear}`; renderHome(); renderAccounts(); renderAssets(); renderMonthly(); renderHistory(); renderCalc(); renderDaily(); renderNotes(); }
       document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{ curTab=b.dataset.tab; document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b)); document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===`tab-${curTab}`)); });
       document.getElementById('prevMonthBtn').onclick=()=>{ const d=new Date(curYear,curMonth-1,1); curYear=d.getFullYear(); curMonth=d.getMonth(); render(); };
       document.getElementById('nextMonthBtn').onclick=()=>{ const d=new Date(curYear,curMonth+1,1); curYear=d.getFullYear(); curMonth=d.getMonth(); render(); };
@@ -866,9 +1056,9 @@ function renderMonthly() {
       document.getElementById('histAccFilter').onchange=e=>{ histAcc=e.target.value; renderHistory(); };
       document.getElementById('histScopeFilter').onchange=e=>{ histScope=e.target.value; renderHistory(); };
       document.querySelectorAll('#histTypeChips .chip').forEach(b=>b.onclick=()=>{ histType=b.dataset.type; document.querySelectorAll('#histTypeChips .chip').forEach(x=>x.classList.toggle('active',x===b)); renderHistory(); });
-      document.getElementById('exportBtn').onclick=()=>{ const blob=new Blob([JSON.stringify({state,calcPolicy,calcRows,sheetData},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`my-money-backup-${todayISO()}.json`; a.click(); };
+      document.getElementById('exportBtn').onclick=()=>{ const blob=new Blob([JSON.stringify({state,calcPolicy,calcRows,sheetData,dailyStore},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`my-money-backup-${todayISO()}.json`; a.click(); };
       document.getElementById('importBtn').onclick=()=>document.getElementById('importInput').click();
-      document.getElementById('importInput').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const p=JSON.parse(String(r.result)); if(p.state)state=p.state; if(p.calcPolicy)calcPolicy=p.calcPolicy; if(p.calcRows)calcRows=p.calcRows; if(p.sheetData)sheetData=p.sheetData; saveState(); savePol(); saveCalc(); saveSheet(); render(); toast('Restored'); }catch{ toast('Invalid JSON'); } }; r.readAsText(f); };
+      document.getElementById('importInput').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const p=JSON.parse(String(r.result)); if(p.state)state=p.state; if(p.calcPolicy)calcPolicy=p.calcPolicy; if(p.calcRows)calcRows=p.calcRows; if(p.sheetData)sheetData=p.sheetData; if(p.dailyStore){dailyStore=p.dailyStore;saveDaily();} saveState(); savePol(); saveCalc(); saveSheet(); render(); toast('Restored'); }catch{ toast('Invalid JSON'); } }; r.readAsText(f); };
       document.getElementById('resetBtn').onclick=()=>openModal('Reset All?',`<button class="btn-sm btn-danger btn-full" type="submit">Confirm Reset</button>`,()=>{ state=starterData(); calcRows=[{id:'c_1',symbol:'OGDC',buyPrice:100,qty:1000,sellPrice:110}]; sheetData={rows:25,cols:6,cells:{}}; saveState(); saveCalc(); saveSheet(); closeModal(); render(); });
       document.getElementById('policyToggleBtn').onclick=()=>{ policyExpanded=!policyExpanded; document.getElementById('policyGrid').style.display=policyExpanded?'grid':'none'; document.getElementById('policyChevron').innerHTML=policyExpanded?'Hide &#9652;':'Edit &#9662;'; };
       document.getElementById('polCommRate').oninput=e=>{ calcPolicy.commRate=Number(e.target.value)||0; savePol(); renderCalc(); };
@@ -884,6 +1074,32 @@ function renderMonthly() {
       document.getElementById('sheetZoomInBtn').onclick=()=>{ sheetFit=false; sheetZoom=Math.min(1.5, Math.round((sheetZoom+0.15)*100)/100); applySheetZoom(); };
       document.getElementById('sheetFitBtn').onclick=()=>{ sheetFit=!sheetFit; applySheetZoom(); };
       document.getElementById('sheetExportCsvBtn').onclick=()=>{ const lines=Array.from({length:sheetData.rows},(_,r)=>Array.from({length:sheetData.cols},(_,c)=>`"${evalCell(rawCell(r,c)).replace(/"/g,'""')}"`).join(',')); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download=`notes-${todayISO()}.csv`; a.click(); };
+      document.getElementById('dailyPrevMonthBtn').onclick = () => { const d = new Date(dailyYear, dailyMonth - 1, 1); dailyYear = d.getFullYear(); dailyMonth = d.getMonth(); renderDaily(); };
+      document.getElementById('dailyNextMonthBtn').onclick = () => { const d = new Date(dailyYear, dailyMonth + 1, 1); dailyYear = d.getFullYear(); dailyMonth = d.getMonth(); renderDaily(); };
+      document.getElementById('dailyMonthSelect').onchange = (e) => { const [y, m] = e.target.value.split('-').map(Number); if (y && m) { dailyYear = y; dailyMonth = m - 1; renderDaily(); } };
+      document.getElementById('dailyCsvBtn').onclick = () => {
+        const mk = toMonthKey(dailyYear, dailyMonth);
+        const dayMap = getDailyDayMap(mk);
+        const rows = [['Date','Expense','Amount']];
+        for (const iso of Object.keys(dayMap).sort()) {
+          rows.push([iso, dayMap[iso].name || '', dayMap[iso].amount || 0]);
+        }
+        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        a.download = `daily-expenses-${mk}.csv`;
+        a.click();
+      };
+      document.getElementById('dailyClearMonthBtn').onclick = () => {
+        const mk = toMonthKey(dailyYear, dailyMonth);
+        openModal(`Clear ${mk} Daily?`, `<button class="btn-sm btn-danger btn-full" type="submit">Confirm Clear Month</button>`, () => {
+          delete dailyStore[mk];
+          saveDaily();
+          closeModal();
+          renderDaily();
+          toast('Month cleared');
+        });
+      };
       document.getElementById('sheetClearBtn').onclick=()=>openModal('Clear Sheet?',`<button class="btn-sm btn-danger btn-full" type="submit">Confirm Clear</button>`,()=>{ sheetData.cells={}; saveSheet(); renderNotes(); closeModal(); });
 
       function applyTheme(t){ const d=t==='dark'; document.documentElement.setAttribute('data-theme',d?'dark':'light'); document.getElementById('themeToggleBtn').textContent=d?'☀️':'🌙'; }
