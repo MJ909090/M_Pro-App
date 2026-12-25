@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -99,10 +100,6 @@
     .m-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .m-cell-lbl { font-size: 10.5px; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.4px; }
     .m-cell-val { font-size: 15px; font-weight: 850; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .m-edit-inp { width: 100%; border: 1px solid var(--border-strong); background: var(--card-soft); border-radius: 8px; padding: 4px 6px; font-size: 13.5px; font-weight: 850; font-family: var(--font); outline: none; min-width: 0; }
-    .m-edit-inp:focus { border-color: var(--indigo); background: var(--card); }
-    .m-edit-inc { color: var(--green); }
-    .m-edit-sp { color: var(--red); }
     .active-month-row { background: var(--indigo-bg); font-weight: 750; }
     .input, .select, .calc-input, .calc-symbol-input { width: 100%; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-family: var(--font); }
     .filter-grid, .policy-grid, .calc-total-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -132,24 +129,89 @@
     .daily-total-amt { font-size: 26px; font-weight: 900; line-height: 1.05; }
     .daily-meta-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
     .daily-pill { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.24); border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 800; color: #fff; }
+    .daily-link-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.22); flex-wrap: wrap; font-size: 11.5px; }
+    .daily-link-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .daily-simple-list { display: flex; flex-direction: column; gap: 6px; max-height: 52dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-top: 8px; }
-    .daily-simple-row { display: grid; grid-template-columns: 56px 1fr 90px; gap: 6px; align-items: center; }
+    .daily-simple-row { display: grid; grid-template-columns: 56px minmax(80px,1fr) 78px 112px; gap: 6px; align-items: center; }
     .daily-date-tag { font-size: 11px; font-weight: 800; color: var(--text-muted); background: var(--card-soft); border: 1px solid var(--border); border-radius: 9px; padding: 7px 4px; text-align: center; }
     .daily-simple-row.has-val .daily-date-tag { background: var(--indigo-bg); color: var(--indigo); border-color: transparent; }
     .daily-row-inp { width: 100%; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 9px; padding: 7px 8px; font-size: 12.5px; font-family: var(--font); outline: none; }
     .daily-row-inp:focus { border-color: var(--indigo); }
     .daily-row-amt { text-align: right; font-weight: 800; }
     .daily-chart-svg { width: 100%; height: 132px; display: block; margin-top: 8px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 6px; }
-    .apple-notes-wrap { display: flex; flex-direction: column; gap: 10px; }
-    .apple-notes-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .apple-note-list { display: flex; flex-direction: column; gap: 8px; max-height: 28dvh; overflow-y: auto; }
-    .apple-note-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
-    .apple-note-item.active { border-color: var(--indigo); background: var(--indigo-bg); }
-    .apple-note-title { font-size: 13.5px; font-weight: 850; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .apple-note-preview { font-size: 11.5px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .apple-note-editor-card { background: var(--card); border: 1px solid var(--border-strong); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .apple-note-title-inp { width: 100%; border: none; outline: none; background: transparent; color: var(--text); font-size: 18px; font-weight: 850; font-family: var(--font); padding: 2px 0; border-bottom: 1px solid var(--border); }
-    .apple-note-body-inp { width: 100%; min-height: 220px; border: none; outline: none; background: transparent; color: var(--text); font-size: 14.5px; line-height: 1.55; font-family: var(--font); resize: vertical; }
+
+    .summary-card{min-width:0;overflow:hidden}
+    .summary-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .summary-current,.summary-pinned-list{display:flex;flex-direction:column;gap:8px;min-width:0;width:100%}
+    .summary-pin-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:16px;padding-top:14px}
+    .summary-subheading{font-size:14px;font-weight:850;color:var(--text);margin-bottom:3px}
+    .summary-pin-controls{display:flex;align-items:center;gap:7px;min-width:0}
+    .summary-pin-controls select{max-width:190px;min-width:0}
+    .month-summary-row{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,.8fr)) minmax(0,1.25fr) auto;align-items:center;gap:8px;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);width:100%;min-width:0;max-width:100%;overflow:hidden}
+    .month-summary-row.is-selected{border-color:var(--accent);background:var(--card-soft)}
+    .month-summary-name{font-size:13px;font-weight:850;color:var(--text);min-width:0;overflow-wrap:anywhere}
+    .month-summary-metric{display:flex;flex-direction:column;gap:3px;min-width:0}
+    .month-summary-metric span{font-size:9px;letter-spacing:.35px;text-transform:uppercase;color:var(--text-dim);font-weight:800;white-space:normal;line-height:1.15}
+    .month-summary-metric strong{font-size:clamp(10px,1.5vw,13px);font-weight:850;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+    .month-summary-closing strong{color:var(--blue);font-size:clamp(10px,1.55vw,14px)}
+    .month-summary-action{border:0;background:transparent;color:var(--blue);font-size:11px;font-weight:850;padding:6px 4px;cursor:pointer;white-space:nowrap}
+    .month-summary-action.close{color:var(--text-dim);font-size:17px;padding:3px 7px}
+    .summary-empty{padding:12px;border:1px dashed var(--border);border-radius:10px;color:var(--text-dim);font-size:12px;text-align:center}
+    @media(max-width:680px){
+      .month-summary-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px}
+      .month-summary-name{grid-column:1/3;display:flex;align-items:center;gap:7px;font-size:12px}
+      .month-summary-action{grid-column:3;grid-row:1;justify-self:end}
+      .month-summary-metric strong{font-size:11px}
+      .month-summary-closing{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:7px}
+      .summary-pin-tools{align-items:flex-start;flex-direction:column}
+      .summary-pin-controls{width:100%}
+      .summary-pin-controls select{flex:1;max-width:none}
+    }
+    .notes-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px}
+    .notes-kicker{font-size:10px;letter-spacing:1.5px;font-weight:850;color:var(--text-dim)}
+    .notes-heading{font-size:28px;font-weight:900;letter-spacing:-.7px;color:var(--text)}
+    .notes-new-btn{border-radius:12px;padding:10px 14px}
+    .notes-search-wrap{display:flex;align-items:center;gap:9px;background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:0 12px;color:var(--text-dim);font-size:20px}
+    .notes-search-wrap input{width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:11px 0;font:inherit;font-size:13px}
+    .notes-layout{display:grid;grid-template-columns:minmax(190px,.82fr) minmax(0,1.6fr);gap:12px;min-height:440px}
+    .notes-list-panel,.notes-editor-panel{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm);min-width:0}
+    .notes-list-panel{padding:10px;display:flex;flex-direction:column;gap:8px}
+    .notes-list-heading{display:flex;justify-content:space-between;align-items:center;padding:3px 5px 8px;font-size:12px;font-weight:850;color:var(--text-dim)}
+    .notes-list{display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:560px}
+    .note-row{border:1px solid transparent;border-radius:11px;padding:10px;text-align:left;background:transparent;color:var(--text);cursor:pointer;width:100%;display:block}
+    .note-row.active{background:var(--card-soft);border-color:var(--border-strong)}
+    .note-row-title{font-size:13px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .note-row-meta{font-size:10px;color:var(--text-dim);margin-top:4px}
+    .note-row-preview{font-size:11px;color:var(--text-dim);margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+    .notes-editor-panel{padding:16px;display:flex;flex-direction:column;min-height:440px}
+    .notes-editor-actions{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:9px;margin-bottom:12px}
+    .notes-editor-actions span{font-size:10px;color:var(--text-dim)}
+    .notes-title-input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:22px;font-weight:850;padding:8px 0 12px}
+    .notes-body-input{width:100%;flex:1;min-height:320px;resize:vertical;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:14px;line-height:1.65;padding:4px 0}
+    .notes-footnote{text-align:center;color:var(--text-dim);font-size:10px;padding:4px}
+    .notes-empty{padding:20px 8px;text-align:center;color:var(--text-dim);font-size:12px}
+    @media(max-width:620px){.notes-layout{grid-template-columns:1fr;min-height:0}.notes-list-panel{max-height:250px}.notes-list{max-height:190px}.notes-editor-panel{min-height:390px}.notes-body-input{min-height:280px}}
+    .notes-banner { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: #fff; border-radius: 20px; padding: 14px 16px; }
+    .sheet-toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sheet-toolbar .btn-sm { flex: 1; font-size: 11px; padding: 6px 6px; }
+    .zoom-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 11px; padding: 6px 10px; font-size: 11.5px; font-weight: 750; }
+    .zoom-controls { display: flex; align-items: center; gap: 6px; }
+    .formula-bar { display: flex; align-items: center; background: var(--card); border: 1px solid var(--border-strong); border-radius: 11px; overflow: hidden; }
+    .cell-ref-badge { background: var(--indigo-bg); color: var(--indigo); font-size: 12px; font-weight: 800; padding: 8px 10px; min-width: 56px; text-align: center; }
+    .formula-input { flex: 1; border: none; outline: none; background: transparent; color: var(--text); padding: 8px 10px; font-size: 13px; }
+    .excel-wrap { max-height: 54dvh; overflow: auto; -webkit-overflow-scrolling: touch; }
+    table.excel-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+    table.excel-grid.fit-mode { width: 100%; table-layout: fixed; }
+    table.excel-grid.fit-mode thead th { min-width: 0; padding: 5px 2px; font-size: 9.5px; }
+    table.excel-grid.fit-mode thead th.corner-cell, table.excel-grid.fit-mode tbody th.row-hdr { min-width: 24px; width: 24px; font-size: 9px; }
+    table.excel-grid.fit-mode .excel-cell-input { padding: 4px 3px; font-size: 10px; }
+    table.excel-grid thead th { position: sticky; top: 0; z-index: 10; background: var(--card-soft); color: var(--text-muted); font-size: 11px; padding: 6px 4px; border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); min-width: 104px; }
+    table.excel-grid thead th.corner-cell, table.excel-grid tbody th.row-hdr { position: sticky; left: 0; min-width: 34px; width: 34px; background: var(--card-soft); color: var(--text-dim); font-size: 10.5px; border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); z-index: 5; }
+    table.excel-grid thead th.corner-cell { z-index: 12; }
+    table.excel-grid td { padding: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); height: 34px; }
+    table.excel-grid td.active-cell { outline: 2px solid var(--blue); outline-offset: -2px; }
+    .excel-cell-input { width: 100%; height: 100%; border: none; outline: none; background: transparent; color: var(--text); padding: 6px 8px; font-size: 12.5px; }
+
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(8, 1fr); padding: 6px 2px calc(8px + env(safe-area-inset-bottom)); z-index: 40; }
     .nav-btn { border: none; background: transparent; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 1px; border-radius: 10px; font-size: 8.5px; font-weight: 700; cursor: pointer; }
     .nav-btn.active { background: var(--indigo-bg); color: var(--indigo); font-weight: 850; }
@@ -165,45 +227,16 @@
     .empty-state { text-align: center; padding: 22px 12px; color: var(--text-dim); font-size: 13px; border: 1px dashed var(--border-strong); border-radius: 16px; }
     .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px); background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 750; padding: 9px 16px; border-radius: 999px; z-index: 80; transition: transform 0.25s ease; }
     .toast.show { transform: translateX(-50%) translateY(0); }
-    .pin-lock-backdrop { position: fixed; inset: 0; background: var(--bg); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .pin-lock-backdrop.unlocked { display: none; }
-    .pin-lock-card { width: 100%; max-width: 360px; background: var(--card); border: 1.5px solid var(--border-strong); border-radius: 24px; padding: 26px 22px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-    .pin-dots { display: flex; gap: 12px; margin: 4px 0; }
-    .pin-dot { width: 16px; height: 16px; border-radius: 999px; border: 2px solid var(--indigo); background: transparent; transition: background 0.15s ease; }
-    .pin-dot.filled { background: var(--indigo); }
-    .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin-top: 4px; }
-    .pin-key { height: 54px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--card-soft); color: var(--text); font-size: 20px; font-weight: 850; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .pin-key:active { background: var(--indigo-bg); border-color: var(--indigo); color: var(--indigo); }
-    .pin-err { font-size: 12px; font-weight: 800; color: var(--red); min-height: 16px; }
+
+    .bottom-nav { overflow-x:auto; justify-content:flex-start; }
+    .nav-btn { flex:0 0 auto; min-width:52px; }
+    .security-overlay { position:fixed; inset:0; z-index:9999; background:var(--bg); display:flex; align-items:center; justify-content:center; padding:24px; }
+    .security-card { width:100%; max-width:360px; background:var(--card); border:1px solid var(--border); border-radius:22px; padding:26px; box-shadow:var(--shadow-md); text-align:center; }
+    .security-card input { text-align:center; font-size:24px; letter-spacing:12px; margin:18px 0 10px; }
+    .security-error { color:var(--red); font-size:12px; min-height:18px; }
   </style>
 </head>
 <body>
-  <div class="pin-lock-backdrop" id="pinLockBackdrop">
-    <div class="pin-lock-card">
-      <div class="brand-icon" style="width:46px;height:46px;font-size:20px;border-radius:14px;">🔒</div>
-      <div style="font-size:18px;font-weight:900;">My Money Pro</div>
-      <div class="item-sub">Enter 4-digit PIN to unlock</div>
-      <div class="pin-dots" id="pinDots">
-        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
-      </div>
-      <div class="pin-err" id="pinError"></div>
-      <div class="pin-pad" id="pinPad">
-        <button class="pin-key" type="button" data-pin="1">1</button>
-        <button class="pin-key" type="button" data-pin="2">2</button>
-        <button class="pin-key" type="button" data-pin="3">3</button>
-        <button class="pin-key" type="button" data-pin="4">4</button>
-        <button class="pin-key" type="button" data-pin="5">5</button>
-        <button class="pin-key" type="button" data-pin="6">6</button>
-        <button class="pin-key" type="button" data-pin="7">7</button>
-        <button class="pin-key" type="button" data-pin="8">8</button>
-        <button class="pin-key" type="button" data-pin="9">9</button>
-        <button class="pin-key" type="button" data-pin="clear" style="font-size:13px;">Clear</button>
-        <button class="pin-key" type="button" data-pin="0">0</button>
-        <button class="pin-key" type="button" data-pin="back" style="font-size:16px;">⌫</button>
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toast"></div>
   <div class="app-shell">
     <header class="app-header">
@@ -214,8 +247,10 @@
           <span class="pro-pill">PRO</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <button class="theme-toggle-btn" id="lockAppBtn" type="button" title="Lock App">🔒</button>
+          <button class="btn-sm" id="undoBtn" type="button" title="Undo last saved change" disabled>↶ Undo</button>
+          <button class="theme-toggle-btn" id="lockBtn" type="button" title="Lock app">🔒</button>
           <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Toggle Light / Dark Mode">🌙</button>
+          <button class="btn-sm" id="backupBtn" type="button" title="Download complete app backup">⬇ Backup</button>
           <div class="net-pill tabular" id="headerNetWorth">Rs. 0</div>
         </div>
       </div>
@@ -233,7 +268,11 @@
           <div class="hero-amt tabular" id="heroNetWorth">Rs. 0</div>
           <div class="hero-pills" id="heroPills"></div>
         </div>
-
+        <div class="action-row">
+          <button class="action-btn btn-income" id="quickIncomeBtn">+ Income</button>
+          <button class="action-btn btn-expense" id="quickExpenseBtn">- Expense</button>
+          <button class="action-btn btn-transfer" id="quickTransferBtn">⇄ Transfer</button>
+        </div>
         <div class="card">
           <div class="card-head"><span class="card-title">Monthly Cash Flow</span><span class="badge badge-blue tabular" id="savingsBadge">0% saved</span></div>
           <div class="flow-grid">
@@ -245,10 +284,6 @@
         <div class="card">
           <div class="card-head"><span class="card-title">Net Worth Breakdown</span><span class="badge badge-purple" id="safeToSpendBadge">Safe: Rs. 0</span></div>
           <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 120 120" id="ringChart"></svg><div class="ring-legend" id="ringLegend"></div></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span class="card-title">Month-by-Month Summary</span><span class="badge badge-blue">Newest first</span></div>
-          <div id="homeMonthlySummaryBody" class="monthly-card-list"></div>
         </div>
       </section>
 
@@ -275,13 +310,6 @@
         </div>
       </section>
 
-      <section class="tab-panel" id="tab-monthly">
-        <div class="card">
-          <div class="card-head"><div><div class="card-title">Recurring Fixed Bills</div><div class="item-sub tabular" id="billsSummarySub">0 unpaid</div></div><button class="btn-sm btn-primary" id="addBillBtn">+ Bill</button></div>
-          <div id="billsList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
-        </div>
-      </section>
-
       <section class="tab-panel" id="tab-history">
         <div class="card" style="display:flex;flex-direction:column;gap:8px;">
           <input class="input" type="text" id="histSearch" placeholder="Search notes, payee, category..." />
@@ -293,7 +321,7 @@
         <div id="historyList" style="display:flex;flex-direction:column;gap:8px;"></div>
         <div class="card">
           <div class="card-head"><span class="card-title">Backup &amp; Restore</span><span class="badge badge-amber">localStorage</span></div>
-          <div class="filter-grid" style="margin-top:8px;"><button class="btn-sm" id="exportBtn">Export JSON</button><button class="btn-sm" id="importBtn">Import JSON</button></div>
+          <div class="filter-grid" style="margin-top:8px;"><button class="btn-sm" id="importBtn">Import JSON</button><span class="item-sub">Use the download button at the top for a full backup.</span></div>
           <input type="file" id="importInput" accept="application/json" style="display:none;" />
           <button class="btn-sm btn-danger btn-full" style="margin-top:8px;" id="resetBtn">Reset All Data</button>
         </div>
@@ -339,20 +367,20 @@
         <div class="daily-banner">
           <div class="header-top">
             <span style="font-size:15.5px;font-weight:850;">Daily Expenses</span>
-            <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">Separate · Notes only</span>
+            <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">Linked option</span>
           </div>
           <div class="daily-total-row">
             <div>
               <div class="item-sub" style="color:rgba(255,255,255,0.88);" id="dailyMonthSub">December 2026 Total</div>
               <div class="daily-total-amt tabular" id="dailyMonthTotal">Rs. 0</div>
             </div>
-            <div style="display:flex;gap:6px;align-items:center;">
-              <button class="month-nav-btn" type="button" id="dailyPrevMonthBtn">&lt;</button>
-              <select class="select" id="dailyMonthSelect" style="width:auto;padding:5px 8px;font-size:11.5px;font-weight:800;"></select>
-              <button class="month-nav-btn" type="button" id="dailyNextMonthBtn">&gt;</button>
-            </div>
+            <span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">Uses selected month above</span>
           </div>
           <div class="daily-meta-pills" id="dailyMetaPills"></div>
+          <div class="daily-link-bar" style="display:block;font-weight:800;">
+            Each date's expense is deducted from the account selected on that same row.
+          </div>
+          <div id="dailyAccountBreakdown" class="daily-meta-pills" aria-live="polite"></div>
         </div>
 
         <div class="card">
@@ -375,28 +403,45 @@
         </div>
       </section>
 
-      <section class="tab-panel" id="tab-notes">
-        <div class="apple-notes-wrap">
-          <div class="card">
-            <div class="apple-notes-top">
-              <div>
-                <div class="card-title">Notes</div>
-                <div class="item-sub" id="appleNotesCount">0 notes · Saved locally</div>
-              </div>
-              <div style="display:flex;gap:6px;">
-                <button class="btn-sm btn-primary" type="button" id="newAppleNoteBtn">+ Note</button>
-                <button class="btn-sm btn-danger" type="button" id="delAppleNoteBtn">Delete</button>
-              </div>
-            </div>
-            <div class="apple-note-list" id="appleNotesList" style="margin-top:10px;"></div>
+      <section class="tab-panel" id="tab-summary">
+        <div class="card summary-card">
+          <div class="summary-heading">
+            <div><div class="card-title">Monthly Statement</div><div class="item-sub">Current month overview</div></div>
+            <span class="badge badge-blue">Live</span>
           </div>
+          <div id="monthlyStatements" class="summary-current"></div>
+          <div class="summary-pin-tools">
+            <div><div class="summary-subheading">Pinned history</div><div class="item-sub">Keep important months here. Close a pin to hide it; records stay saved.</div></div>
+            <div class="summary-pin-controls">
+              <select id="pinMonthSelect" class="select" aria-label="Choose month to pin"></select>
+              <button id="pinMonthBtn" class="btn-sm btn-primary" type="button">＋ Pin</button>
+            </div>
+          </div>
+          <div id="pinnedMonthlyStatements" class="summary-pinned-list"></div>
+        </div>
+      </section>
 
-          <div class="apple-note-editor-card">
-            <input class="apple-note-title-inp" id="appleNoteTitle" type="text" placeholder="Title" />
-            <textarea class="apple-note-body-inp" id="appleNoteBody" placeholder="Start typing your note..."></textarea>
-            <div class="item-sub" id="appleNoteMeta">Edited just now</div>
+      <section class="tab-panel" id="tab-notes">
+        <div class="notes-topbar">
+          <div><div class="notes-kicker">YOUR SPACE</div><div class="notes-heading">Notes</div></div>
+          <button class="btn-sm btn-primary notes-new-btn" id="newNoteBtn">＋ New Note</button>
+        </div>
+        <div class="notes-search-wrap"><span>⌕</span><input id="notesSearch" type="search" placeholder="Search your notes" autocomplete="off"></div>
+        <div class="notes-layout">
+          <div class="notes-list-panel">
+            <div class="notes-list-heading"><span>All Notes</span><span id="notesCount">0</span></div>
+            <div id="notesList" class="notes-list"></div>
+          </div>
+          <div class="notes-editor-panel" id="notesEditorPanel">
+            <div class="notes-editor-actions">
+              <span id="noteSavedStatus">Notes are saved automatically</span>
+              <button class="link-btn c-red" id="deleteNoteBtn" type="button">Delete</button>
+            </div>
+            <input id="noteTitleInput" class="notes-title-input" type="text" placeholder="Title" maxlength="120" autocomplete="off">
+            <textarea id="noteBodyInput" class="notes-body-input" placeholder="Start writing..." spellcheck="true"></textarea>
           </div>
         </div>
+        <div class="notes-footnote">Private to this app on this device · Not linked to months or calendar</div>
       </section>
     </main>
 
@@ -405,11 +450,22 @@
       <button class="nav-btn" data-tab="accounts"><span>🏦</span><span>Accounts</span></button>
       <button class="nav-btn" data-tab="assets"><span>📈</span><span>Assets</span></button>
       <button class="nav-btn" data-tab="daily"><span>📝</span><span>Daily</span></button>
-      <button class="nav-btn" data-tab="monthly"><span>📅</span><span>Monthly</span></button>
+      <button class="nav-btn" data-tab="summary"><span>📅</span><span>Summary</span></button>
+      <button class="nav-btn" data-tab="notes"><span>📊</span><span>Notes</span></button>
       <button class="nav-btn" data-tab="history"><span>🕒</span><span>History</span></button>
       <button class="nav-btn" data-tab="calc"><span>🧮</span><span>Calc</span></button>
-      <button class="nav-btn" data-tab="notes"><span>🗒️</span><span>Notes</span></button>
     </nav>
+  </div>
+
+  <div class="security-overlay" id="securityOverlay">
+    <div class="security-card">
+      <div style="font-size:34px">🔒</div>
+      <div style="font-size:20px;font-weight:900;margin-top:8px">My Money Pro</div>
+      <div class="item-sub">Enter your passcode to unlock</div>
+      <input class="input" id="passcodeInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+      <div class="security-error" id="passcodeError"></div>
+      <button class="btn-teal" id="unlockBtn" type="button">Unlock</button>
+    </div>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
@@ -422,17 +478,103 @@
   <script>
     (function () {
       'use strict';
+      // Simple local passcode gate and one-step undo for saved app data.
+      const LOCK_CODE = '9999';
+      const overlay = document.getElementById('securityOverlay');
+      const passInput = document.getElementById('passcodeInput');
+      // Preserve the already-unlocked session across the refresh required to restore in-memory data.
+      try {
+        if (sessionStorage.getItem('my_money_undo_keep_unlocked') === '1') {
+          overlay.style.display = 'none';
+          sessionStorage.removeItem('my_money_undo_keep_unlocked');
+        }
+      } catch (e) {}
+      const unlock = () => {
+        if (passInput.value === LOCK_CODE) { overlay.style.display = 'none'; passInput.value = ''; document.getElementById('passcodeError').textContent = ''; }
+        else { document.getElementById('passcodeError').textContent = 'Incorrect passcode. Try again.'; passInput.value = ''; passInput.focus(); }
+      };
+      document.getElementById('unlockBtn').addEventListener('click', unlock);
+      passInput.addEventListener('input', () => {
+        passInput.value = passInput.value.replace(/\\D/g, '').slice(0, 4);
+        if (passInput.value.length === 4) unlock();
+      });
+      passInput.addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+      document.getElementById('lockBtn')?.addEventListener('click', () => { overlay.style.display = 'flex'; passInput.value=''; passInput.focus(); });
+      let undoSnapshot = null;
+      let undoBatchOpen = false;
+      const nativeSetItem = localStorage.setItem.bind(localStorage);
+      const nativeRemoveItem = localStorage.removeItem.bind(localStorage);
+      const trackedKeys = [
+        'my_money_pro_v1',
+        'my_money_pro_psx_calc_v2',
+        'my_money_pro_psx_policy_v2',
+        'my_money_pro_excel_sheet_v1',
+        'my_money_daily_notes_v1',
+        'my_money_daily_link_v1',
+        'my_money_monthly_archive_v1',
+        'my_money_notes_v1',
+        'my_money_pinned_months_v1'
+      ];
+      localStorage.setItem = function(k, v) {
+        if (trackedKeys.includes(k) && !undoBatchOpen) {
+          undoSnapshot = {};
+          trackedKeys.forEach(key => undoSnapshot[key] = localStorage.getItem(key));
+          undoBatchOpen = true;
+          const undoButton = document.getElementById('undoBtn');
+          if (undoButton) undoButton.disabled = false;
+          // Multiple saves made by one user action form one undo step.
+          setTimeout(() => { undoBatchOpen = false; }, 0);
+        }
+        return nativeSetItem(k, v);
+      };
+      localStorage.removeItem = function(k) {
+        if (trackedKeys.includes(k) && !undoBatchOpen) {
+          undoSnapshot = {};
+          trackedKeys.forEach(key => undoSnapshot[key] = localStorage.getItem(key));
+          undoBatchOpen = true;
+          const undoButton = document.getElementById('undoBtn');
+          if (undoButton) undoButton.disabled = false;
+          setTimeout(() => { undoBatchOpen = false; }, 0);
+        }
+        return nativeRemoveItem(k);
+      };
+      document.getElementById('undoBtn').addEventListener('click', () => {
+        if (!undoSnapshot) return;
+        trackedKeys.forEach(key => {
+          const value = undoSnapshot[key];
+          if (value === null) nativeRemoveItem(key);
+          else nativeSetItem(key, value);
+        });
+        undoSnapshot = null;
+        undoBatchOpen = false;
+        document.getElementById('undoBtn').disabled = true;
+        try {
+          sessionStorage.setItem('my_money_undo_keep_unlocked', '1');
+          sessionStorage.setItem('my_money_undo_restore_view', JSON.stringify({year:curYear,month:curMonth,tab:curTab}));
+        } catch (e) {}
+        location.reload();
+      });
       const KEY = 'my_money_pro_v1', CALC_KEY = 'my_money_pro_psx_calc_v2', POL_KEY = 'my_money_pro_psx_policy_v2', SHEET_KEY = 'my_money_pro_excel_sheet_v1', THEME_KEY = 'my_money_theme';
+      const DAILY_KEY = 'my_money_daily_notes_v1', DAILY_LINK_KEY = 'my_money_daily_link_v1';
       const MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
       const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
       const ASSET_CATS = ['Gold','Silver','PSX Shares','Crypto','Business','Other'];
       const PALETTE = ['#10b981','#2563eb','#7c3aed','#f59e0b','#ec4899','#0d9488','#6366f1','#ef4444'];
       const now = new Date();
       let curYear = now.getFullYear(), curMonth = now.getMonth(), curTab = 'home', assetFilter = 'All', histType = 'all', histAcc = 'all', histScope = 'month', histQuery = '', activeCell = { r: 0, c: 0 }, policyExpanded = false, modalCb = null;
+      try {
+        const undoView = JSON.parse(sessionStorage.getItem('my_money_undo_restore_view') || 'null');
+        if (undoView) {
+          if (Number.isInteger(undoView.year) && Number.isInteger(undoView.month)) { curYear=undoView.year; curMonth=undoView.month; }
+          if (typeof undoView.tab === 'string') curTab=undoView.tab;
+          sessionStorage.removeItem('my_money_undo_restore_view');
+        }
+      } catch(e) {}
       let sheetZoom = 1, sheetFit = false;
       const expandedBreakdowns = {};
 
       const toMonthKey = (y, m) => `${y}-${String(m + 1).padStart(2, '0')}`;
+      const transactionMonthKey = (t) => String(t.month || t.date || '').slice(0, 7);
       const todayISO = () => `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`;
       const uid = (p) => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
       const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -472,54 +614,128 @@
       let calcPolicy = { commRate: 0.15, provinceKey: '15', cgtRate: 15, tradeMode: 'delivery', ...loadJSON(POL_KEY, () => ({})) };
       let calcRows = loadJSON(CALC_KEY, () => [{ id: 'c_1', symbol: 'OGDC', buyPrice: 100, qty: 1000, sellPrice: 110 }]);
       let sheetData = loadJSON(SHEET_KEY, () => ({ rows: 25, cols: 6, cells: {} }));
+      let dailyStore = loadJSON(DAILY_KEY, () => ({}));
+      let dailyLinkSettings = loadJSON(DAILY_LINK_KEY, () => ({ enabled: true, accountId: '' }));
+      dailyLinkSettings.enabled = true; // Daily expenses always reduce the selected account.
+      const PINNED_MONTHS_KEY = 'my_money_pinned_months_v1';
+      let pinnedSummaryMonths = loadJSON(PINNED_MONTHS_KEY, () => []);
+      const savePinnedSummaryMonths = () => localStorage.setItem(PINNED_MONTHS_KEY, JSON.stringify(pinnedSummaryMonths));
+      const NOTES_KEY = 'my_money_notes_v1';
+      let notesData = loadJSON(NOTES_KEY, () => []);
+      let activeNoteId = notesData[0]?.id || null;
+      const saveNotes = () => localStorage.setItem(NOTES_KEY, JSON.stringify(notesData));
+      const MONTHLY_ARCHIVE_KEY = 'my_money_monthly_archive_v1';
+      let monthlyArchive = loadJSON(MONTHLY_ARCHIVE_KEY, () => ({}));
+      const saveMonthlyArchive = () => localStorage.setItem(MONTHLY_ARCHIVE_KEY, JSON.stringify(monthlyArchive));
+      let dailyYear = curYear, dailyMonth = curMonth;
 
-      const saveState = () => localStorage.setItem(KEY, JSON.stringify(state));
+      const saveState = () => { localStorage.setItem(KEY, JSON.stringify(state)); refreshSelectedMonthSnapshot(); };
       const savePol = () => localStorage.setItem(POL_KEY, JSON.stringify(calcPolicy));
       const saveCalc = () => localStorage.setItem(CALC_KEY, JSON.stringify(calcRows));
       const saveSheet = () => localStorage.setItem(SHEET_KEY, JSON.stringify(sheetData));
-      const M_OVR_KEY = 'my_money_monthly_overrides_v1';
-      let monthlyOverrides = loadJSON(M_OVR_KEY, () => ({}));
-      const saveMonthlyOverrides = () => localStorage.setItem(M_OVR_KEY, JSON.stringify(monthlyOverrides));
+      const saveDaily = () => localStorage.setItem(DAILY_KEY, JSON.stringify(dailyStore));
+      const saveDailyLink = () => localStorage.setItem(DAILY_LINK_KEY, JSON.stringify(dailyLinkSettings));
 
-      function monthTxTotals(m) {
-        const txs = state.transactions.filter(t => t.month === m);
-        const inc = txs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
-        const sp = txs.filter(t => t.type === 'expense' || t.type === 'bill').reduce((s, t) => s + (Number(t.amount) || 0), 0);
-        return { inc, sp };
+      function dailyTotalForMonth(mk) {
+        const raw = dailyStore[mk];
+        if (!raw) return 0;
+        if (Array.isArray(raw)) return raw.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+        return Object.values(raw).reduce((s, e) => s + (Number(e && e.amount) || 0), 0);
       }
 
-      function monthEffectiveTotals(m) {
-        const base = monthTxTotals(m);
-        const ovr = monthlyOverrides[m];
-        const inc = (ovr && ovr.income !== undefined && ovr.income !== null && ovr.income !== '') ? (Number(ovr.income) || 0) : base.inc;
-        const sp = (ovr && ovr.spent !== undefined && ovr.spent !== null && ovr.spent !== '') ? (Number(ovr.spent) || 0) : base.sp;
-        return { inc, sp, net: inc - sp };
+      function defaultDailyAccountId() {
+        return state.accounts[0]?.id || '';
       }
-
-      function accountBalance(id) {
+      function dailyEntriesForMonth(mk) {
+        const raw = dailyStore[mk];
+        if (!raw) return [];
+        return Array.isArray(raw) ? raw : Object.values(raw || {});
+      }
+      function dailyAmountForAccountEntry(entry, accId) {
+        if (entry && entry.accountAllocations && typeof entry.accountAllocations === 'object') {
+          return Number(entry.accountAllocations[accId]) || 0;
+        }
+        return (entry && (entry.accountId || defaultDailyAccountId()) === accId)
+          ? (Number(entry.amount) || 0) : 0;
+      }
+      function dailySpendForAccountInMonth(accId, monthKey) {
+        return dailyEntriesForMonth(monthKey).reduce((sum, entry) => sum + dailyAmountForAccountEntry(entry, accId), 0);
+      }
+      function dailySpendForAccount(accId, throughMonth = null) {
+        if (!accId) return 0;
+        let total = 0;
+        for (const [mk] of Object.entries(dailyStore)) {
+          if (throughMonth && mk > throughMonth) continue;
+          total += dailySpendForAccountInMonth(accId, mk);
+        }
+        return total;
+      }
+      function accountBalanceAtMonth(id, throughMonth = null) {
+        const acc = state.accounts.find(a => a.id === id);
+        if (!acc) return 0;
+        if (throughMonth && acc.createdMonth && acc.createdMonth > throughMonth) return 0;
+        let balance = Number(acc.opening) || 0;
+        for (const t of state.transactions) {
+          const tm = String(t.month || t.date || '').slice(0, 7);
+          if (throughMonth && (!tm || tm > throughMonth)) continue;
+          const amt = Number(t.amount) || 0;
+          if (t.type === 'income' && t.accountId === id) balance += amt;
+          else if ((t.type === 'expense' || t.type === 'bill') && t.accountId === id) balance -= amt;
+          else if (t.type === 'transfer') {
+            if (t.accountId === id) balance -= amt;
+            if (t.toAccountId === id) balance += amt;
+          }
+        }
+        // Apply month-specific balance corrections without rewriting earlier months.
+        if (acc.balanceAdjustments && typeof acc.balanceAdjustments === 'object') {
+          for (const [mk, delta] of Object.entries(acc.balanceAdjustments)) {
+            if (!throughMonth || mk <= throughMonth) balance += Number(delta) || 0;
+          }
+        }
+        // Daily spending is charged to the selected account and carried forward.
+        balance -= dailySpendForAccount(id, throughMonth);
+        return balance;
+      }
+      function accountBalanceRaw(id) {
         const acc = state.accounts.find(a => a.id === id);
         if (!acc) return 0;
         let bal = Number(acc.opening) || 0;
         for (const t of state.transactions) {
-          if (t.type === 'income' && t.accountId === id) bal += Number(t.amount) || 0;
-          else if ((t.type === 'expense' || t.type === 'bill') && t.accountId === id) bal -= Number(t.amount) || 0;
-          else if (t.type === 'transfer') { if (t.accountId === id) bal -= Number(t.amount) || 0; if (t.toAccountId === id) bal += Number(t.amount) || 0; }
-        }
-        if (state.accounts[0] && state.accounts[0].id === id && typeof monthlyOverrides !== 'undefined') {
-          const allMonths = new Set([...state.transactions.map(t => t.month).filter(Boolean), ...Object.keys(monthlyOverrides || {})]);
-          let ovrDelta = 0;
-          for (const m of allMonths) {
-            const base = monthTxTotals(m);
-            const eff = monthEffectiveTotals(m);
-            ovrDelta += (eff.net - (base.inc - base.sp));
+          const amt = Number(t.amount) || 0;
+          if (t.type === 'income' && t.accountId === id) bal += amt;
+          else if ((t.type === 'expense' || t.type === 'bill') && t.accountId === id) bal -= amt;
+          else if (t.type === 'transfer') {
+            if (t.accountId === id) bal -= amt;
+            if (t.toAccountId === id) bal += amt;
           }
-          bal += ovrDelta;
         }
+        if (acc.balanceAdjustments && typeof acc.balanceAdjustments === 'object') {
+          for (const delta of Object.values(acc.balanceAdjustments)) bal += Number(delta) || 0;
+        }
+        bal -= dailySpendForAccount(id);
         return bal;
       }
-      const totalCash = () => state.accounts.reduce((s, a) => s + accountBalance(a.id), 0);
-      const totalAssets = () => state.assets.reduce((s, a) => s + (Number(a.value) || 0), 0);
+      function accountBalance(id) { return accountBalanceAtMonth(id, toMonthKey(curYear, curMonth)); }
+      const selectedMonthKey = () => toMonthKey(curYear, curMonth);
+      const accountsAtMonth = (monthKey = selectedMonthKey()) => state.accounts
+        .filter(a => !a.createdMonth || a.createdMonth <= monthKey);
+      function assetValueAtMonth(asset, monthKey = selectedMonthKey()) {
+        let value = Number(asset.value) || 0;
+        const history = asset.valueHistory && typeof asset.valueHistory === 'object' ? asset.valueHistory : {};
+        const keys = Object.keys(history).filter(k => /^\d{4}-\d{2}$/.test(k) && k <= monthKey).sort();
+        if (keys.length) value = Number(history[keys[keys.length - 1]]) || 0;
+        return value;
+      }
+      const assetsAtMonth = (monthKey = selectedMonthKey()) => state.assets
+        .filter(a => !a.createdMonth || a.createdMonth <= monthKey)
+        .map(a => ({ ...a, value: assetValueAtMonth(a, monthKey) }));
+      const totalCash = () => accountsAtMonth().reduce((s, a) => s + accountBalanceAtMonth(a.id, selectedMonthKey()), 0);
+      const totalAssets = () => assetsAtMonth().reduce((s, a) => s + (Number(a.value) || 0), 0);
+      const totalAssetsAtMonth = (monthKey) => assetsAtMonth(monthKey)
+        .reduce((sum, a) => sum + (Number(a.value) || 0), 0);
       const accOpts = (sel) => state.accounts.map(a => `<option value="${a.id}" ${a.id===sel?'selected':''}>${esc(a.name)}</option>`).join('');
+
+      function syncDailyLinkControls() { /* Daily spending is always linked by each row's account selection. */ }
 
       function renderRing(svgId, legendId, segs, centerTotal) {
         const sum = segs.reduce((s, x) => s + Math.max(0, x.v), 0) || 1;
@@ -555,7 +771,7 @@
       document.getElementById('modalForm').onsubmit = (e) => { e.preventDefault(); if (modalCb) modalCb(new FormData(e.target)); };
 
       function openTxModal(mode, existing) {
-        const tx = existing || { type: mode || 'expense', date: todayISO(), accountId: state.accounts[0]?.id || '', toAccountId: state.accounts[1]?.id || state.accounts[0]?.id || '', category: mode === 'income' ? 'Shop Profit' : 'Groceries', payee: '', note: '', amount: '' };
+        const tx = existing || { type: mode || 'expense', date: (toMonthKey(curYear,curMonth)===todayISO().slice(0,7)?todayISO():toMonthKey(curYear,curMonth)+'-01'), accountId: state.accounts[0]?.id || '', toAccountId: state.accounts[1]?.id || state.accounts[0]?.id || '', category: mode === 'income' ? 'Shop Profit' : 'Groceries', payee: '', note: '', amount: '' };
         openModal(existing ? 'Edit Transaction' : `New ${tx.type.toUpperCase()}`, `
           <div><label class="form-lbl">Type</label><select class="select" name="type"><option value="income" ${tx.type==='income'?'selected':''}>Income</option><option value="expense" ${tx.type==='expense'?'selected':''}>Expense</option><option value="transfer" ${tx.type==='transfer'?'selected':''}>Transfer</option><option value="bill" ${tx.type==='bill'?'selected':''}>Bill</option></select></div>
           <div class="filter-grid" style="gap:12px;"><div><label class="form-lbl">Date</label><input class="input" type="date" name="date" value="${esc(tx.date)}" required /></div><div><label class="form-lbl">Amount</label><input class="input tabular" type="number" step="any" name="amount" value="${esc(tx.amount)}" required /></div></div>
@@ -585,24 +801,28 @@
           }
           <button class="btn-sm btn-primary btn-full" type="submit">${existing ? 'Save Changes' : 'Add Account'}</button>
         `, fd => {
+          protectEarlierMonthsBeforeBalanceChange();
           const nameVal = String(fd.get('name') || '').trim();
           const typeVal = String(fd.get('type') || 'Bank').trim();
           if (existing) {
             const targetBal = Number(fd.get('balance'));
             const safeTarget = Number.isFinite(targetBal) ? targetBal : 0;
-            const currentTxDelta = accountBalance(existing.id) - (Number(existing.opening) || 0);
+            const currentBalance = accountBalance(existing.id);
+            const delta = safeTarget - currentBalance;
             existing.name = nameVal;
             existing.type = typeVal;
-            existing.opening = safeTarget - currentTxDelta;
+            existing.balanceAdjustments = existing.balanceAdjustments || {};
+            const monthKey = toMonthKey(curYear, curMonth);
+            existing.balanceAdjustments[monthKey] = (Number(existing.balanceAdjustments[monthKey]) || 0) + delta;
           } else {
-            state.accounts.push({ id: uid('acc'), name: nameVal, type: typeVal, opening: Number(fd.get('opening')) || 0 });
+            state.accounts.push({ id: uid('acc'), name: nameVal, type: typeVal, opening: Number(fd.get('opening')) || 0, createdMonth: toMonthKey(curYear, curMonth) });
           }
           saveState(); closeModal(); render(); toast(existing ? 'Account updated' : 'Account added');
         });
       }
 
       function openAssetModal(existing) {
-        const a = existing || { category: ASSET_CATS[0], name: '', qty: '', cost: '', value: '' };
+        const a = existing ? { ...existing, value: assetValueAtMonth(existing, selectedMonthKey()) } : { category: ASSET_CATS[0], name: '', qty: '', cost: '', value: '' };
         openModal(existing ? 'Edit Asset' : 'Add Asset', `
           <div><label class="form-lbl">Category</label><select class="select" name="category">${ASSET_CATS.map(c=>`<option ${c===a.category?'selected':''}>${c}</option>`).join('')}</select></div>
           <div><label class="form-lbl">Name</label><input class="input" name="name" value="${esc(a.name)}" required /></div>
@@ -613,14 +833,16 @@
           </div>
           <button class="btn-sm btn-primary btn-full" type="submit">${existing ? 'Save Changes' : 'Add'}</button>
         `, fd => {
+          protectEarlierMonthsBeforeBalanceChange();
           if (existing) {
             existing.category = String(fd.get('category'));
             existing.name = String(fd.get('name'));
             existing.qty = String(fd.get('qty')||'');
             existing.cost = Number(fd.get('cost'))||0;
-            existing.value = Number(fd.get('value'))||0;
+            existing.valueHistory = existing.valueHistory || {};
+            existing.valueHistory[toMonthKey(curYear, curMonth)] = Number(fd.get('value'))||0;
           } else {
-            state.assets.push({ id: uid('ast'), category: String(fd.get('category')), name: String(fd.get('name')), qty: String(fd.get('qty')||''), cost: Number(fd.get('cost'))||0, value: Number(fd.get('value'))||0 });
+            state.assets.push({ id: uid('ast'), category: String(fd.get('category')), name: String(fd.get('name')), qty: String(fd.get('qty')||''), cost: Number(fd.get('cost'))||0, value: Number(fd.get('value'))||0, createdMonth: toMonthKey(curYear, curMonth) });
           }
           saveState(); closeModal(); render(); toast(existing ? 'Asset updated' : 'Asset added');
         });
@@ -645,23 +867,34 @@
         });
       }
 
+      function monthSnapshotForView(monthKey) {
+        return monthlyArchive && monthlyArchive[monthKey] ? monthlyArchive[monthKey] : null;
+      }
       function renderHome() {
-        const cash = totalCash(), assets = totalAssets(), net = cash + assets, mk = toMonthKey(curYear, curMonth);
+        const mk = toMonthKey(curYear, curMonth);
+        const savedMonth = monthSnapshotForView(mk);
+        const cash = savedMonth
+          ? Number(savedMonth.closingCash ?? ((Number(savedMonth.banks)||0) + (Number(savedMonth.cash)||0)))
+          : totalCash();
+        const assets = savedMonth ? Number(savedMonth.assets)||0 : totalAssets();
+        const net = savedMonth ? Number(savedMonth.closingNetWorth ?? (cash+assets)) : cash + assets;
         document.getElementById('headerNetWorth').textContent = `Rs. ${fmtCompact(net)}`;
         document.getElementById('heroNetWorth').textContent = fmtPKR(net);
-        const psx = state.assets.filter(a=>a.category==='PSX Shares').reduce((s,a)=>s+(Number(a.value)||0),0);
-        const cr = state.assets.filter(a=>a.category==='Crypto').reduce((s,a)=>s+(Number(a.value)||0),0);
-        document.getElementById('heroPills').innerHTML = `<div class="hero-pill"><div class="hero-sub">Cash</div><div class="tabular" style="font-weight:850;">${fmtPKR(cash)}</div></div><div class="hero-pill"><div class="hero-sub">PSX</div><div class="tabular" style="font-weight:850;">${fmtPKR(psx)}</div></div><div class="hero-pill"><div class="hero-sub">Crypto</div><div class="tabular" style="font-weight:850;">${fmtPKR(cr)}</div></div>`;
-        const effM = monthEffectiveTotals(mk);
-        const inc = effM.inc;
-        const sp = effM.sp;
+        const visibleAssets = savedMonth && Array.isArray(savedMonth.assetItems) ? savedMonth.assetItems : assetsAtMonth(mk);
+        const psx = visibleAssets.filter(a=>a.category==='PSX Shares').reduce((s,a)=>s+(Number(a.value)||0),0);
+        const cr = visibleAssets.filter(a=>a.category==='Crypto').reduce((s,a)=>s+(Number(a.value)||0),0);
+        const otherAssets = visibleAssets.filter(a=>!['PSX Shares','Crypto'].includes(a.category)).reduce((s,a)=>s+(Number(a.value)||0),0);
+        document.getElementById('heroPills').innerHTML = `<div class="hero-pill"><div class="hero-sub">Cash</div><div class="tabular" style="font-weight:850;">${fmtPKR(cash)}</div></div><div class="hero-pill"><div class="hero-sub">PSX</div><div class="tabular" style="font-weight:850;">${fmtPKR(psx)}</div></div><div class="hero-pill"><div class="hero-sub">Crypto</div><div class="tabular" style="font-weight:850;">${fmtPKR(cr)}</div></div><div class="hero-pill"><div class="hero-sub">Other Assets</div><div class="tabular" style="font-weight:850;">${fmtPKR(otherAssets)}</div></div>`;
+        const mtx = state.transactions.filter(t=>transactionMonthKey(t)===mk);
+        const inc = mtx.filter(t=>t.type==='income').reduce((s,t)=>s+(Number(t.amount)||0),0);
+        const dailyLinkedSp = dailyTotalForMonth(mk);
+        const sp = mtx.filter(t=>t.type==='expense'||t.type==='bill').reduce((s,t)=>s+(Number(t.amount)||0),0) + dailyLinkedSp;
         document.getElementById('cfIncome').textContent = fmtPKR(inc);
         document.getElementById('cfSpent').textContent = fmtPKR(sp);
         const nEl = document.getElementById('cfNet'); nEl.textContent = fmtPKR(inc - sp); nEl.className = `tabular ${inc-sp>=0?'c-green':'c-red'}`;
         document.getElementById('savingsBadge').textContent = `${inc>0?Math.round(((inc-sp)/inc)*100):0}% saved`;
         const unpaid = state.bills.filter(b=>!b.paidMonths?.[mk]).reduce((s,b)=>s+(Number(b.amount)||0),0);
         document.getElementById('safeToSpendBadge').textContent = `Safe: ${fmtCompact(cash-unpaid)}`;
-        const otherAssets = Math.max(0, assets - psx - cr);
         const segs = [
           { l:'Cash', v:Math.max(0,cash), c:'#10b981' },
           { l:'PSX', v:Math.max(0,psx), c:'#2563eb' },
@@ -672,26 +905,36 @@
       }
 
       function renderAccounts() {
-        const cash = totalCash();
+        const mk = selectedMonthKey();
+        const savedMonth = monthSnapshotForView(mk);
+        const visibleAccounts = savedMonth && Array.isArray(savedMonth.accountItems) ? savedMonth.accountItems : accountsAtMonth(mk);
+        const balanceFor = a => Number(a.balance ?? accountBalanceAtMonth(a.id, mk)) || 0;
+        const cash = savedMonth
+          ? Number(savedMonth.closingCash ?? ((Number(savedMonth.banks)||0)+(Number(savedMonth.cash)||0)))
+          : totalCash();
         document.getElementById('accountsTotalSub').textContent = `Total: ${fmtPKR(cash)}`;
         document.getElementById('accountsRingTotal').textContent = fmtPKR(cash);
-        const accSegs = state.accounts.map((a, i) => ({ l: a.name, v: Math.max(0, accountBalance(a.id)), c: PALETTE[i % PALETTE.length] }));
+        const accSegs = visibleAccounts.map((a, i) => ({ l: a.name, v: Math.max(0, balanceFor(a)), c: PALETTE[i % PALETTE.length] }));
         renderRing('accountsRingChart', 'accountsRingLegend', accSegs, cash);
-        document.getElementById('accountsList').innerHTML = state.accounts.map(a => {
-          const bal = accountBalance(a.id);
-          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(a.name)}</div><div class="item-sub">${esc(a.type)} · Open ${fmtPKR(a.opening)}</div></div><div class="item-amt tabular ${bal>=0?'c-green':'c-red'}">${fmtPKR(bal)}</div></div><div class="item-actions"><button class="link-btn c-blue" data-ea="${a.id}">Edit</button><button class="link-btn c-red" data-da="${a.id}">Delete</button></div></div>`;
+        document.getElementById('accountsList').innerHTML = visibleAccounts.map(a => {
+          const bal = balanceFor(a);
+          const actions = `<div class="item-actions"><button class="link-btn c-blue" data-ea="${a.id}">Edit</button><button class="link-btn c-red" data-da="${a.id}">Delete</button></div>`;
+          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(a.name)}</div><div class="item-sub">${esc(a.type)} · Open ${fmtPKR(a.opening)}</div></div><div class="item-amt tabular ${bal>=0?'c-green':'c-red'}">${fmtPKR(bal)}</div></div>${actions}</div>`;
         }).join('');
         document.querySelectorAll('[data-ea]').forEach(b => b.onclick = () => openAccountModal(state.accounts.find(x => x.id === b.dataset.ea)));
         document.querySelectorAll('[data-da]').forEach(b => b.onclick = () => { state.accounts = state.accounts.filter(x => x.id !== b.dataset.da); saveState(); render(); });
       }
 
       function renderAssets() {
-        const tot = totalAssets();
+        const mk = selectedMonthKey();
+        const savedMonth = monthSnapshotForView(mk);
+        const visibleAssets = savedMonth && Array.isArray(savedMonth.assetItems) ? savedMonth.assetItems : assetsAtMonth(mk);
+        const tot = savedMonth ? Number(savedMonth.assets)||0 : visibleAssets.reduce((sum,a)=>sum+(Number(a.value)||0),0);
         document.getElementById('assetsSummarySub').textContent = `Value: ${fmtPKR(tot)}`;
         document.getElementById('assetsRingTotal').textContent = fmtPKR(tot);
         const catTotals = ASSET_CATS.map((cat, i) => ({
           l: cat,
-          v: state.assets.filter(a => a.category === cat).reduce((s, a) => s + (Number(a.value) || 0), 0),
+          v: visibleAssets.filter(a => a.category === cat).reduce((s, a) => s + (Number(a.value) || 0), 0),
           c: PALETTE[i % PALETTE.length]
         })).filter(x => x.v > 0);
         renderRing('assetsRingChart', 'assetsRingLegend', catTotals, tot);
@@ -699,174 +942,180 @@
         const cb = document.getElementById('assetCategoryChips');
         cb.innerHTML = cats.map(c => `<button class="chip ${assetFilter===c?'active':''}" data-af="${c}">${c}</button>`).join('');
         cb.querySelectorAll('[data-af]').forEach(b => b.onclick = () => { assetFilter = b.dataset.af; renderAssets(); });
-        document.getElementById('assetsList').innerHTML = state.assets.filter(a => assetFilter==='All'||a.category===assetFilter).map(a => {
+        document.getElementById('assetsList').innerHTML = visibleAssets.filter(a => assetFilter==='All'||a.category===assetFilter).map(a => {
           const p = (Number(a.value)||0) - (Number(a.cost)||0);
-          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(a.name)} <span class="badge badge-purple">${esc(a.category)}</span></div><div class="item-sub">Qty: ${esc(a.qty||'-')} · Cost ${fmtPKR(a.cost)}</div></div><div class="item-amt tabular">${fmtPKR(a.value)}<div class="item-sub ${p>=0?'c-green':'c-red'}" style="font-weight:850;">${p>=0?'+':''}${fmtPKR(p)}</div></div></div><div class="item-actions"><button class="link-btn c-blue" data-es="${a.id}">Edit</button><button class="link-btn c-red" data-ds="${a.id}">Delete</button></div></div>`;
+          const actions = `<div class="item-actions"><button class="link-btn c-blue" data-es="${a.id}">Edit</button><button class="link-btn c-red" data-ds="${a.id}">Delete</button></div>`;
+          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(a.name)} <span class="badge badge-purple">${esc(a.category)}</span></div><div class="item-sub">Qty: ${esc(a.qty||'-')} · Cost ${fmtPKR(a.cost)}</div></div><div class="item-amt tabular">${fmtPKR(a.value)}<div class="item-sub ${p>=0?'c-green':'c-red'}">${p>=0?'+':''}${fmtPKR(p)}</div></div></div>${actions}</div>`;
         }).join('');
         document.querySelectorAll('[data-es]').forEach(b => b.onclick = () => openAssetModal(state.assets.find(x => x.id === b.dataset.es)));
         document.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { state.assets = state.assets.filter(x => x.id !== b.dataset.ds); saveState(); render(); });
       }
 
-      function computeMonthlyChain() {
-        const mk = toMonthKey(curYear, curMonth);
-        const set = new Set([
-          mk,
-          ...state.transactions.map(t => t.month).filter(Boolean),
-          ...Object.keys(monthlyOverrides || {})
-        ]);
-        const existingSorted = Array.from(set).sort();
-        const monthsAsc = [];
-        if (existingSorted.length > 0) {
-          const [sy, sm] = existingSorted[0].split('-').map(Number);
-          const [ey, em] = existingSorted[existingSorted.length - 1].split('-').map(Number);
-          let y = sy, m = sm - 1;
-          while (y < ey || (y === ey && m <= em - 1)) {
-            monthsAsc.push(toMonthKey(y, m));
-            m++;
-            if (m > 11) { m = 0; y++; }
-          }
-        }
-        const assetsTotal = totalAssets();
-        const exactCashOnly = state.accounts
-          .filter(a => String(a.type || '').trim().toLowerCase() === 'cash')
-          .reduce((s, a) => s + accountBalance(a.id), 0);
-        const liveBanksOnly = state.accounts
-          .filter(a => String(a.type || '').trim().toLowerCase() !== 'cash')
-          .reduce((s, a) => s + accountBalance(a.id), 0);
+      function makeMonthlySnapshot(monthKey, live = false) {
+        const txs = state.transactions.filter(t => transactionMonthKey(t) === monthKey);
+        const inc = txs.filter(t => t.type === 'income').reduce((sum,t)=>sum+(Number(t.amount)||0),0);
+        const regularSpent = txs.filter(t => t.type === 'expense' || t.type === 'bill').reduce((sum,t)=>sum+(Number(t.amount)||0),0);
+        const dailySpent = dailyLinkSettings.enabled ? dailyTotalForMonth(monthKey) : 0;
+        const sp = regularSpent + dailySpent;
+        const monthAccounts = accountsAtMonth(monthKey);
+        const balances = monthAccounts.map(account => ({
+          account: { id: account.id, name: account.name, type: account.type, opening: Number(account.opening)||0 },
+          balance: live ? accountBalance(account.id) : accountBalanceAtMonth(account.id, monthKey)
+        }));
+        const assetItems = assetsAtMonth(monthKey).map(a => ({
+          id:a.id, category:a.category, name:a.name, qty:a.qty||'', cost:Number(a.cost)||0, value:assetValueAtMonth(a, monthKey)
+        }));
+        const accountItems = balances.map(x => ({...x.account, balance:x.balance}));
+        const cash = balances.filter(x => String(x.account.type||'').trim().toLowerCase()==='cash')
+          .reduce((sum,x)=>sum+x.balance,0);
+        const allAccounts = balances.reduce((sum,x)=>sum+x.balance,0);
+        const assets = totalAssetsAtMonth(monthKey);
+        return {
+          month: monthKey, inc, sp, net: inc-sp,
+          banks: allAccounts-cash, cash, assets,
+          nw: allAccounts+assets,
+          accountBalances: Object.fromEntries(balances.map(x => [x.account.id, x.balance])),
+          accountItems, assetItems,
+          savedAt: Date.now()
+        };
+      }
 
-        const monthStats = {};
-        let prevNW = null;
+      function monthKeyToDate(key) { const [y,m] = key.split('-').map(Number); return new Date(y, m-1, 1); }
+      function shiftMonthKey(key, delta) { const d = monthKeyToDate(key); d.setMonth(d.getMonth()+delta); return toMonthKey(d.getFullYear(), d.getMonth()); }
+      function monthLabel(key) { const d = monthKeyToDate(key); return `${MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}`; }
 
-        for (const m of monthsAsc) {
-          const eff = monthEffectiveTotals(m);
-          let adjBanks = liveBanksOnly;
-          for (const other of monthsAsc) {
-            if (other <= m) continue;
-            const baseO = monthTxTotals(other);
-            const effO = monthEffectiveTotals(other);
-            adjBanks -= (effO.net - (baseO.inc - baseO.sp));
-          }
-          const nw = adjBanks + exactCashOnly + assetsTotal;
-          const delta = prevNW === null ? null : (nw - prevNW);
-          monthStats[m] = {
-            inc: eff.inc,
-            sp: eff.sp,
-            net: eff.net,
-            banks: adjBanks,
-            cash: exactCashOnly,
-            assets: assetsTotal,
-            nw,
-            delta
+      function buildMonthlyStatement(monthKey) {
+        const archived = monthlyArchive && monthlyArchive[monthKey];
+        if (archived) {
+          const openingCash = Number(archived.openingCash ?? archived.opening ?? 0);
+          // closingCash is already the combined bank + cash total in new archives.
+          // Only add the separate cash field for legacy records without closingCash.
+          const closingCash = archived.closingCash != null
+            ? Number(archived.closingCash) || 0
+            : (Number(archived.banks) || 0) + (Number(archived.cash) || 0);
+          const assets = Number(archived.assets || 0);
+          return {
+            monthKey,
+            income: Number(archived.income ?? archived.inc ?? 0),
+            spent: Number(archived.spent ?? archived.sp ?? 0),
+            net: Number(archived.net || 0),
+            openingCash,
+            closingCash,
+            assets,
+            closingNetWorth: Number(archived.closingNetWorth ?? archived.nw ?? (closingCash + assets))
           };
-          prevNW = nw;
         }
-        return { monthsAsc, monthStats, mk };
+        const txs = state.transactions.filter(t => transactionMonthKey(t) === monthKey);
+        const income = txs.filter(t => t.type === 'income').reduce((sum,t)=>sum+(Number(t.amount)||0),0);
+        const regularSpent = txs.filter(t => t.type === 'expense' || t.type === 'bill').reduce((sum,t)=>sum+(Number(t.amount)||0),0);
+        const spent = regularSpent + dailyTotalForMonth(monthKey);
+        const previousKey = shiftMonthKey(monthKey, -1);
+        const openingCash = state.accounts.reduce((sum,a)=>sum+accountBalanceAtMonth(a.id,previousKey),0);
+        const closingCash = state.accounts.reduce((sum,a)=>sum+accountBalanceAtMonth(a.id,monthKey),0);
+        const assets = totalAssetsAtMonth(monthKey);
+        return {monthKey,income,spent,net:income-spent,openingCash,closingCash,assets,closingNetWorth:closingCash+assets};
       }
 
-      function syncMonthlyCardsOnly() {
-        const { monthsAsc, monthStats } = computeMonthlyChain();
-        const fmtNum = (n) => `${(Number(n)||0)<0?'-':''}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
-        const fmtSigned = (n) => `${(Number(n)||0)>=0?'+':'-'}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
-
-        for (const m of monthsAsc) {
-          document.querySelectorAll(`[data-pm="${m}"]`).forEach(card => {
-            const st = monthStats[m];
-            const nwEl = card.querySelector('.js-m-nw');
-            if (nwEl) nwEl.textContent = fmtNum(st.nw);
-            const deltaEl = card.querySelector('.js-m-delta');
-            if (deltaEl) {
-              if (st.delta !== null && st.delta !== 0) {
-                const up = st.delta > 0;
-                deltaEl.className = `m-delta-pill tabular js-m-delta ${up ? 'm-delta-up' : 'm-delta-down'}`;
-                deltaEl.textContent = `${up ? '▲' : '▼'} ${fmtSigned(st.delta)}`;
-              } else {
-                deltaEl.className = 'm-delta-pill tabular js-m-delta';
-                deltaEl.textContent = '0';
-              }
-            }
-            const netEl = card.querySelector('.js-m-net');
-            if (netEl) {
-              netEl.textContent = fmtNum(st.net);
-              netEl.className = `m-cell-val js-m-net ${st.net >= 0 ? 'c-green' : 'c-red'}`;
-            }
-            const banksEl = card.querySelector('.js-m-banks');
-            if (banksEl) banksEl.textContent = fmtNum(st.banks);
-            const incInp = card.querySelector('.js-m-inc-inp');
-            if (incInp && document.activeElement !== incInp) incInp.value = String(st.inc);
-            const spInp = card.querySelector('.js-m-sp-inp');
-            if (spInp && document.activeElement !== spInp) spInp.value = String(st.sp);
-          });
-        }
+      function archiveMonthIfMissing(monthKey) {
+        const existing = monthlyArchive[monthKey];
+        // Rebuild from month-dated account adjustments, asset value history,
+        // transactions and daily expenses. Older cached totals may be stale.
+        const snap = makeMonthlySnapshot(monthKey, false);
+        monthlyArchive[monthKey] = {
+          ...(existing || {}),
+          month: monthKey,
+          income: snap.inc,
+          spent: snap.sp,
+          net: snap.net,
+          openingCash: state.accounts.reduce((sum,a)=>sum+accountBalanceAtMonth(a.id,shiftMonthKey(monthKey,-1)),0),
+          closingCash: snap.banks + snap.cash,
+          banks: snap.banks,
+          cash: snap.cash,
+          assets: snap.assets,
+          closingNetWorth: snap.nw,
+          accountBalances: snap.accountBalances,
+          accountItems: snap.accountItems,
+          assetItems: snap.assetItems,
+          savedAt: Date.now()
+        };
+        saveMonthlyArchive();
       }
 
-      window.monthlyEdit = (m, field, val) => {
-        const num = val === '' ? 0 : Math.max(0, Number(val) || 0);
-        monthlyOverrides[m] = monthlyOverrides[m] || {};
-        monthlyOverrides[m][field] = num;
-        saveMonthlyOverrides();
-        syncMonthlyCardsOnly();
-        renderHome();
-        renderAccounts();
-      };
+      function saveLeavingMonthSnapshot(monthKey) {
+        // Freeze a month once; never replace a historical statement with later values.
+        archiveMonthIfMissing(monthKey);
+      }
+
+      function refreshSelectedMonthSnapshot() {
+        const key = toMonthKey(curYear, curMonth);
+        delete monthlyArchive[key];
+        archiveMonthIfMissing(key);
+      }
+
+      function protectEarlierMonthsBeforeBalanceChange() {
+        const selectedKey = toMonthKey(curYear, curMonth);
+        const knownKeys = [
+          ...Object.keys(dailyStore || {}),
+          ...state.transactions.map(t => transactionMonthKey(t)),
+          ...state.accounts.map(a => a.createdMonth || ''),
+          ...state.assets.map(a => a.createdMonth || ''),
+          ...Object.keys(monthlyArchive || {})
+        ].filter(k => /^\d{4}-\d{2}$/.test(k));
+        // Include quiet months in the known history window as well.
+        const startKey = knownKeys.length ? knownKeys.sort()[0] : selectedKey;
+        let cursor = startKey;
+        let guard = 0;
+        while (cursor < selectedKey && guard++ < 240) {
+          archiveMonthIfMissing(cursor);
+          cursor = shiftMonthKey(cursor, 1);
+        }
+        saveMonthlyArchive();
+      }
 
       function renderMonthly() {
-        const { monthsAsc, monthStats, mk } = computeMonthlyChain();
-        const fmtNum = (n) => `${(Number(n)||0)<0?'-':''}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
-        const fmtSigned = (n) => `${(Number(n)||0)>=0?'+':'-'}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
+        const selectedKey = toMonthKey(curYear,curMonth);
+        const known = new Set([selectedKey]);
+        Object.keys(dailyStore).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k)&&k<=selectedKey)known.add(k);});
+        Object.keys(monthlyArchive||{}).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k)&&k<=selectedKey)known.add(k);});
+        state.transactions.forEach(t=>{const k=transactionMonthKey(t);if(/^\d{4}-\d{2}$/.test(k)&&k<=selectedKey)known.add(k);});
+        const months=[...known].sort().reverse();
+        const currentHost=document.getElementById('monthlyStatements');
+        const pinnedHost=document.getElementById('pinnedMonthlyStatements');
+        const picker=document.getElementById('pinMonthSelect');
+        if(!currentHost||!pinnedHost||!picker)return;
 
-        const cardsHtml = monthsAsc.filter(m => m <= mk).reverse().map(m => {
-          const [y, mo] = m.split('-');
-          const st = monthStats[m];
-          let deltaBadge = `<span class="m-delta-pill tabular js-m-delta" style="background:var(--card);color:var(--text-dim);">0</span>`;
-          if (st.delta !== null && st.delta !== 0) {
-            const up = st.delta > 0;
-            deltaBadge = `<span class="m-delta-pill tabular js-m-delta ${up ? 'm-delta-up' : 'm-delta-down'}">${up ? '▲' : '▼'} ${fmtSigned(st.delta)}</span>`;
-          }
-          return `<div class="m-summary-card ${m===mk?'active-month-card':''}" data-pm="${m}">
-            <div class="m-card-head">
-              <span class="m-card-month">${MONTHS_SHORT[(parseInt(mo,10)||1)-1]} ${y}</span>
-              <div class="m-card-nw-wrap">
-                <span class="m-card-nw-lbl">Net Worth</span>
-                <span class="m-card-nw-val tabular js-m-nw">${fmtNum(st.nw)}</span>
-                ${deltaBadge}
-              </div>
-            </div>
-            <div class="m-card-grid tabular">
-              <div class="m-cell">
-                <span class="m-cell-lbl">Income</span>
-                <input class="m-edit-inp m-edit-inc tabular js-m-inc-inp" type="number" step="any" min="0" value="${st.inc}" oninput="monthlyEdit('${m}','income',this.value)" onclick="event.stopPropagation()" />
-              </div>
-              <div class="m-cell">
-                <span class="m-cell-lbl">Spent</span>
-                <input class="m-edit-inp m-edit-sp tabular js-m-sp-inp" type="number" step="any" min="0" value="${st.sp}" oninput="monthlyEdit('${m}','spent',this.value)" onclick="event.stopPropagation()" />
-              </div>
-              <div class="m-cell"><span class="m-cell-lbl">Net</span><span class="m-cell-val js-m-net ${st.net>=0?'c-green':'c-red'}">${fmtNum(st.net)}</span></div>
-              <div class="m-cell"><span class="m-cell-lbl">Banks</span><span class="m-cell-val js-m-banks">${fmtNum(st.banks)}</span></div>
-              <div class="m-cell"><span class="m-cell-lbl">Cash</span><span class="m-cell-val">${fmtNum(st.cash)}</span></div>
-              <div class="m-cell"><span class="m-cell-lbl">Assets</span><span class="m-cell-val c-purple">${fmtNum(st.assets)}</span></div>
-            </div>
+        const statementRow=(k,isCurrent=false)=> {
+          const x=buildMonthlyStatement(k);
+          return `<div class="month-summary-row ${isCurrent?'is-selected':''}">
+            <div class="month-summary-name">${monthLabel(k)} ${isCurrent?'<span class="badge badge-blue">Current</span>':''}</div>
+            <div class="month-summary-metric"><span>Income</span><strong class="c-green tabular">${fmtPKR(x.income)}</strong></div>
+            <div class="month-summary-metric"><span>Spent</span><strong class="c-red tabular">${fmtPKR(x.spent)}</strong></div>
+            <div class="month-summary-metric"><span>Net</span><strong class="tabular ${x.net>=0?'c-green':'c-red'}">${fmtPKR(x.net)}</strong></div>
+            <div class="month-summary-metric month-summary-closing"><span>Closing net worth</span><strong class="tabular">${fmtPKR(x.closingNetWorth)}</strong></div>
+            ${isCurrent?'':'<button class="month-summary-action close" type="button" data-unpin-month="'+k+'" title="Unpin month" aria-label="Unpin '+monthLabel(k)+'">×</button>'}
           </div>`;
-        }).join('');
-        const homeListEl = document.getElementById('homeMonthlySummaryBody');
-        if (homeListEl) {
-          homeListEl.innerHTML = cardsHtml;
-          homeListEl.querySelectorAll('[data-pm]').forEach(card => card.onclick = () => { const [y,m]=card.dataset.pm.split('-').map(Number); curYear=y; curMonth=m-1; render(); });
-        }
+        };
 
-        const unpaid = state.bills.filter(b => !b.paidMonths?.[mk]);
-        document.getElementById('billsSummarySub').textContent = `${unpaid.length} unpaid · ${fmtPKR(unpaid.reduce((s,b)=>s+(Number(b.amount)||0),0))}`;
-        document.getElementById('billsList').innerHTML = state.bills.map(b => {
-          const paid = Boolean(b.paidMonths?.[mk]);
-          const acc = state.accounts.find(a => a.id === b.accountId);
-          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(b.name)} <span class="badge ${paid?'badge-green':'badge-amber'}">${paid?'Paid':'Unpaid'}</span></div><div class="item-sub">${esc(acc?.name||'')}</div></div><div class="item-amt tabular">${fmtPKR(b.amount)}</div></div><div class="item-actions"><button class="link-btn c-blue" data-eb="${b.id}">Edit</button><button class="link-btn c-red" data-db="${b.id}">Delete</button><button class="btn-sm ${paid?'':'btn-primary'}" data-tb="${b.id}">${paid?'Unmark':'Mark Paid'}</button></div></div>`;
-        }).join('');
-        document.querySelectorAll('[data-eb]').forEach(btn => btn.onclick = () => openBillModal(state.bills.find(x => x.id === btn.dataset.eb)));
-        document.querySelectorAll('[data-db]').forEach(btn => btn.onclick = () => { state.bills = state.bills.filter(x => x.id !== btn.dataset.db); saveState(); render(); });
-        document.querySelectorAll('[data-tb]').forEach(btn => btn.onclick = () => {
-          const b = state.bills.find(x => x.id === btn.dataset.tb); b.paidMonths = b.paidMonths || {};
-          if (b.paidMonths[mk]) { state.transactions = state.transactions.filter(t => t.id !== b.paidMonths[mk]); delete b.paidMonths[mk]; }
-          else { const id = uid('tx'); state.transactions.unshift({id,date:`${mk}-05`,month:mk,type:'bill',category:'Bills',accountId:b.accountId||state.accounts[0]?.id||'',payee:b.name,note:`Bill: ${b.name}`,amount:Number(b.amount)||0}); b.paidMonths[mk]=id; }
-          saveState(); render();
+        currentHost.innerHTML=statementRow(selectedKey,true);
+        pinnedSummaryMonths=[...new Set(pinnedSummaryMonths)].filter(k=>/^\d{4}-\d{2}$/.test(k));
+        savePinnedSummaryMonths();
+        const pinned=pinnedSummaryMonths.filter(k=>k!==selectedKey&&k<selectedKey).sort().reverse();
+        pinnedHost.innerHTML=pinned.length?pinned.map(k=>statementRow(k,false)).join(''):'<div class="summary-empty">No pinned months yet. Choose a month above and tap Pin.</div>';
+
+        const previousMonth=shiftMonthKey(selectedKey,-1);
+        const firstRecorded=[...known,...pinnedSummaryMonths].filter(k=>/^\d{4}-\d{2}$/.test(k)).sort()[0];
+        const earliest=firstRecorded&&firstRecorded<shiftMonthKey(selectedKey,-119)?firstRecorded:shiftMonthKey(selectedKey,-119);
+        const options=[];
+        for(let k=previousMonth;k>=earliest;k=shiftMonthKey(k,-1)) {
+          options.push(`<option value="${k}">${monthLabel(k)}${pinnedSummaryMonths.includes(k)?' · Pinned':''}</option>`);
+        }
+        const oldChoice=picker.value;
+        picker.innerHTML=options.join('');
+        picker.value=oldChoice&&oldChoice<selectedKey&&!pinnedSummaryMonths.includes(oldChoice)?oldChoice:previousMonth;
+        document.getElementById('pinMonthBtn').disabled=!options.length;
+        pinnedHost.querySelectorAll('[data-unpin-month]').forEach(btn=>btn.onclick=()=>{
+          pinnedSummaryMonths=pinnedSummaryMonths.filter(k=>k!==btn.dataset.unpinMonth);
+          savePinnedSummaryMonths();renderMonthly();
         });
       }
 
@@ -1041,11 +1290,6 @@
       window.calcRowDel = (id) => { calcRows = calcRows.filter(x => x.id !== id); saveCalc(); renderCalc(); };
       window.calcToggleBd = (id) => { expandedBreakdowns[id] = !expandedBreakdowns[id]; renderCalc(); };
 
-      const DAILY_KEY = 'my_money_daily_notes_v1';
-      let dailyYear = curYear, dailyMonth = curMonth;
-      let dailyStore = loadJSON(DAILY_KEY, () => ({}));
-      const saveDaily = () => localStorage.setItem(DAILY_KEY, JSON.stringify(dailyStore));
-
       function getDailyDayMap(mk) {
         const raw = dailyStore[mk];
         const map = {};
@@ -1054,24 +1298,17 @@
           for (const e of raw) {
             const iso = e.date || '';
             if (!iso) continue;
-            if (!map[iso]) map[iso] = { name: '', amount: 0 };
+            if (!map[iso]) map[iso] = { name: '', amount: 0, accountId: e.accountId || defaultDailyAccountId() };
             map[iso].name = map[iso].name ? `${map[iso].name}, ${e.name}` : (e.name || '');
             map[iso].amount += Number(e.amount) || 0;
+            // If legacy entries on one date used different accounts, retain per-account splits.
+            map[iso].accountAllocations = map[iso].accountAllocations || {};
+            const aid = e.accountId || defaultDailyAccountId();
+            map[iso].accountAllocations[aid] = (map[iso].accountAllocations[aid] || 0) + (Number(e.amount) || 0);
           }
           return map;
         }
         return raw;
-      }
-
-      function populateDailyMonthSelect(mk) {
-        const sel = document.getElementById('dailyMonthSelect');
-        if (!sel) return;
-        const keys = new Set([toMonthKey(curYear, curMonth), mk, ...Object.keys(dailyStore)]);
-        const sorted = Array.from(keys).sort().reverse();
-        sel.innerHTML = sorted.map(k => {
-          const [y, m] = k.split('-').map(Number);
-          return `<option value="${k}" ${k===mk?'selected':''}>${MONTHS_SHORT[(m||1)-1]} ${y}</option>`;
-        }).join('');
       }
 
       function syncDailyTotalsAndGraph() {
@@ -1099,6 +1336,13 @@
           `<span class="daily-pill tabular">${loggedDays} active days</span>` +
           `<span class="daily-pill tabular">Avg/day: Rs. ${fmtNum(avgDay)}</span>`;
         document.getElementById('dailyPeakBadge').textContent = `Peak: Rs. ${fmtNum(peakDayVal)}`;
+        const breakdown = document.getElementById('dailyAccountBreakdown');
+        if (breakdown) {
+          breakdown.innerHTML = state.accounts.map(a => {
+            const spent = dailySpendForAccountInMonth(a.id, mk);
+            return `<span class="daily-pill tabular">${esc(a.name)}: Rs. ${fmtNum(spent)}</span>`;
+          }).join('');
+        }
 
         const svg = document.getElementById('dailyGraphSvg');
         const maxV = peakDayVal || 1;
@@ -1118,8 +1362,8 @@
       }
 
       function renderDaily() {
-        const mk = toMonthKey(dailyYear, dailyMonth);
-        populateDailyMonthSelect(mk);
+        dailyYear = curYear; dailyMonth = curMonth;
+        const mk = toMonthKey(curYear, curMonth);
         const daysInMonth = new Date(dailyYear, dailyMonth + 1, 0).getDate();
         const dayMap = getDailyDayMap(mk);
         if (Array.isArray(dailyStore[mk])) { dailyStore[mk] = dayMap; saveDaily(); }
@@ -1132,10 +1376,12 @@
           const row = dayMap[iso] || { name: '', amount: '' };
           const amtVal = (row.amount === 0 || row.amount === '0' || !row.amount) ? '' : row.amount;
           const hasVal = Boolean(row.name || (Number(row.amount)||0) > 0);
+          const accountId = row.accountId || defaultDailyAccountId();
           rows.push(`<div class="daily-simple-row ${hasVal?'has-val':''}" data-daily-row="${iso}">
             <div class="daily-date-tag tabular">${dd} ${MONTHS_SHORT[dailyMonth]}</div>
             <input class="daily-row-inp" type="text" placeholder="Expense name" value="${esc(row.name||'')}" oninput="dailyEdit('${iso}','name',this.value)" />
             <input class="daily-row-inp daily-row-amt tabular" type="number" step="any" min="0" placeholder="0" value="${esc(amtVal)}" oninput="dailyEdit('${iso}','amount',this.value)" />
+            <select class="daily-row-inp" aria-label="Paid from this account" title="This expense is deducted from this account" onchange="dailyEdit('${iso}','accountId',this.value)">${state.accounts.map(a=>`<option value="${a.id}" ${a.id===accountId?'selected':''}>${esc(a.name)}</option>`).join('')}</select>
           </div>`);
         }
         listEl.innerHTML = rows.join('');
@@ -1145,125 +1391,124 @@
       window.dailyEdit = (iso, field, val) => {
         const mk = iso.slice(0, 7);
         const dayMap = getDailyDayMap(mk);
-        if (!dayMap[iso]) dayMap[iso] = { name: '', amount: 0 };
+        if (!dayMap[iso]) dayMap[iso] = { name: '', amount: 0, accountId: defaultDailyAccountId() };
         if (field === 'name') dayMap[iso].name = val;
-        else dayMap[iso].amount = val === '' ? 0 : (Math.max(0, Number(val) || 0));
+        else if (field === 'accountId') { dayMap[iso].accountId = val; delete dayMap[iso].accountAllocations; }
+        else { dayMap[iso].amount = val === '' ? 0 : (Math.max(0, Number(val) || 0)); delete dayMap[iso].accountAllocations; }
         if (!dayMap[iso].name && !(Number(dayMap[iso].amount) > 0)) delete dayMap[iso];
         if (Object.keys(dayMap).length === 0) delete dailyStore[mk];
         else dailyStore[mk] = dayMap;
         saveDaily();
+        // Daily expenses change the selected month's closing account balances.
+        // Refresh its saved snapshot immediately; otherwise the Accounts and
+        // Home screens keep displaying the stale archived balance.
+        refreshSelectedMonthSnapshot();
         syncDailyTotalsAndGraph();
+        renderHome(); renderAccounts(); renderMonthly();
       };
 
-      const APPLE_NOTES_KEY = 'my_money_apple_notes_v1';
-      let appleNotes = loadJSON(APPLE_NOTES_KEY, () => ([
-        { id: 'note_1', title: 'Shop & Personal Notes', body: 'Write quick notes here just like Apple Notes.', updatedAt: Date.now() }
-      ]));
-      let activeNoteId = (appleNotes[0] && appleNotes[0].id) || '';
-      const saveAppleNotes = () => localStorage.setItem(APPLE_NOTES_KEY, JSON.stringify(appleNotes));
-
-      function renderNotes() {
-        if (!appleNotes.length) {
-          const n = { id: uid('note'), title: 'New Note', body: '', updatedAt: Date.now() };
-          appleNotes = [n];
-          activeNoteId = n.id;
-          saveAppleNotes();
-        }
-        const cur = appleNotes.find(n => n.id === activeNoteId) || appleNotes[0];
-        activeNoteId = cur.id;
-        document.getElementById('appleNotesCount').textContent = `${appleNotes.length} ${appleNotes.length===1?'note':'notes'} · Saved locally`;
-        document.getElementById('appleNotesList').innerHTML = appleNotes.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).map(n => {
-          const firstLine = (n.body || '').split('\n').find(l => l.trim()) || 'No additional text';
-          return `<div class="apple-note-item ${n.id===cur.id?'active':''}" onclick="selectAppleNote('${n.id}')">
-            <div class="apple-note-title">${esc(n.title || 'Untitled Note')}</div>
-            <div class="apple-note-preview">${esc(firstLine)}</div>
-          </div>`;
-        }).join('');
-        const titleEl = document.getElementById('appleNoteTitle');
-        const bodyEl = document.getElementById('appleNoteBody');
-        if (document.activeElement !== titleEl) titleEl.value = cur.title || '';
-        if (document.activeElement !== bodyEl) bodyEl.value = cur.body || '';
-        const dt = new Date(cur.updatedAt || Date.now());
-        document.getElementById('appleNoteMeta').textContent = `Updated ${dt.toLocaleDateString()} ${dt.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}`;
+      const colLbl = (i)=>{ let s='',n=i; while(n>=0){ s=String.fromCharCode((n%26)+65)+s; n=Math.floor(n/26)-1; } return s; };
+      const refRC = (ref)=>{ const m=String(ref).toUpperCase().match(/^([A-Z]+)(\d+)$/); if(!m)return null; let c=0; for(let i=0;i<m[1].length;i++)c=c*26+(m[1].charCodeAt(i)-64); return {r:parseInt(m[2],10)-1,c:c-1}; };
+      const rawCell = (r,c)=>sheetData.cells[`${colLbl(c)}${r+1}`]||'';
+      function evalCell(raw, d=0){ if(d>5||!raw.startsWith('='))return raw; const ex=raw.slice(1).trim(); const sm=ex.match(/^SUM\(([^)]+)\)$/i); if(sm){ let t=0; sm[1].split(',').forEach(p=>{ p=p.trim(); if(p.includes(':')){ const [a,b]=p.split(':').map(refRC); if(a&&b)for(let r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++)for(let c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++)t+=Number(evalCell(rawCell(r,c),d+1))||0; } else { const rc=refRC(p); t+=rc?Number(evalCell(rawCell(rc.r,rc.c),d+1))||0:Number(p)||0; } }); return String(t); } const rep=ex.replace(/[A-Z]+\d+/gi,ref=>{ const rc=refRC(ref); return rc?String(Number(evalCell(rawCell(rc.r,rc.c),d+1))||0):'0'; }); if(/^[0-9+\-*/().\s]+$/.test(rep)){ try{ return String(Function(`"use strict";return(${rep})`)()); }catch{} } return raw; }
+      function applySheetZoom() {
+        const tbl = document.getElementById('excelTable');
+        const lbl = document.getElementById('zoomLabel');
+        if (sheetFit) { tbl.classList.add('fit-mode'); tbl.style.zoom = '1'; lbl.textContent = 'Fit: All Cols'; }
+        else { tbl.classList.remove('fit-mode'); tbl.style.zoom = String(sheetZoom); lbl.textContent = `Zoom: ${Math.round(sheetZoom * 100)}%`; }
       }
-      window.selectAppleNote = (id) => { activeNoteId = id; renderNotes(); };
-
-      function render(){ document.getElementById('activeMonthLabel').textContent=`${MONTHS_FULL[curMonth]} ${curYear}`; renderHome(); renderAccounts(); renderAssets(); renderMonthly(); renderHistory(); renderCalc(); renderDaily(); renderNotes(); }
+      function renderNotes() {
+        const list=document.getElementById('notesList');
+        if(!list)return;
+        const query=(document.getElementById('notesSearch')?.value||'').trim().toLowerCase();
+        const visible=notesData.filter(n=>!query||`${n.title||''} ${n.body||''}`.toLowerCase().includes(query));
+        document.getElementById('notesCount').textContent=String(notesData.length);
+        list.innerHTML=visible.length?visible.map(n=>`<button type="button" class="note-row ${n.id===activeNoteId?'active':''}" data-note-id="${esc(n.id)}"><div class="note-row-title">${esc(n.title||'New Note')}</div><div class="note-row-meta">${new Date(n.updatedAt||Date.now()).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</div><div class="note-row-preview">${esc((n.body||'').trim()||'No additional text')}</div></button>`).join(''):'<div class="notes-empty">No notes yet.<br>Tap New Note to begin.</div>';
+        const active=notesData.find(n=>n.id===activeNoteId);
+        const title=document.getElementById('noteTitleInput'), body=document.getElementById('noteBodyInput');
+        const del=document.getElementById('deleteNoteBtn');
+        title.value=active?.title||'';
+        body.value=active?.body||'';
+        title.disabled=body.disabled=!active;
+        del.disabled=!active;
+        document.getElementById('noteSavedStatus').textContent=active?'Saved automatically':'Choose or create a note';
+        list.querySelectorAll('[data-note-id]').forEach(btn=>btn.onclick=()=>{activeNoteId=btn.dataset.noteId;renderNotes();});
+      }
+      function createNote() {
+        const note={id:uid('note'),title:'',body:'',createdAt:Date.now(),updatedAt:Date.now()};
+        notesData.unshift(note);activeNoteId=note.id;saveNotes();renderNotes();
+        document.getElementById('noteTitleInput').focus();
+      }
+      function saveActiveNote() {
+        const note=notesData.find(n=>n.id===activeNoteId);if(!note)return;
+        note.title=document.getElementById('noteTitleInput').value;
+        note.body=document.getElementById('noteBodyInput').value;
+        note.updatedAt=Date.now();saveNotes();
+        const list=document.getElementById('notesList'), scroll=list.scrollTop;
+        const query=document.getElementById('notesSearch').value;
+        const visible=notesData.filter(n=>!query||`${n.title||''} ${n.body||''}`.toLowerCase().includes(query.toLowerCase()));
+        list.innerHTML=visible.map(n=>`<button type="button" class="note-row ${n.id===activeNoteId?'active':''}" data-note-id="${esc(n.id)}"><div class="note-row-title">${esc(n.title||'New Note')}</div><div class="note-row-meta">${new Date(n.updatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</div><div class="note-row-preview">${esc((n.body||'').trim()||'No additional text')}</div></button>`).join('')||'<div class="notes-empty">No matching notes</div>';
+        list.scrollTop=scroll;list.querySelectorAll('[data-note-id]').forEach(btn=>btn.onclick=()=>{activeNoteId=btn.dataset.noteId;renderNotes();});
+        document.getElementById('notesCount').textContent=String(notesData.length);
+        document.getElementById('noteSavedStatus').textContent='Saved';
+      }
+      function render(){ refreshSelectedMonthSnapshot(); document.getElementById('activeMonthLabel').textContent=`${MONTHS_FULL[curMonth]} ${curYear}`; dailyYear=curYear; dailyMonth=curMonth; renderHome(); renderAccounts(); renderAssets(); renderHistory(); renderCalc(); syncDailyLinkControls(); renderDaily(); renderNotes(); renderMonthly(); }
       document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{ curTab=b.dataset.tab; document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b)); document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===`tab-${curTab}`)); });
-      document.getElementById('prevMonthBtn').onclick=()=>{ const d=new Date(curYear,curMonth-1,1); curYear=d.getFullYear(); curMonth=d.getMonth(); render(); };
-      document.getElementById('nextMonthBtn').onclick=()=>{ const d=new Date(curYear,curMonth+1,1); curYear=d.getFullYear(); curMonth=d.getMonth(); render(); };
-      const _quickIncomeBtn=document.getElementById('quickIncomeBtn'); if(_quickIncomeBtn) _quickIncomeBtn.onclick=()=>openTxModal('income');
-      const _quickExpenseBtn=document.getElementById('quickExpenseBtn'); if(_quickExpenseBtn) _quickExpenseBtn.onclick=()=>openTxModal('expense');
-      const _quickTransferBtn=document.getElementById('quickTransferBtn'); if(_quickTransferBtn) _quickTransferBtn.onclick=()=>openTxModal('transfer');
+      document.getElementById('pinMonthBtn').onclick=()=>{
+        const picker=document.getElementById('pinMonthSelect');
+        const k=picker.value;
+        const selectedKey=toMonthKey(curYear,curMonth);
+        if(!k){toast('Choose a month first');return;}
+        if(k>=selectedKey){toast('Choose a month before the current month');return;}
+        if(pinnedSummaryMonths.includes(k)){toast('This month is already pinned');return;}
+        pinnedSummaryMonths.push(k);
+        savePinnedSummaryMonths();
+        renderMonthly();
+        toast(`${monthLabel(k)} pinned`);
+      };
+      document.getElementById('prevMonthBtn').onclick=()=>{ saveLeavingMonthSnapshot(toMonthKey(curYear,curMonth)); const d=new Date(curYear,curMonth-1,1); curYear=d.getFullYear(); curMonth=d.getMonth(); render(); };
+      document.getElementById('nextMonthBtn').onclick=()=>{ saveLeavingMonthSnapshot(toMonthKey(curYear,curMonth)); const d=new Date(curYear,curMonth+1,1); curYear=d.getFullYear(); curMonth=d.getMonth(); render(); };
+      document.getElementById('quickIncomeBtn').onclick=()=>openTxModal('income');
+      document.getElementById('quickExpenseBtn').onclick=()=>openTxModal('expense');
+      document.getElementById('quickTransferBtn').onclick=()=>openTxModal('transfer');
       document.getElementById('addAccountBtn').onclick=()=>openAccountModal(null);
       document.getElementById('addAssetBtn').onclick=()=>openAssetModal(null);
-      document.getElementById('addBillBtn').onclick=()=>openBillModal(null);
       document.getElementById('histSearch').oninput=e=>{ histQuery=e.target.value; renderHistory(); };
       document.getElementById('histAccFilter').onchange=e=>{ histAcc=e.target.value; renderHistory(); };
       document.getElementById('histScopeFilter').onchange=e=>{ histScope=e.target.value; renderHistory(); };
       document.querySelectorAll('#histTypeChips .chip').forEach(b=>b.onclick=()=>{ histType=b.dataset.type; document.querySelectorAll('#histTypeChips .chip').forEach(x=>x.classList.toggle('active',x===b)); renderHistory(); });
-      document.getElementById('exportBtn').onclick=()=>{ const blob=new Blob([JSON.stringify({state,calcPolicy,calcRows,appleNotes,dailyStore,monthlyOverrides},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`my-money-backup-${todayISO()}.json`; a.click(); };
+      const downloadFullBackup=()=>{ const blob=new Blob([JSON.stringify({app:'My Money Pro',version:1,exportedAt:new Date().toISOString(),state,calcPolicy,calcRows,sheetData,dailyStore,dailyLinkSettings,monthlyArchive},null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`my-money-full-backup-${todayISO()}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); toast('Full app backup downloaded'); }; document.getElementById('backupBtn').onclick=downloadFullBackup;
       document.getElementById('importBtn').onclick=()=>document.getElementById('importInput').click();
-      document.getElementById('importInput').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const p=JSON.parse(String(r.result)); if(p.state)state=p.state; if(p.calcPolicy)calcPolicy=p.calcPolicy; if(p.calcRows)calcRows=p.calcRows; if(p.sheetData)sheetData=p.sheetData; if(p.dailyStore){dailyStore=p.dailyStore;saveDaily();} if(p.monthlyOverrides){monthlyOverrides=p.monthlyOverrides;saveMonthlyOverrides();} if(p.appleNotes){appleNotes=p.appleNotes;saveAppleNotes();} saveState(); savePol(); saveCalc(); saveSheet(); render(); toast('Restored'); }catch{ toast('Invalid JSON'); } }; r.readAsText(f); };
-      document.getElementById('resetBtn').onclick=()=>openModal('Reset All?',`<button class="btn-sm btn-danger btn-full" type="submit">Confirm Reset</button>`,()=>{ state=starterData(); calcRows=[{id:'c_1',symbol:'OGDC',buyPrice:100,qty:1000,sellPrice:110}]; sheetData={rows:25,cols:6,cells:{}}; saveState(); saveCalc(); saveSheet(); closeModal(); render(); });
+      document.getElementById('importInput').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const p=JSON.parse(String(r.result)); if(p.state)state=p.state; if(p.calcPolicy)calcPolicy=p.calcPolicy; if(p.calcRows)calcRows=p.calcRows; if(p.sheetData)sheetData=p.sheetData; if(p.dailyStore){dailyStore=p.dailyStore;saveDaily();} if(p.dailyLinkSettings){dailyLinkSettings=p.dailyLinkSettings;saveDailyLink();} if(p.monthlyArchive){monthlyArchive=p.monthlyArchive;saveMonthlyArchive();} saveState(); savePol(); saveCalc(); saveSheet(); render(); toast('Restored'); }catch{ toast('Invalid JSON'); } }; r.readAsText(f); };
+      document.getElementById('resetBtn').onclick=()=>openModal('Reset All?',`<button class="btn-sm btn-danger btn-full" type="submit">Confirm Reset</button>`,()=>{ state=starterData(); calcRows=[{id:'c_1',symbol:'OGDC',buyPrice:100,qty:1000,sellPrice:110}]; sheetData={rows:25,cols:6,cells:{}}; dailyStore={}; saveState(); saveCalc(); saveSheet(); saveDaily(); closeModal(); render(); });
       document.getElementById('policyToggleBtn').onclick=()=>{ policyExpanded=!policyExpanded; document.getElementById('policyGrid').style.display=policyExpanded?'grid':'none'; document.getElementById('policyChevron').innerHTML=policyExpanded?'Hide &#9652;':'Edit &#9662;'; };
       document.getElementById('polCommRate').oninput=e=>{ calcPolicy.commRate=Number(e.target.value)||0; savePol(); renderCalc(); };
       document.getElementById('polProvince').onchange=e=>{ calcPolicy.provinceKey=e.target.value; savePol(); renderCalc(); };
       document.getElementById('polCgtStatus').onchange=e=>{ calcPolicy.cgtRate=Number(e.target.value)||0; savePol(); renderCalc(); };
       document.getElementById('polTradeMode').onchange=e=>{ calcPolicy.tradeMode=e.target.value; savePol(); renderCalc(); };
       document.getElementById('addCalcRowBtn').onclick=()=>{ calcRows.push({id:uid('c'),symbol:'',buyPrice:100,qty:1000,sellPrice:110}); saveCalc(); renderCalc(); };
-      document.getElementById('newAppleNoteBtn').onclick = () => {
-        const n = { id: uid('note'), title: '', body: '', updatedAt: Date.now() };
-        appleNotes.unshift(n);
-        activeNoteId = n.id;
-        saveAppleNotes();
-        renderNotes();
-        document.getElementById('appleNoteTitle').focus();
+      document.getElementById('newNoteBtn').onclick=createNote;
+      document.getElementById('notesSearch').oninput=renderNotes;
+      document.getElementById('noteTitleInput').oninput=saveActiveNote;
+      document.getElementById('noteBodyInput').oninput=saveActiveNote;
+      document.getElementById('deleteNoteBtn').onclick=()=>{
+        if(!activeNoteId)return;
+        notesData=notesData.filter(n=>n.id!==activeNoteId);
+        activeNoteId=notesData[0]?.id||null;saveNotes();renderNotes();toast('Note deleted');
       };
-      document.getElementById('delAppleNoteBtn').onclick = () => {
-        appleNotes = appleNotes.filter(n => n.id !== activeNoteId);
-        activeNoteId = appleNotes[0]?.id || '';
-        saveAppleNotes();
-        renderNotes();
-        toast('Note deleted');
-      };
-      document.getElementById('appleNoteTitle').oninput = (e) => {
-        const n = appleNotes.find(x => x.id === activeNoteId);
-        if (!n) return;
-        n.title = e.target.value;
-        n.updatedAt = Date.now();
-        saveAppleNotes();
-      };
-      document.getElementById('appleNoteBody').oninput = (e) => {
-        const n = appleNotes.find(x => x.id === activeNoteId);
-        if (!n) return;
-        n.body = e.target.value;
-        n.updatedAt = Date.now();
-        saveAppleNotes();
-      };
-      document.getElementById('dailyPrevMonthBtn').onclick = () => { const d = new Date(dailyYear, dailyMonth - 1, 1); dailyYear = d.getFullYear(); dailyMonth = d.getMonth(); renderDaily(); };
-      document.getElementById('dailyNextMonthBtn').onclick = () => { const d = new Date(dailyYear, dailyMonth + 1, 1); dailyYear = d.getFullYear(); dailyMonth = d.getMonth(); renderDaily(); };
-      document.getElementById('dailyMonthSelect').onchange = (e) => { const [y, m] = e.target.value.split('-').map(Number); if (y && m) { dailyYear = y; dailyMonth = m - 1; renderDaily(); } };
       document.getElementById('dailyCsvBtn').onclick = () => {
         const mk = toMonthKey(dailyYear, dailyMonth);
         const dayMap = getDailyDayMap(mk);
         const rows = [['Date','Expense','Amount']];
-        for (const iso of Object.keys(dayMap).sort()) {
-          rows.push([iso, dayMap[iso].name || '', dayMap[iso].amount || 0]);
-        }
+        for (const iso of Object.keys(dayMap).sort()) { rows.push([iso, dayMap[iso].name || '', dayMap[iso].amount || 0]); }
         const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-        a.download = `daily-expenses-${mk}.csv`;
-        a.click();
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `daily-expenses-${mk}.csv`; a.click();
       };
       document.getElementById('dailyClearMonthBtn').onclick = () => {
         const mk = toMonthKey(dailyYear, dailyMonth);
         openModal(`Clear ${mk} Daily?`, `<button class="btn-sm btn-danger btn-full" type="submit">Confirm Clear Month</button>`, () => {
-          delete dailyStore[mk];
-          saveDaily();
-          closeModal();
-          renderDaily();
+          delete dailyStore[mk]; saveDaily(); closeModal(); renderDaily();
+          renderHome(); renderAccounts();
           toast('Month cleared');
         });
       };
@@ -1272,46 +1517,13 @@
       applyTheme(localStorage.getItem(THEME_KEY)||'light');
       document.getElementById('themeToggleBtn').onclick=()=>{ const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; localStorage.setItem(THEME_KEY,n); applyTheme(n); renderHome(); renderAccounts(); renderAssets(); };
 
-      const APP_PIN = '9999';
-      let enteredPin = '';
-      const pinBackdrop = document.getElementById('pinLockBackdrop');
-      const pinError = document.getElementById('pinError');
-      function updatePinDots() {
-        document.querySelectorAll('#pinDots .pin-dot').forEach((d, idx) => d.classList.toggle('filled', idx < enteredPin.length));
-      }
-      function lockApp() {
-        enteredPin = '';
-        updatePinDots();
-        pinError.textContent = '';
-        pinBackdrop.classList.remove('unlocked');
-      }
-      document.querySelectorAll('#pinPad .pin-key').forEach(btn => {
-        btn.onclick = () => {
-          const k = btn.dataset.pin;
-          pinError.textContent = '';
-          if (k === 'clear') { enteredPin = ''; updatePinDots(); return; }
-          if (k === 'back') { enteredPin = enteredPin.slice(0, -1); updatePinDots(); return; }
-          if (enteredPin.length >= 4) return;
-          enteredPin += k;
-          updatePinDots();
-          if (enteredPin.length === 4) {
-            if (enteredPin === APP_PIN) {
-              pinBackdrop.classList.add('unlocked');
-              enteredPin = '';
-              updatePinDots();
-              toast('Unlocked');
-            } else {
-              pinError.textContent = 'Wrong PIN. Try again.';
-              setTimeout(() => { enteredPin = ''; updatePinDots(); }, 350);
-            }
-          }
-        };
-      });
-      const lockBtn = document.getElementById('lockAppBtn');
-      if (lockBtn) lockBtn.onclick = lockApp;
-
       render();
+      // Restore the selected tab after Undo's reload as well as the selected month.
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === curTab));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${curTab}`));
     })();
   </script>
 </body>
 </html>
+
+```
