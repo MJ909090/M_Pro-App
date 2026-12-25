@@ -32,7 +32,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100dvh; overflow-x: hidden; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .c-green { color: var(--green); } .c-red { color: var(--red); } .c-amber { color: var(--amber); } .c-purple { color: var(--purple); } .c-blue { color: var(--blue); }
+    .c-green { color: var(--green); } .c-red { color: var(--red); } .c-amber { color: var(--amber); } .c-purple { color: var(--purple); } .c-blue { color: var(--blue); } .c-teal { color: var(--teal); }
     .app-shell { max-width: 460px; width: 100%; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
     .app-header { position: sticky; top: 0; z-index: 30; background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
     .header-top, .brand, .card-head, .item-top, .modal-head, .policy-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -51,7 +51,7 @@
     .month-nav-btn, .btn-sm { border: 1px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 9px; padding: 6px 10px; font-size: 12px; font-weight: 750; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
     .btn-primary { background: var(--indigo); color: #fff; border-color: var(--indigo); }
     .btn-danger { background: var(--red-bg); color: var(--red-dark); border-color: rgba(220, 38, 38, 0.25); }
-    .btn-teal { width: 100%; background: linear-gradient(135deg, #0d9488, #0ea5e9); color: #fff; border: none; border-radius: 14px; padding: 12px; font-size: 13.5px; font-weight: 850; cursor: pointer; }
+    .btn-teal { width: 100%; background: linear-gradient(135deg, #0d9488, #0f766e); color: #fff; border: none; border-radius: 14px; padding: 13px; font-size: 14px; font-weight: 850; cursor: pointer; }
     .btn-full { width: 100%; }
     .app-main { flex: 1; padding: 12px 14px 92px; display: flex; flex-direction: column; gap: 12px; }
     .tab-panel { display: none; flex-direction: column; gap: 12px; }
@@ -65,13 +65,13 @@
     .card-title, .item-title, .modal-title { font-size: 14px; font-weight: 850; }
     .item-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 2px; }
     .item-amt { font-size: 14px; font-weight: 850; text-align: right; }
-    .item-actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 6px; border-top: 1px solid var(--border); margin-top: 8px; }
-    .link-btn { border: none; background: none; font-size: 12px; font-weight: 750; cursor: pointer; }
+    .item-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 6px; border-top: 1px solid var(--border); margin-top: 8px; align-items: center; }
+    .link-btn { border: none; background: none; font-size: 12px; font-weight: 750; cursor: pointer; padding: 2px 4px; }
     .action-row, .flow-grid, .calc-grid-3, .calc-result-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .action-btn { border: none; border-radius: 14px; padding: 12px 8px; font-size: 13px; font-weight: 800; color: #fff; cursor: pointer; }
     .btn-income { background: var(--green); } .btn-expense { background: var(--red); } .btn-transfer { background: var(--blue); }
     .flow-box, .calc-result-strip { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 9px 7px; text-align: center; }
-    .ring-wrap { display: flex; align-items: center; gap: 14px; }
+    .ring-wrap { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
     .ring-svg { width: 104px; height: 104px; flex-shrink: 0; }
     .ring-legend { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
     .legend-row, .bd-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; }
@@ -85,30 +85,44 @@
     .filter-grid, .policy-grid, .calc-total-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .chip { border: 1px solid var(--border); background: var(--card); color: var(--text-muted); border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 750; cursor: pointer; }
     .chip.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-    .calc-banner { background: linear-gradient(135deg, #0d9488 0%, #0ea5e9 100%); color: #fff; border-radius: 20px; padding: 15px; }
+
+    .calc-banner { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: #fff; border-radius: 20px; padding: 15px; }
     .policy-pill { background: var(--teal-bg); color: var(--teal-dark); }
-    .calc-row-card { border-left: 4px solid var(--teal); display: flex; flex-direction: column; gap: 8px; }
-    .calc-label { font-size: 9.5px; font-weight: 750; color: var(--text-dim); text-transform: uppercase; display: block; margin-bottom: 2px; }
-    .calc-del-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(220,38,38,0.25); background: var(--red-bg); color: var(--red-dark); font-weight: 800; cursor: pointer; }
-    .breakdown-toggle { width: 100%; border: 1px dashed rgba(13,148,136,0.4); background: var(--teal-bg); color: var(--teal-dark); border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 750; display: flex; justify-content: space-between; cursor: pointer; }
+    .calc-row-card { border-left: 4px solid var(--teal); display: flex; flex-direction: column; gap: 9px; }
+    .calc-symbol-input { background: var(--card-soft); font-weight: 850; letter-spacing: 0.3px; }
+    .calc-label { font-size: 9.5px; font-weight: 800; color: var(--text-dim); text-transform: uppercase; display: block; margin-bottom: 3px; }
+    .calc-input { font-weight: 750; }
+    .calc-fee-box { width: 100%; border: 1px solid rgba(217, 119, 6, 0.35); background: var(--amber-bg); color: var(--amber-dark); border-radius: 10px; padding: 8px 6px; font-size: 12px; font-weight: 850; text-align: center; }
+    .calc-del-btn { width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px; border: 1px solid rgba(220,38,38,0.25); background: var(--red-bg); color: var(--red-dark); font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .calc-sub-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 800; padding: 2px 2px 4px; flex-wrap: wrap; }
+    .breakdown-toggle { width: 100%; border: 1px dashed rgba(13,148,136,0.45); background: var(--teal-bg); color: var(--teal-dark); border-radius: 10px; padding: 7px 10px; font-size: 11.5px; font-weight: 800; display: flex; justify-content: space-between; cursor: pointer; }
     .breakdown-box { background: var(--card-soft); border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; flex-direction: column; gap: 4px; }
     .bd-total { border-top: 1px solid var(--border-strong); padding-top: 5px; font-weight: 800; }
-    .bd-breakeven { background: var(--blue-bg); color: var(--blue-dark); padding: 5px 7px; border-radius: 7px; font-weight: 800; margin-top: 3px; }
+    .bd-breakeven { background: var(--blue-bg); color: var(--blue-dark); padding: 5px 8px; border-radius: 7px; font-weight: 800; margin-top: 3px; }
     .calc-total-card { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; border-radius: 20px; padding: 16px; }
-    .calc-total-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 9px 10px; }
+    .calc-total-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 10px; }
+
     .notes-banner { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: #fff; border-radius: 20px; padding: 14px 16px; }
     .sheet-toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
-    .sheet-toolbar .btn-sm { flex: 1; font-size: 11px; }
+    .sheet-toolbar .btn-sm { flex: 1; font-size: 11px; padding: 6px 6px; }
+    .zoom-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 11px; padding: 6px 10px; font-size: 11.5px; font-weight: 750; }
+    .zoom-controls { display: flex; align-items: center; gap: 6px; }
     .formula-bar { display: flex; align-items: center; background: var(--card); border: 1px solid var(--border-strong); border-radius: 11px; overflow: hidden; }
     .cell-ref-badge { background: var(--indigo-bg); color: var(--indigo); font-size: 12px; font-weight: 800; padding: 8px 10px; min-width: 56px; text-align: center; }
     .formula-input { flex: 1; border: none; outline: none; background: transparent; color: var(--text); padding: 8px 10px; font-size: 13px; }
-    .excel-wrap { max-height: 54dvh; }
+    .excel-wrap { max-height: 54dvh; overflow: auto; -webkit-overflow-scrolling: touch; }
     table.excel-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+    table.excel-grid.fit-mode { width: 100%; table-layout: fixed; }
+    table.excel-grid.fit-mode thead th { min-width: 0; padding: 5px 2px; font-size: 9.5px; }
+    table.excel-grid.fit-mode thead th.corner-cell, table.excel-grid.fit-mode tbody th.row-hdr { min-width: 24px; width: 24px; font-size: 9px; }
+    table.excel-grid.fit-mode .excel-cell-input { padding: 4px 3px; font-size: 10px; }
     table.excel-grid thead th { position: sticky; top: 0; z-index: 10; background: var(--card-soft); color: var(--text-muted); font-size: 11px; padding: 6px 4px; border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); min-width: 104px; }
-    table.excel-grid thead th.corner-cell, table.excel-grid tbody th.row-hdr { position: sticky; left: 0; min-width: 38px; width: 38px; background: var(--card-soft); color: var(--text-dim); font-size: 10.5px; border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); }
+    table.excel-grid thead th.corner-cell, table.excel-grid tbody th.row-hdr { position: sticky; left: 0; min-width: 34px; width: 34px; background: var(--card-soft); color: var(--text-dim); font-size: 10.5px; border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); z-index: 5; }
+    table.excel-grid thead th.corner-cell { z-index: 12; }
     table.excel-grid td { padding: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); height: 34px; }
     table.excel-grid td.active-cell { outline: 2px solid var(--blue); outline-offset: -2px; }
     .excel-cell-input { width: 100%; height: 100%; border: none; outline: none; background: transparent; color: var(--text); padding: 6px 8px; font-size: 12.5px; }
+
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(7, 1fr); padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); z-index: 40; }
     .nav-btn { border: none; background: transparent; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 2px; border-radius: 10px; font-size: 9.5px; font-weight: 700; cursor: pointer; }
     .nav-btn.active { background: var(--indigo-bg); color: var(--indigo); font-weight: 850; }
@@ -172,12 +186,20 @@
 
       <section class="tab-panel" id="tab-accounts">
         <div class="card">
+          <div class="card-head"><span class="card-title">Accounts Breakdown</span><span class="badge badge-green tabular" id="accountsRingTotal">Rs. 0</span></div>
+          <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 120 120" id="accountsRingChart"></svg><div class="ring-legend" id="accountsRingLegend"></div></div>
+        </div>
+        <div class="card">
           <div class="card-head"><div><div class="card-title">Liquid Accounts</div><div class="item-sub tabular" id="accountsTotalSub">Total: Rs. 0</div></div><button class="btn-sm btn-primary" id="addAccountBtn">+ Account</button></div>
-          <div id="accountsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="accountsList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
         </div>
       </section>
 
       <section class="tab-panel" id="tab-assets">
+        <div class="card">
+          <div class="card-head"><span class="card-title">Assets Breakdown</span><span class="badge badge-purple tabular" id="assetsRingTotal">Rs. 0</span></div>
+          <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 120 120" id="assetsRingChart"></svg><div class="ring-legend" id="assetsRingLegend"></div></div>
+        </div>
         <div class="card">
           <div class="card-head"><div><div class="card-title">Asset Investments</div><div class="item-sub tabular" id="assetsSummarySub">Value: Rs. 0</div></div><button class="btn-sm btn-primary" id="addAssetBtn">+ Asset</button></div>
           <div class="chip-row" id="assetCategoryChips" style="margin-bottom:10px;"></div>
@@ -192,7 +214,7 @@
         </div>
         <div class="card">
           <div class="card-head"><div><div class="card-title">Recurring Fixed Bills</div><div class="item-sub tabular" id="billsSummarySub">0 unpaid</div></div><button class="btn-sm btn-primary" id="addBillBtn">+ Bill</button></div>
-          <div id="billsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="billsList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
         </div>
       </section>
 
@@ -207,7 +229,7 @@
         <div id="historyList" style="display:flex;flex-direction:column;gap:8px;"></div>
         <div class="card">
           <div class="card-head"><span class="card-title">Backup &amp; Restore</span><span class="badge badge-amber">localStorage</span></div>
-          <div class="filter-grid"><button class="btn-sm" id="exportBtn">Export JSON</button><button class="btn-sm" id="importBtn">Import JSON</button></div>
+          <div class="filter-grid" style="margin-top:8px;"><button class="btn-sm" id="exportBtn">Export JSON</button><button class="btn-sm" id="importBtn">Import JSON</button></div>
           <input type="file" id="importInput" accept="application/json" style="display:none;" />
           <button class="btn-sm btn-danger btn-full" style="margin-top:8px;" id="resetBtn">Reset All Data</button>
         </div>
@@ -215,11 +237,11 @@
 
       <section class="tab-panel" id="tab-calc">
         <div class="calc-banner">
-          <div class="header-top"><span style="font-size:15.5px;font-weight:850;">PSX Trade Calculator</span><span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">2026 PK Policy</span></div>
-          <div class="item-sub" style="color:rgba(255,255,255,0.9);">Standalone · Exchange, CDC, NCCPL, SECP, SST &amp; CGT</div>
+          <div class="header-top"><span style="font-size:16px;font-weight:850;">PSX Trade Calculator</span><span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;">2026 PK Policy</span></div>
+          <div class="item-sub" style="color:rgba(255,255,255,0.92);">Standalone · Exact Exchange, CDC, NCCPL, SECP, SST &amp; CGT</div>
         </div>
         <div class="policy-card">
-          <div class="policy-head" id="policyToggleBtn"><span class="card-title c-teal">Fee &amp; Tax Policy Settings</span><span id="policyChevron" class="item-sub">Edit &#9662;</span></div>
+          <div class="policy-head" id="policyToggleBtn" style="cursor:pointer;"><span class="card-title c-teal">Fee &amp; Tax Policy Settings</span><span id="policyChevron" class="item-sub" style="font-weight:750;">Edit &#9662;</span></div>
           <div class="policy-summary-strip" id="policySummaryStrip"></div>
           <div class="policy-grid" id="policyGrid" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
             <div><label class="calc-label">Broker Comm (%)</label><input class="calc-input tabular" type="number" step="0.01" id="polCommRate" /></div>
@@ -231,16 +253,20 @@
         <div id="calcRowsList" style="display:flex;flex-direction:column;gap:10px;"></div>
         <button class="btn-teal" id="addCalcRowBtn">+ Add Trade Row</button>
         <div class="calc-total-card">
-          <div class="header-top"><span style="font-size:12px;font-weight:800;color:#94a3b8;">GRAND TOTAL SUMMARY</span><span class="badge tabular" id="calcTotalCount" style="background:rgba(255,255,255,0.14);color:#fff;">0 Rows</span></div>
+          <div class="header-top" style="margin-bottom:10px;"><span style="font-size:12px;font-weight:800;color:#94a3b8;">GRAND TOTAL SUMMARY</span><span class="badge tabular" id="calcTotalCount" style="background:rgba(255,255,255,0.14);color:#fff;">0 Rows</span></div>
           <div class="calc-total-grid">
-            <div class="calc-total-box"><div class="item-sub" style="color:#cbd5e1;">Total Worth</div><div class="tabular" style="font-weight:850;" id="calcGrandWorth">Rs. 0</div></div>
-            <div class="calc-total-box"><div class="item-sub" style="color:#cbd5e1;">Gross P&amp;L</div><div class="tabular" style="font-weight:850;" id="calcGrandGross">Rs. 0</div></div>
-            <div class="calc-total-box"><div class="item-sub" style="color:#cbd5e1;">Total Fees</div><div class="tabular" style="font-weight:850;color:#fbbf24;" id="calcGrandFees">Rs. 0</div></div>
-            <div class="calc-total-box"><div class="item-sub" style="color:#cbd5e1;">CGT Tax</div><div class="tabular" style="font-weight:850;color:#f472b6;" id="calcGrandCgt">Rs. 0</div></div>
+            <div class="calc-total-box"><div class="item-sub" style="color:#cbd5e1;">Total Invested / Worth</div><div class="tabular" style="font-weight:850;margin-top:2px;" id="calcGrandWorth">Rs. 0.00</div></div>
+            <div class="calc-total-box"><div class="item-sub" style="color:#cbd5e1;">Total Gross P&amp;L</div><div class="tabular" style="font-weight:850;margin-top:2px;" id="calcGrandGross">Rs. 0.00</div></div>
+            <div class="calc-total-box"><div class="item-sub" style="color:#cbd5e1;">Total Fees (Exch+Brk)</div><div class="tabular" style="font-weight:850;color:#fbbf24;margin-top:2px;" id="calcGrandFees">Rs. 0.00</div></div>
+            <div class="calc-total-box"><div class="item-sub" style="color:#cbd5e1;">Total CGT Tax</div><div class="tabular" style="font-weight:850;color:#f472b6;margin-top:2px;" id="calcGrandCgt">Rs. 0.00</div></div>
           </div>
-          <div class="bd-row" style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.15);color:#fff;">
-            <span>Final Net (<span id="calcGrandNetPct">0.00%</span>)</span>
-            <strong class="tabular" style="font-size:17px;" id="calcGrandNet">Rs. 0</strong>
+          <div class="bd-row" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.15);color:#fff;font-size:13px;">
+            <span>Total Net P&amp;L</span>
+            <strong class="tabular" style="font-size:17px;" id="calcGrandNet">+Rs. 0.00</strong>
+          </div>
+          <div class="bd-row" style="margin-top:6px;color:#cbd5e1;font-size:12px;">
+            <span>Overall Net Return %</span>
+            <strong class="tabular" style="font-size:14px;" id="calcGrandNetPct">+0.00%</strong>
           </div>
         </div>
       </section>
@@ -253,8 +279,16 @@
         <div class="sheet-toolbar">
           <button class="btn-sm" id="sheetAddRowBtn">+ Row</button><button class="btn-sm" id="sheetAddColBtn">+ Col</button><button class="btn-sm" id="sheetExportCsvBtn">CSV</button><button class="btn-sm btn-danger" id="sheetClearBtn">Clear</button>
         </div>
+        <div class="zoom-bar">
+          <span id="zoomLabel">Zoom: 100%</span>
+          <div class="zoom-controls">
+            <button class="btn-sm" type="button" id="sheetZoomOutBtn">− Zoom</button>
+            <button class="btn-sm" type="button" id="sheetFitBtn">Fit All Cols</button>
+            <button class="btn-sm" type="button" id="sheetZoomInBtn">+ Zoom</button>
+          </div>
+        </div>
         <div class="formula-bar"><div class="cell-ref-badge tabular" id="activeCellRef">A1</div><span style="padding:0 6px;font-style:italic;font-weight:800;color:var(--text-dim);">fx</span><input class="formula-input" id="formulaBarInput" type="text" placeholder="Type value or =SUM(A1:A5)" /></div>
-        <div class="excel-wrap"><table class="excel-grid"><thead id="excelThead"></thead><tbody id="excelTbody"></tbody></table></div>
+        <div class="excel-wrap" id="excelWrap"><table class="excel-grid" id="excelTable"><thead id="excelThead"></thead><tbody id="excelTbody"></tbody></table></div>
       </section>
     </main>
 
@@ -283,8 +317,10 @@
       const MONTHS_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
       const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
       const ASSET_CATS = ['Gold','Silver','PSX Shares','Crypto','Business','Other'];
+      const PALETTE = ['#10b981','#2563eb','#7c3aed','#f59e0b','#ec4899','#0d9488','#6366f1','#ef4444'];
       const now = new Date();
       let curYear = now.getFullYear(), curMonth = now.getMonth(), curTab = 'home', assetFilter = 'All', histType = 'all', histAcc = 'all', histScope = 'month', histQuery = '', activeCell = { r: 0, c: 0 }, policyExpanded = false, modalCb = null;
+      let sheetZoom = 1, sheetFit = false;
       const expandedBreakdowns = {};
 
       const toMonthKey = (y, m) => `${y}-${String(m + 1).padStart(2, '0')}`;
@@ -293,6 +329,7 @@
       const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       const fmtPKR = (n) => `${(Number(n)||0)<0?'-':''}Rs. ${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
       const fmtPKRDec = (n) => `${(Number(n)||0)<0?'-':''}Rs. ${Math.abs(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+      const fmtPKRSignedDec = (n) => `${(Number(n)||0)>=0?'+':'-'}Rs. ${Math.abs(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
       const fmtCompact = (n) => { const v = Number(n)||0, a = Math.abs(v), s = v<0?'-':''; return a>=1e5?`${s}${(a/1e5).toFixed(1)}L`:a>=1e3?`${s}${Math.round(a/1e3)}K`:`${s}${Math.round(a)}`; };
       const toast = (msg) => { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2000); };
       const loadJSON = (k, fn) => { try { return JSON.parse(localStorage.getItem(k)) || fn(); } catch { return fn(); } };
@@ -324,12 +361,10 @@
 
       let state = loadJSON(KEY, starterData);
       let calcPolicy = { commRate: 0.15, provinceKey: '15', cgtRate: 15, tradeMode: 'delivery', ...loadJSON(POL_KEY, () => ({})) };
-      let calcRows = loadJSON(CALC_KEY, () => [{ id: 'c_1', symbol: 'OGDC', buyPrice: 100, qty: 1000, sellPrice: 105 }]);
+      let calcRows = loadJSON(CALC_KEY, () => [{ id: 'c_1', symbol: 'OGDC', buyPrice: 100, qty: 1000, sellPrice: 110 }]);
       let sheetData = loadJSON(SHEET_KEY, () => ({ rows: 25, cols: 6, cells: {} }));
 
-      const saveState = () => {
-        localStorage.setItem(KEY, JSON.stringify(state));
-      };
+      const saveState = () => localStorage.setItem(KEY, JSON.stringify(state));
       const savePol = () => localStorage.setItem(POL_KEY, JSON.stringify(calcPolicy));
       const saveCalc = () => localStorage.setItem(CALC_KEY, JSON.stringify(calcRows));
       const saveSheet = () => localStorage.setItem(SHEET_KEY, JSON.stringify(sheetData));
@@ -349,6 +384,27 @@
       const totalAssets = () => state.assets.reduce((s, a) => s + (Number(a.value) || 0), 0);
       const accOpts = (sel) => state.accounts.map(a => `<option value="${a.id}" ${a.id===sel?'selected':''}>${esc(a.name)}</option>`).join('');
 
+      function renderRing(svgId, legendId, segs, centerTotal) {
+        const sum = segs.reduce((s, x) => s + Math.max(0, x.v), 0) || 1;
+        const circ = 2 * Math.PI * 44;
+        let off = 0;
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const svgEl = document.getElementById(svgId);
+        const legEl = document.getElementById(legendId);
+        svgEl.innerHTML = `<circle cx="60" cy="60" r="44" fill="none" stroke="${dark?'#1e293b':'#e2e8f0'}" stroke-width="14"/>` +
+          segs.map(s => {
+            const val = Math.max(0, s.v);
+            const len = (val / sum) * circ;
+            const el = `<circle cx="60" cy="60" r="44" fill="none" stroke="${s.c}" stroke-width="14" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;
+            off += len;
+            return el;
+          }).join('') +
+          `<text x="60" y="64" text-anchor="middle" font-size="12" font-weight="850" fill="${dark?'#f1f5f9':'#0f172a'}">${fmtCompact(centerTotal)}</text>`;
+        legEl.innerHTML = segs.length
+          ? segs.map(s => `<div class="legend-row"><span><span class="legend-dot" style="background:${s.c}"></span>${esc(s.l)}</span><strong class="tabular">${Math.round((Math.max(0,s.v)/sum)*100)}%</strong></div>`).join('')
+          : `<div class="item-sub">No data yet</div>`;
+      }
+
       const backdrop = document.getElementById('modalBackdrop');
       function openModal(title, html, cb) { document.getElementById('modalTitle').textContent = title; document.getElementById('modalBody').innerHTML = html; modalCb = cb; backdrop.classList.add('open'); }
       function closeModal() { backdrop.classList.remove('open'); modalCb = null; }
@@ -359,7 +415,7 @@
       function openTxModal(mode, existing) {
         const tx = existing || { type: mode || 'expense', date: todayISO(), accountId: state.accounts[0]?.id || '', toAccountId: state.accounts[1]?.id || state.accounts[0]?.id || '', category: mode === 'income' ? 'Shop Profit' : 'Groceries', payee: '', note: '', amount: '' };
         openModal(existing ? 'Edit Transaction' : `New ${tx.type.toUpperCase()}`, `
-          <div><label class="form-lbl">Type</label><select class="select" name="type"><option value="income" ${tx.type==='income'?'selected':''}>Income</option><option value="expense" ${tx.type==='expense'?'selected':''}>Expense</option><option value="transfer" ${tx.type==='transfer'?'selected':''}>Transfer</option></select></div>
+          <div><label class="form-lbl">Type</label><select class="select" name="type"><option value="income" ${tx.type==='income'?'selected':''}>Income</option><option value="expense" ${tx.type==='expense'?'selected':''}>Expense</option><option value="transfer" ${tx.type==='transfer'?'selected':''}>Transfer</option><option value="bill" ${tx.type==='bill'?'selected':''}>Bill</option></select></div>
           <div class="filter-grid"><div><label class="form-lbl">Date</label><input class="input" type="date" name="date" value="${esc(tx.date)}" required /></div><div><label class="form-lbl">Amount</label><input class="input tabular" type="number" step="any" name="amount" value="${esc(tx.amount)}" required /></div></div>
           <div class="filter-grid"><div><label class="form-lbl">Account</label><select class="select" name="accountId">${accOpts(tx.accountId)}</select></div><div><label class="form-lbl">To Account</label><select class="select" name="toAccountId">${accOpts(tx.toAccountId)}</select></div></div>
           <div class="filter-grid"><div><label class="form-lbl">Category</label><input class="input" name="category" value="${esc(tx.category)}" /></div><div><label class="form-lbl">Paid To / From</label><input class="input" name="payee" value="${esc(tx.payee||'')}" /></div></div>
@@ -369,10 +425,70 @@
           const d = String(fd.get('date') || todayISO());
           const rec = { id: existing ? existing.id : uid('tx'), date: d, month: d.slice(0,7), type: String(fd.get('type')), accountId: String(fd.get('accountId')), toAccountId: String(fd.get('toAccountId')), category: String(fd.get('category')||'General'), payee: String(fd.get('payee')||''), note: String(fd.get('note')||''), amount: Math.max(0, Number(fd.get('amount'))||0) };
           state.transactions = existing ? state.transactions.map(x => x.id===existing.id?rec:x) : [rec, ...state.transactions];
-          saveState();
-          closeModal();
-          render();
-          toast('Saved');
+          saveState(); closeModal(); render(); toast('Saved');
+        });
+      }
+
+      function openAccountModal(existing) {
+        const a = existing || { name: '', type: 'Bank', opening: 0 };
+        openModal(existing ? 'Edit Account' : 'Add Account', `
+          <div><label class="form-lbl">Name</label><input class="input" name="name" value="${esc(a.name)}" required /></div>
+          <div><label class="form-lbl">Type</label><input class="input" name="type" value="${esc(a.type||'Bank')}" /></div>
+          <div><label class="form-lbl">Opening / Base Amount (Rs.)</label><input class="input tabular" type="number" step="any" name="opening" value="${esc(a.opening)}" required /></div>
+          <button class="btn-sm btn-primary btn-full" type="submit">${existing ? 'Save Changes' : 'Add'}</button>
+        `, fd => {
+          if (existing) {
+            existing.name = String(fd.get('name'));
+            existing.type = String(fd.get('type')||'Bank');
+            existing.opening = Number(fd.get('opening'))||0;
+          } else {
+            state.accounts.push({ id: uid('acc'), name: String(fd.get('name')), type: String(fd.get('type')||'Bank'), opening: Number(fd.get('opening'))||0 });
+          }
+          saveState(); closeModal(); render(); toast(existing ? 'Account updated' : 'Account added');
+        });
+      }
+
+      function openAssetModal(existing) {
+        const a = existing || { category: ASSET_CATS[0], name: '', qty: '', cost: '', value: '' };
+        openModal(existing ? 'Edit Asset' : 'Add Asset', `
+          <div><label class="form-lbl">Category</label><select class="select" name="category">${ASSET_CATS.map(c=>`<option ${c===a.category?'selected':''}>${c}</option>`).join('')}</select></div>
+          <div><label class="form-lbl">Name</label><input class="input" name="name" value="${esc(a.name)}" required /></div>
+          <div><label class="form-lbl">Qty</label><input class="input" name="qty" value="${esc(a.qty||'')}" /></div>
+          <div class="filter-grid">
+            <div><label class="form-lbl">Cost (Rs.)</label><input class="input tabular" type="number" step="any" name="cost" value="${esc(a.cost)}" required /></div>
+            <div><label class="form-lbl">Current Value (Rs.)</label><input class="input tabular" type="number" step="any" name="value" value="${esc(a.value)}" required /></div>
+          </div>
+          <button class="btn-sm btn-primary btn-full" type="submit">${existing ? 'Save Changes' : 'Add'}</button>
+        `, fd => {
+          if (existing) {
+            existing.category = String(fd.get('category'));
+            existing.name = String(fd.get('name'));
+            existing.qty = String(fd.get('qty')||'');
+            existing.cost = Number(fd.get('cost'))||0;
+            existing.value = Number(fd.get('value'))||0;
+          } else {
+            state.assets.push({ id: uid('ast'), category: String(fd.get('category')), name: String(fd.get('name')), qty: String(fd.get('qty')||''), cost: Number(fd.get('cost'))||0, value: Number(fd.get('value'))||0 });
+          }
+          saveState(); closeModal(); render(); toast(existing ? 'Asset updated' : 'Asset added');
+        });
+      }
+
+      function openBillModal(existing) {
+        const b = existing || { name: '', accountId: state.accounts[0]?.id || '', amount: '' };
+        openModal(existing ? 'Edit Bill' : 'Add Bill', `
+          <div><label class="form-lbl">Bill Name</label><input class="input" name="name" value="${esc(b.name)}" required /></div>
+          <div><label class="form-lbl">Account</label><select class="select" name="accountId">${accOpts(b.accountId)}</select></div>
+          <div><label class="form-lbl">Amount (Rs.)</label><input class="input tabular" type="number" step="any" name="amount" value="${esc(b.amount)}" required /></div>
+          <button class="btn-sm btn-primary btn-full" type="submit">${existing ? 'Save Changes' : 'Add'}</button>
+        `, fd => {
+          if (existing) {
+            existing.name = String(fd.get('name'));
+            existing.accountId = String(fd.get('accountId'));
+            existing.amount = Number(fd.get('amount'))||0;
+          } else {
+            state.bills.push({ id: uid('bill'), name: String(fd.get('name')), accountId: String(fd.get('accountId')), amount: Number(fd.get('amount'))||0, paidMonths: {} });
+          }
+          saveState(); closeModal(); render(); toast(existing ? 'Bill updated' : 'Bill added');
         });
       }
 
@@ -392,45 +508,85 @@
         document.getElementById('savingsBadge').textContent = `${inc>0?Math.round(((inc-sp)/inc)*100):0}% saved`;
         const unpaid = state.bills.filter(b=>!b.paidMonths?.[mk]).reduce((s,b)=>s+(Number(b.amount)||0),0);
         document.getElementById('safeToSpendBadge').textContent = `Safe: ${fmtCompact(cash-unpaid)}`;
-        const segs = [{l:'Cash',v:Math.max(0,cash),c:'#10b981'},{l:'PSX',v:Math.max(0,psx),c:'#2563eb'},{l:'Crypto',v:Math.max(0,cr),c:'#7c3aed'},{l:'Other',v:Math.max(0,assets-psx-cr),c:'#f59e0b'}];
-        const sum = segs.reduce((s,x)=>s+x.v,0)||1, circ = 2*Math.PI*44; let off = 0;
-        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        document.getElementById('ringChart').innerHTML = `<circle cx="60" cy="60" r="44" fill="none" stroke="${dark?'#1e293b':'#e2e8f0'}" stroke-width="14"/>` + segs.map(s=>{const len=(s.v/sum)*circ, el=`<circle cx="60" cy="60" r="44" fill="none" stroke="${s.c}" stroke-width="14" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`; off+=len; return el;}).join('') + `<text x="60" y="64" text-anchor="middle" font-size="12" font-weight="850" fill="${dark?'#f1f5f9':'#0f172a'}">${fmtCompact(net)}</text>`;
-        document.getElementById('ringLegend').innerHTML = segs.map(s=>`<div class="legend-row"><span><span class="legend-dot" style="background:${s.c}"></span>${s.l}</span><strong class="tabular">${Math.round((s.v/sum)*100)}%</strong></div>`).join('');
+        renderRing('ringChart', 'ringLegend', [
+          { l:'Cash', v:Math.max(0,cash), c:'#10b981' },
+          { l:'PSX', v:Math.max(0,psx), c:'#2563eb' },
+          { l:'Crypto', v:Math.max(0,cr), c:'#7c3aed' },
+          { l:'Other', v:Math.max(0,assets-psx-cr), c:'#f59e0b' }
+        ], net);
       }
 
       function renderAccounts() {
-        document.getElementById('accountsTotalSub').textContent = `Total: ${fmtPKR(totalCash())}`;
-        document.getElementById('accountsList').innerHTML = state.accounts.map(a => { const bal = accountBalance(a.id); return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(a.name)}</div><div class="item-sub">${esc(a.type)} · Open ${fmtPKR(a.opening)}</div></div><div class="item-amt tabular ${bal>=0?'c-green':'c-red'}">${fmtPKR(bal)}</div></div><div class="item-actions"><button class="link-btn c-red" data-da="${a.id}">Delete</button></div></div>`; }).join('');
-        document.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>{ state.accounts=state.accounts.filter(x=>x.id!==b.dataset.da); saveState(); render(); });
+        const cash = totalCash();
+        document.getElementById('accountsTotalSub').textContent = `Total: ${fmtPKR(cash)}`;
+        document.getElementById('accountsRingTotal').textContent = fmtPKR(cash);
+        const accSegs = state.accounts.map((a, i) => ({ l: a.name, v: Math.max(0, accountBalance(a.id)), c: PALETTE[i % PALETTE.length] }));
+        renderRing('accountsRingChart', 'accountsRingLegend', accSegs, cash);
+        document.getElementById('accountsList').innerHTML = state.accounts.map(a => {
+          const bal = accountBalance(a.id);
+          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(a.name)}</div><div class="item-sub">${esc(a.type)} · Open ${fmtPKR(a.opening)}</div></div><div class="item-amt tabular ${bal>=0?'c-green':'c-red'}">${fmtPKR(bal)}</div></div><div class="item-actions"><button class="link-btn c-blue" data-ea="${a.id}">Edit</button><button class="link-btn c-red" data-da="${a.id}">Delete</button></div></div>`;
+        }).join('');
+        document.querySelectorAll('[data-ea]').forEach(b => b.onclick = () => openAccountModal(state.accounts.find(x => x.id === b.dataset.ea)));
+        document.querySelectorAll('[data-da]').forEach(b => b.onclick = () => { state.accounts = state.accounts.filter(x => x.id !== b.dataset.da); saveState(); render(); });
       }
 
       function renderAssets() {
-        document.getElementById('assetsSummarySub').textContent = `Value: ${fmtPKR(totalAssets())}`;
+        const tot = totalAssets();
+        document.getElementById('assetsSummarySub').textContent = `Value: ${fmtPKR(tot)}`;
+        document.getElementById('assetsRingTotal').textContent = fmtPKR(tot);
+        const catTotals = ASSET_CATS.map((cat, i) => ({
+          l: cat,
+          v: state.assets.filter(a => a.category === cat).reduce((s, a) => s + (Number(a.value) || 0), 0),
+          c: PALETTE[i % PALETTE.length]
+        })).filter(x => x.v > 0);
+        renderRing('assetsRingChart', 'assetsRingLegend', catTotals, tot);
         const cats = ['All', ...ASSET_CATS];
         const cb = document.getElementById('assetCategoryChips');
-        cb.innerHTML = cats.map(c=>`<button class="chip ${assetFilter===c?'active':''}" data-af="${c}">${c}</button>`).join('');
-        cb.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{ assetFilter=b.dataset.af; renderAssets(); });
-        document.getElementById('assetsList').innerHTML = state.assets.filter(a=>assetFilter==='All'||a.category===assetFilter).map(a=>{ const p=(Number(a.value)||0)-(Number(a.cost)||0); return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(a.name)} <span class="badge badge-purple">${esc(a.category)}</span></div><div class="item-sub">Qty: ${esc(a.qty||'-')}</div></div><div class="item-amt tabular">${fmtPKR(a.value)}<div class="item-sub ${p>=0?'c-green':'c-red'}">${p>=0?'+':''}${fmtPKR(p)}</div></div></div><div class="item-actions"><button class="link-btn c-red" data-ds="${a.id}">Delete</button></div></div>`; }).join('');
-        document.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{ state.assets=state.assets.filter(x=>x.id!==b.dataset.ds); saveState(); render(); });
+        cb.innerHTML = cats.map(c => `<button class="chip ${assetFilter===c?'active':''}" data-af="${c}">${c}</button>`).join('');
+        cb.querySelectorAll('[data-af]').forEach(b => b.onclick = () => { assetFilter = b.dataset.af; renderAssets(); });
+        document.getElementById('assetsList').innerHTML = state.assets.filter(a => assetFilter==='All'||a.category===assetFilter).map(a => {
+          const p = (Number(a.value)||0) - (Number(a.cost)||0);
+          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(a.name)} <span class="badge badge-purple">${esc(a.category)}</span></div><div class="item-sub">Qty: ${esc(a.qty||'-')} · Cost ${fmtPKR(a.cost)}</div></div><div class="item-amt tabular">${fmtPKR(a.value)}<div class="item-sub ${p>=0?'c-green':'c-red'}">${p>=0?'+':''}${fmtPKR(p)}</div></div></div><div class="item-actions"><button class="link-btn c-blue" data-es="${a.id}">Edit</button><button class="link-btn c-red" data-ds="${a.id}">Delete</button></div></div>`;
+        }).join('');
+        document.querySelectorAll('[data-es]').forEach(b => b.onclick = () => openAssetModal(state.assets.find(x => x.id === b.dataset.es)));
+        document.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { state.assets = state.assets.filter(x => x.id !== b.dataset.ds); saveState(); render(); });
       }
 
       function renderMonthly() {
         const mk = toMonthKey(curYear, curMonth), set = new Set([mk, ...state.transactions.map(t=>t.month).filter(Boolean)]);
         const tb = document.getElementById('monthlySummaryBody');
-        tb.innerHTML = Array.from(set).sort().reverse().map(m=>{ const [y,mo]=m.split('-'), txs=state.transactions.filter(t=>t.month===m), inc=txs.filter(t=>t.type==='income').reduce((s,t)=>s+(Number(t.amount)||0),0), sp=txs.filter(t=>t.type==='expense'||t.type==='bill').reduce((s,t)=>s+(Number(t.amount)||0),0); return `<tr class="${m===mk?'active-month-row':''}" data-pm="${m}" style="cursor:pointer;"><td>${MONTHS_SHORT[(parseInt(mo,10)||1)-1]} ${y.slice(-2)}</td><td class="c-green">${fmtCompact(inc)}</td><td class="c-red">${fmtCompact(sp)}</td><td class="${inc-sp>=0?'c-green':'c-red'}">${fmtCompact(inc-sp)}</td><td>${fmtCompact(totalCash())}</td></tr>`; }).join('');
-        tb.querySelectorAll('[data-pm]').forEach(tr=>tr.onclick=()=>{ const [y,m]=tr.dataset.pm.split('-').map(Number); curYear=y; curMonth=m-1; render(); });
-        const unpaid = state.bills.filter(b=>!b.paidMonths?.[mk]);
+        tb.innerHTML = Array.from(set).sort().reverse().map(m => {
+          const [y,mo]=m.split('-'), txs=state.transactions.filter(t=>t.month===m);
+          const inc=txs.filter(t=>t.type==='income').reduce((s,t)=>s+(Number(t.amount)||0),0);
+          const sp=txs.filter(t=>t.type==='expense'||t.type==='bill').reduce((s,t)=>s+(Number(t.amount)||0),0);
+          return `<tr class="${m===mk?'active-month-row':''}" data-pm="${m}" style="cursor:pointer;"><td>${MONTHS_SHORT[(parseInt(mo,10)||1)-1]} ${y.slice(-2)}</td><td class="c-green">${fmtCompact(inc)}</td><td class="c-red">${fmtCompact(sp)}</td><td class="${inc-sp>=0?'c-green':'c-red'}">${fmtCompact(inc-sp)}</td><td>${fmtCompact(totalCash())}</td></tr>`;
+        }).join('');
+        tb.querySelectorAll('[data-pm]').forEach(tr => tr.onclick = () => { const [y,m]=tr.dataset.pm.split('-').map(Number); curYear=y; curMonth=m-1; render(); });
+        const unpaid = state.bills.filter(b => !b.paidMonths?.[mk]);
         document.getElementById('billsSummarySub').textContent = `${unpaid.length} unpaid · ${fmtPKR(unpaid.reduce((s,b)=>s+(Number(b.amount)||0),0))}`;
-        document.getElementById('billsList').innerHTML = state.bills.map(b=>{ const paid=Boolean(b.paidMonths?.[mk]); return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(b.name)} <span class="badge ${paid?'badge-green':'badge-amber'}">${paid?'Paid':'Unpaid'}</span></div></div><div class="item-amt tabular">${fmtPKR(b.amount)}</div></div><div class="item-actions"><button class="btn-sm ${paid?'':'btn-primary'}" data-tb="${b.id}">${paid?'Unmark':'Mark Paid'}</button></div></div>`; }).join('');
-        document.querySelectorAll('[data-tb]').forEach(btn=>btn.onclick=()=>{ const b=state.bills.find(x=>x.id===btn.dataset.tb); b.paidMonths=b.paidMonths||{}; if(b.paidMonths[mk]){ state.transactions=state.transactions.filter(t=>t.id!==b.paidMonths[mk]); delete b.paidMonths[mk]; } else { const id=uid('tx'); state.transactions.unshift({id,date:`${mk}-05`,month:mk,type:'bill',category:'Bills',accountId:b.accountId||state.accounts[0]?.id||'',payee:b.name,note:`Bill: ${b.name}`,amount:Number(b.amount)||0}); b.paidMonths[mk]=id; } saveState(); render(); });
+        document.getElementById('billsList').innerHTML = state.bills.map(b => {
+          const paid = Boolean(b.paidMonths?.[mk]);
+          const acc = state.accounts.find(a => a.id === b.accountId);
+          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(b.name)} <span class="badge ${paid?'badge-green':'badge-amber'}">${paid?'Paid':'Unpaid'}</span></div><div class="item-sub">${esc(acc?.name||'')}</div></div><div class="item-amt tabular">${fmtPKR(b.amount)}</div></div><div class="item-actions"><button class="link-btn c-blue" data-eb="${b.id}">Edit</button><button class="link-btn c-red" data-db="${b.id}">Delete</button><button class="btn-sm ${paid?'':'btn-primary'}" data-tb="${b.id}">${paid?'Unmark':'Mark Paid'}</button></div></div>`;
+        }).join('');
+        document.querySelectorAll('[data-eb]').forEach(btn => btn.onclick = () => openBillModal(state.bills.find(x => x.id === btn.dataset.eb)));
+        document.querySelectorAll('[data-db]').forEach(btn => btn.onclick = () => { state.bills = state.bills.filter(x => x.id !== btn.dataset.db); saveState(); render(); });
+        document.querySelectorAll('[data-tb]').forEach(btn => btn.onclick = () => {
+          const b = state.bills.find(x => x.id === btn.dataset.tb); b.paidMonths = b.paidMonths || {};
+          if (b.paidMonths[mk]) { state.transactions = state.transactions.filter(t => t.id !== b.paidMonths[mk]); delete b.paidMonths[mk]; }
+          else { const id = uid('tx'); state.transactions.unshift({id,date:`${mk}-05`,month:mk,type:'bill',category:'Bills',accountId:b.accountId||state.accounts[0]?.id||'',payee:b.name,note:`Bill: ${b.name}`,amount:Number(b.amount)||0}); b.paidMonths[mk]=id; }
+          saveState(); render();
+        });
       }
 
       function renderHistory() {
         const mk = toMonthKey(curYear, curMonth), sel = document.getElementById('histAccFilter');
         sel.innerHTML = `<option value="all">All Accounts</option>${accOpts(histAcc)}`; sel.value = histAcc;
         const rows = state.transactions.filter(t => (histScope==='all'||t.month===mk) && (histAcc==='all'||t.accountId===histAcc) && (histType==='all'||t.type===histType) && (!histQuery || `${t.note} ${t.category} ${t.payee}`.toLowerCase().includes(histQuery.toLowerCase())));
-        document.getElementById('historyList').innerHTML = rows.length ? rows.map(t=>{ const acc=state.accounts.find(a=>a.id===t.accountId), pos=t.type==='income'; return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(t.note||t.category)} <span class="badge ${pos?'badge-green':'badge-red'}">${t.type}</span></div><div class="item-sub">${esc(acc?.name||'')} ${t.payee?'· '+esc(t.payee):''} · ${esc(t.date)}</div></div><div class="item-amt tabular ${pos?'c-green':'c-red'}">${pos?'+':'-'}${fmtPKR(t.amount)}</div></div><div class="item-actions"><button class="link-btn c-blue" data-et="${t.id}">Edit</button><button class="link-btn c-red" data-dt="${t.id}">Delete</button></div></div>`; }).join('') : `<div class="empty-state">No transactions</div>`;
+        document.getElementById('historyList').innerHTML = rows.length ? rows.map(t => {
+          const acc=state.accounts.find(a=>a.id===t.accountId), pos=t.type==='income';
+          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(t.note||t.category)} <span class="badge ${pos?'badge-green':'badge-red'}">${t.type}</span></div><div class="item-sub">${esc(acc?.name||'')} ${t.payee?'· '+esc(t.payee):''} · ${esc(t.date)}</div></div><div class="item-amt tabular ${pos?'c-green':'c-red'}">${pos?'+':'-'}${fmtPKR(t.amount)}</div></div><div class="item-actions"><button class="link-btn c-blue" data-et="${t.id}">Edit</button><button class="link-btn c-red" data-dt="${t.id}">Delete</button></div></div>`;
+        }).join('') : `<div class="empty-state">No transactions</div>`;
         document.querySelectorAll('[data-et]').forEach(b=>b.onclick=()=>openTxModal('',state.transactions.find(x=>x.id===b.dataset.et)));
         document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{ state.transactions=state.transactions.filter(x=>x.id!==b.dataset.dt); saveState(); render(); });
       }
@@ -444,45 +600,186 @@
         return { comm, sst, psx, secp, nccpl, cdc, total: comm+sst+psx+secp+nccpl+cdc };
       }
       function metrics(r) {
-        const wb=(Number(r.buyPrice)||0)*(Number(r.qty)||0), ws=(Number(r.sellPrice)||0)*(Number(r.qty)||0), gp=ws-wb;
-        const bf=sideFees(wb,Number(r.qty)||0,true), sf=sideFees(ws,Number(r.qty)||0,calcPolicy.tradeMode!=='intraday');
-        const fees=bf.total+sf.total, pbc=gp-fees, cgt=pbc>0?pbc*((Number(calcPolicy.cgtRate)||0)/100):0, net=pbc-cgt;
-        return { wb, ws, gp, gpPct:wb>0?(gp/wb)*100:0, fees, cgt, net, netPct:wb>0?(net/wb)*100:0, be:(Number(r.qty)||0)>0?(wb+fees)/(Number(r.qty)||0):0, bf, sf };
+        const qty = Number(r.qty)||0, bp = Number(r.buyPrice)||0, sp = Number(r.sellPrice)||0;
+        const wb = bp*qty, ws = sp*qty, gp = ws-wb;
+        const bf = sideFees(wb,qty,true), sf = sideFees(ws,qty,calcPolicy.tradeMode!=='intraday');
+        const fees = bf.total+sf.total, pbc = gp-fees, cgt = pbc>0?pbc*((Number(calcPolicy.cgtRate)||0)/100):0, net = pbc-cgt;
+        return { wb, ws, gp, gpPct:wb>0?(gp/wb)*100:0, fees, cgt, feesPlusTax:fees+cgt, net, netPct:wb>0?(net/wb)*100:0, be:qty>0?(wb+fees)/qty:0, bf, sf };
       }
-      function renderCalc() {
-        document.getElementById('polCommRate').value = calcPolicy.commRate; document.getElementById('polProvince').value = calcPolicy.provinceKey; document.getElementById('polCgtStatus').value = String(calcPolicy.cgtRate); document.getElementById('polTradeMode').value = calcPolicy.tradeMode;
-        document.getElementById('policySummaryStrip').innerHTML = `<span class="policy-pill">Comm ${calcPolicy.commRate}%</span><span class="policy-pill">${provLabel()}</span><span class="policy-pill">CGT ${calcPolicy.cgtRate}%</span><span class="policy-pill">${calcPolicy.tradeMode}</span>`;
+
+      function syncCalcTotalsOnly() {
         let gw=0,gg=0,gf=0,gc=0,gn=0;
-        document.getElementById('calcRowsList').innerHTML = calcRows.map((r,i)=>{ const m=metrics(r); gw+=m.wb; gg+=m.gp; gf+=m.fees; gc+=m.cgt; gn+=m.net; const open=Boolean(expandedBreakdowns[r.id]);
-          return `<div class="calc-row-card"><div class="header-top"><span class="badge badge-blue">#${i+1}</span><input class="calc-symbol-input" value="${esc(r.symbol)}" oninput="calcRowEdit('${r.id}','symbol',this.value)" placeholder="SYMBOL" /><span class="badge tabular ${m.net>=0?'badge-green':'badge-red'}">${m.netPct>=0?'+':''}${m.netPct.toFixed(2)}%</span><button class="calc-del-btn" onclick="calcRowDel('${r.id}')">×</button></div>
-            <div class="calc-grid-3"><div><label class="calc-label">Buy</label><input class="calc-input tabular" type="number" step="any" value="${r.buyPrice}" oninput="calcRowEdit('${r.id}','buyPrice',this.value)" /></div><div><label class="calc-label">Qty</label><input class="calc-input tabular" type="number" step="any" value="${r.qty}" oninput="calcRowEdit('${r.id}','qty',this.value)" /></div><div><label class="calc-label">Sell</label><input class="calc-input tabular" type="number" step="any" value="${r.sellPrice}" oninput="calcRowEdit('${r.id}','sellPrice',this.value)" /></div></div>
-            <div class="calc-result-strip"><div><div class="item-sub">Buy Worth</div><strong class="tabular">${fmtPKRDec(m.wb)}</strong></div><div><div class="item-sub">Fees</div><strong class="tabular c-amber">${fmtPKRDec(m.fees)}</strong></div><div><div class="item-sub">Net P&amp;L</div><strong class="tabular ${m.net>=0?'c-green':'c-red'}">${fmtPKRDec(m.net)}</strong></div></div>
-            <button type="button" class="breakdown-toggle" onclick="calcToggleBd('${r.id}')"><span>Fee Breakdown &amp; Break-even</span><span>${open?'Hide ▲':'Show ▼'}</span></button>
-            <div class="breakdown-box" style="display:${open?'flex':'none'};"><div class="bd-row"><span>Comm + SST</span><span>${fmtPKRDec(m.bf.comm+m.sf.comm+m.bf.sst+m.sf.sst)}</span></div><div class="bd-row"><span>PSX+SECP+NCCPL+CDC</span><span>${fmtPKRDec(m.fees-(m.bf.comm+m.sf.comm+m.bf.sst+m.sf.sst))}</span></div><div class="bd-row"><span>CGT</span><span>${fmtPKRDec(m.cgt)}</span></div><div class="bd-breakeven"><span>Break-even: ${fmtPKRDec(m.be)}</span></div></div></div>`;
-        }).join('');
-        document.getElementById('calcTotalCount').textContent = `${calcRows.length} Rows`;
-        document.getElementById('calcGrandWorth').textContent = fmtPKRDec(gw); document.getElementById('calcGrandGross').textContent = fmtPKRDec(gg); document.getElementById('calcGrandFees').textContent = fmtPKRDec(gf); document.getElementById('calcGrandCgt').textContent = fmtPKRDec(gc);
-        document.getElementById('calcGrandNetPct').textContent = `${gw>0?((gn/gw)*100).toFixed(2):'0.00'}%`;
-        const gnEl = document.getElementById('calcGrandNet'); gnEl.textContent = fmtPKRDec(gn); gnEl.style.color = gn>=0?'#34d399':'#f87171';
+        calcRows.forEach((r) => {
+          const m = metrics(r);
+          gw+=m.wb; gg+=m.gp; gf+=m.fees; gc+=m.cgt; gn+=m.net;
+          const card = document.querySelector(`[data-calc-id="${r.id}"]`);
+          if (!card) return;
+          const setTxt = (sel, txt, cls) => { const el = card.querySelector(sel); if (!el) return; el.textContent = txt; if (cls !== undefined) el.className = cls; };
+          setTxt('.js-net-pct', `${m.netPct>=0?'+':''}${m.netPct.toFixed(2)}%`, `badge tabular ${m.net>=0?'badge-green':'badge-red'} js-net-pct`);
+          setTxt('.js-fees-tax', fmtPKRDec(m.feesPlusTax));
+          setTxt('.js-gross-buy', fmtPKRDec(m.wb));
+          setTxt('.js-gross-sell', fmtPKRDec(m.ws));
+          setTxt('.js-total-fees', fmtPKRDec(m.fees));
+          setTxt('.js-gross-pnl', `Gross: ${fmtPKRSignedDec(m.gp)}`, `js-gross-pnl ${m.gp>=0?'c-green':'c-red'}`);
+          setTxt('.js-cgt-val', `CGT: ${fmtPKRDec(m.cgt)}`);
+          setTxt('.js-net-pnl', `Net: ${fmtPKRSignedDec(m.net)}`, `js-net-pnl ${m.net>=0?'c-green':'c-red'}`);
+          setTxt('.js-bd-comm', fmtPKRDec(m.bf.comm+m.sf.comm+m.bf.sst+m.sf.sst));
+          setTxt('.js-bd-exch', fmtPKRDec(m.fees-(m.bf.comm+m.sf.comm+m.bf.sst+m.sf.sst)));
+          setTxt('.js-bd-cgt', fmtPKRDec(m.cgt));
+          setTxt('.js-bd-total', fmtPKRDec(m.feesPlusTax));
+          setTxt('.js-bd-be', `Break-even Sell Price: ${fmtPKRDec(m.be)}`);
+          const worthInp = card.querySelector('.js-worth-inp');
+          if (worthInp && document.activeElement !== worthInp) worthInp.value = String(Math.round(m.wb*100)/100);
+          const pctInp = card.querySelector('.js-pct-inp');
+          if (pctInp && document.activeElement !== pctInp) pctInp.value = String(m.wb>0 ? Number(m.gpPct.toFixed(2)) : 0);
+          const sellInp = card.querySelector('.js-sell-inp');
+          if (sellInp && document.activeElement !== sellInp) sellInp.value = String(r.sellPrice);
+          const qtyInp = card.querySelector('.js-qty-inp');
+          if (qtyInp && document.activeElement !== qtyInp) qtyInp.value = String(r.qty);
+        });
+        document.getElementById('calcTotalCount').textContent = `${calcRows.length} ${calcRows.length===1?'Row':'Rows'}`;
+        document.getElementById('calcGrandWorth').textContent = fmtPKRDec(gw);
+        const ggEl = document.getElementById('calcGrandGross');
+        ggEl.textContent = fmtPKRSignedDec(gg);
+        ggEl.style.color = gg>=0?'#34d399':'#f87171';
+        document.getElementById('calcGrandFees').textContent = fmtPKRDec(gf);
+        document.getElementById('calcGrandCgt').textContent = fmtPKRDec(gc);
+        const gnEl = document.getElementById('calcGrandNet');
+        if (gnEl) { gnEl.textContent = fmtPKRSignedDec(gn); gnEl.style.color = gn>=0?'#34d399':'#f87171'; }
+        const netPct = gw>0?((gn/gw)*100):0;
+        const pctEl = document.getElementById('calcGrandNetPct');
+        pctEl.textContent = `${netPct>=0?'+':''}${netPct.toFixed(2)}%`;
+        pctEl.style.color = netPct>=0?'#34d399':'#f87171';
       }
-      window.calcRowEdit = (id,f,v)=>{ const r=calcRows.find(x=>x.id===id); if(!r)return; r[f]=f==='symbol'?v.toUpperCase():Number(v)||0; saveCalc(); renderCalc(); };
-      window.calcRowDel = (id)=>{ calcRows=calcRows.filter(x=>x.id!==id); saveCalc(); renderCalc(); };
-      window.calcToggleBd = (id)=>{ expandedBreakdowns[id]=!expandedBreakdowns[id]; renderCalc(); };
+
+      function renderCalc() {
+        document.getElementById('polCommRate').value = calcPolicy.commRate;
+        document.getElementById('polProvince').value = calcPolicy.provinceKey;
+        document.getElementById('polCgtStatus').value = String(calcPolicy.cgtRate);
+        document.getElementById('polTradeMode').value = calcPolicy.tradeMode;
+        document.getElementById('policySummaryStrip').innerHTML = `<span class="policy-pill">Comm ${calcPolicy.commRate}%</span><span class="policy-pill">${provLabel()}</span><span class="policy-pill">CGT ${calcPolicy.cgtRate}%</span><span class="policy-pill">${calcPolicy.tradeMode==='intraday'?'Intraday':'Delivery'}</span>`;
+        let gw=0,gg=0,gf=0,gc=0,gn=0;
+        document.getElementById('calcRowsList').innerHTML = calcRows.map((r,i) => {
+          const m = metrics(r);
+          gw+=m.wb; gg+=m.gp; gf+=m.fees; gc+=m.cgt; gn+=m.net;
+          const open = Boolean(expandedBreakdowns[r.id]);
+          const grossPctStr = m.wb>0 ? Number(m.gpPct.toFixed(2)) : 0;
+          return `<div class="calc-row-card" data-calc-id="${r.id}">
+            <div class="header-top">
+              <span class="badge badge-blue">#${i+1}</span>
+              <input class="calc-symbol-input" value="${esc(r.symbol)}" oninput="calcRowEdit('${r.id}','symbol',this.value,this)" placeholder="SYMBOL" />
+              <span class="badge tabular ${m.net>=0?'badge-green':'badge-red'} js-net-pct">${m.netPct>=0?'+':''}${m.netPct.toFixed(2)}%</span>
+              <button class="calc-del-btn" type="button" onclick="calcRowDel('${r.id}')">×</button>
+            </div>
+            <div class="calc-grid-3">
+              <div><label class="calc-label">Buy Price</label><input class="calc-input tabular js-buy-inp" type="number" step="any" value="${r.buyPrice}" oninput="calcRowEdit('${r.id}','buyPrice',this.value)" /></div>
+              <div><label class="calc-label">Qty / Shares</label><input class="calc-input tabular js-qty-inp" type="number" step="any" value="${r.qty}" oninput="calcRowEdit('${r.id}','qty',this.value)" /></div>
+              <div><label class="calc-label">Worth (Rs.)</label><input class="calc-input tabular js-worth-inp" type="number" step="any" value="${Math.round(m.wb*100)/100}" oninput="calcWorthEdit('${r.id}',this.value)" /></div>
+            </div>
+            <div class="calc-grid-3">
+              <div><label class="calc-label">Sell Price</label><input class="calc-input tabular js-sell-inp" type="number" step="any" value="${r.sellPrice}" oninput="calcRowEdit('${r.id}','sellPrice',this.value)" /></div>
+              <div><label class="calc-label">Gross P&amp;L %</label><input class="calc-input tabular js-pct-inp" type="number" step="any" value="${grossPctStr}" oninput="calcGrossPctEdit('${r.id}',this.value)" /></div>
+              <div><label class="calc-label">Fees + Tax</label><div class="calc-fee-box tabular js-fees-tax">${fmtPKRDec(m.feesPlusTax)}</div></div>
+            </div>
+            <div class="calc-result-strip">
+              <div><div class="item-sub">Gross Buy</div><strong class="tabular js-gross-buy" style="font-size:12px;">${fmtPKRDec(m.wb)}</strong></div>
+              <div><div class="item-sub">Gross Sell</div><strong class="tabular js-gross-sell" style="font-size:12px;">${fmtPKRDec(m.ws)}</strong></div>
+              <div><div class="item-sub">Total Fees</div><strong class="tabular c-amber js-total-fees" style="font-size:12px;">${fmtPKRDec(m.fees)}</strong></div>
+            </div>
+            <div class="calc-sub-strip tabular">
+              <span class="js-gross-pnl ${m.gp>=0?'c-green':'c-red'}">Gross: ${fmtPKRSignedDec(m.gp)}</span>
+              <span class="c-purple js-cgt-val">CGT: ${fmtPKRDec(m.cgt)}</span>
+              <span class="js-net-pnl ${m.net>=0?'c-green':'c-red'}">Net: ${fmtPKRSignedDec(m.net)}</span>
+            </div>
+            <button type="button" class="breakdown-toggle" onclick="calcToggleBd('${r.id}')"><span>View Fee Breakdown &amp; Break-even</span><span>${open?'Hide ▲':'Show ▼'}</span></button>
+            <div class="breakdown-box" style="display:${open?'flex':'none'};">
+              <div class="bd-row"><span>Broker Comm + SST</span><span class="js-bd-comm">${fmtPKRDec(m.bf.comm+m.sf.comm+m.bf.sst+m.sf.sst)}</span></div>
+              <div class="bd-row"><span>PSX + SECP + NCCPL + CDC</span><span class="js-bd-exch">${fmtPKRDec(m.fees-(m.bf.comm+m.sf.comm+m.bf.sst+m.sf.sst))}</span></div>
+              <div class="bd-row"><span>CGT Tax (${calcPolicy.cgtRate}%)</span><span class="js-bd-cgt">${fmtPKRDec(m.cgt)}</span></div>
+              <div class="bd-row bd-total"><span>Total Fees + Tax</span><span class="js-bd-total">${fmtPKRDec(m.feesPlusTax)}</span></div>
+              <div class="bd-breakeven"><span class="js-bd-be">Break-even Sell Price: ${fmtPKRDec(m.be)}</span></div>
+            </div>
+          </div>`;
+        }).join('');
+        document.getElementById('calcTotalCount').textContent = `${calcRows.length} ${calcRows.length===1?'Row':'Rows'}`;
+        document.getElementById('calcGrandWorth').textContent = fmtPKRDec(gw);
+        const ggEl = document.getElementById('calcGrandGross');
+        ggEl.textContent = fmtPKRSignedDec(gg);
+        ggEl.style.color = gg>=0?'#34d399':'#f87171';
+        document.getElementById('calcGrandFees').textContent = fmtPKRDec(gf);
+        document.getElementById('calcGrandCgt').textContent = fmtPKRDec(gc);
+        const gnEl = document.getElementById('calcGrandNet');
+        if (gnEl) { gnEl.textContent = fmtPKRSignedDec(gn); gnEl.style.color = gn>=0?'#34d399':'#f87171'; }
+        const netPct = gw>0?((gn/gw)*100):0;
+        const pctEl = document.getElementById('calcGrandNetPct');
+        pctEl.textContent = `${netPct>=0?'+':''}${netPct.toFixed(2)}%`;
+        pctEl.style.color = netPct>=0?'#34d399':'#f87171';
+      }
+      window.calcRowEdit = (id, f, v, el) => {
+        const r = calcRows.find(x => x.id === id);
+        if (!r) return;
+        if (f === 'symbol') {
+          const upper = v.toUpperCase();
+          r.symbol = upper;
+          if (el && el.value !== upper) {
+            const pos = el.selectionStart;
+            el.value = upper;
+            el.setSelectionRange(pos, pos);
+          }
+          saveCalc();
+          return;
+        }
+        r[f] = v === '' ? 0 : (Number(v) || 0);
+        saveCalc();
+        syncCalcTotalsOnly();
+      };
+      window.calcWorthEdit = (id, v) => {
+        const r = calcRows.find(x => x.id === id);
+        if (!r) return;
+        const w = Number(v) || 0;
+        if (r.buyPrice > 0) r.qty = Math.round((w / r.buyPrice) * 100) / 100;
+        saveCalc();
+        syncCalcTotalsOnly();
+      };
+      window.calcGrossPctEdit = (id, v) => {
+        const r = calcRows.find(x => x.id === id);
+        if (!r) return;
+        const p = Number(v) || 0;
+        r.sellPrice = Math.round(r.buyPrice * (1 + p/100) * 1000) / 1000;
+        saveCalc();
+        syncCalcTotalsOnly();
+      };
+      window.calcRowDel = (id) => { calcRows = calcRows.filter(x => x.id !== id); saveCalc(); renderCalc(); };
+      window.calcToggleBd = (id) => { expandedBreakdowns[id] = !expandedBreakdowns[id]; renderCalc(); };
 
       const colLbl = (i)=>{ let s='',n=i; while(n>=0){ s=String.fromCharCode((n%26)+65)+s; n=Math.floor(n/26)-1; } return s; };
       const refRC = (ref)=>{ const m=String(ref).toUpperCase().match(/^([A-Z]+)(\d+)$/); if(!m)return null; let c=0; for(let i=0;i<m[1].length;i++)c=c*26+(m[1].charCodeAt(i)-64); return {r:parseInt(m[2],10)-1,c:c-1}; };
       const rawCell = (r,c)=>sheetData.cells[`${colLbl(c)}${r+1}`]||'';
       function evalCell(raw, d=0){ if(d>5||!raw.startsWith('='))return raw; const ex=raw.slice(1).trim(); const sm=ex.match(/^SUM\(([^)]+)\)$/i); if(sm){ let t=0; sm[1].split(',').forEach(p=>{ p=p.trim(); if(p.includes(':')){ const [a,b]=p.split(':').map(refRC); if(a&&b)for(let r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++)for(let c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++)t+=Number(evalCell(rawCell(r,c),d+1))||0; } else { const rc=refRC(p); t+=rc?Number(evalCell(rawCell(rc.r,rc.c),d+1))||0:Number(p)||0; } }); return String(t); } const rep=ex.replace(/[A-Z]+\d+/gi,ref=>{ const rc=refRC(ref); return rc?String(Number(evalCell(rawCell(rc.r,rc.c),d+1))||0):'0'; }); if(/^[0-9+\-*/().\s]+$/.test(rep)){ try{ return String(Function(`"use strict";return(${rep})`)()); }catch{} } return raw; }
+      function applySheetZoom() {
+        const tbl = document.getElementById('excelTable');
+        const lbl = document.getElementById('zoomLabel');
+        if (sheetFit) {
+          tbl.classList.add('fit-mode');
+          tbl.style.zoom = '1';
+          lbl.textContent = 'Fit: All Cols';
+        } else {
+          tbl.classList.remove('fit-mode');
+          tbl.style.zoom = String(sheetZoom);
+          lbl.textContent = `Zoom: ${Math.round(sheetZoom * 100)}%`;
+        }
+      }
       function renderNotes() {
         document.getElementById('sheetDimBadge').textContent = `${sheetData.rows} × ${sheetData.cols}`;
         document.getElementById('excelThead').innerHTML = `<tr><th class="corner-cell"></th>${Array.from({length:sheetData.cols},(_,c)=>`<th>${colLbl(c)}</th>`).join('')}</tr>`;
         document.getElementById('excelTbody').innerHTML = Array.from({length:sheetData.rows},(_,r)=>`<tr><th class="row-hdr">${r+1}</th>${Array.from({length:sheetData.cols},(_,c)=>{ const raw=rawCell(r,c), act=activeCell.r===r&&activeCell.c===c; return `<td class="${act?'active-cell':''}"><input class="excel-cell-input" value="${esc(raw.startsWith('=')?evalCell(raw):raw)}" onfocus="sheetFocus(${r},${c},this)" oninput="sheetInput(${r},${c},this.value)" onblur="sheetBlur(${r},${c},this)" /></td>`; }).join('')}</tr>`).join('');
         document.getElementById('activeCellRef').textContent = `${colLbl(activeCell.c)}${activeCell.r+1}`;
         document.getElementById('formulaBarInput').value = rawCell(activeCell.r,activeCell.c);
+        applySheetZoom();
       }
       window.sheetFocus = (r,c,inp)=>{ activeCell={r,c}; document.getElementById('activeCellRef').textContent=`${colLbl(c)}${r+1}`; document.getElementById('formulaBarInput').value=rawCell(r,c); inp.value=rawCell(r,c); };
       window.sheetInput = (r,c,v)=>{ const k=`${colLbl(c)}${r+1}`; if(!v)delete sheetData.cells[k]; else sheetData.cells[k]=v; saveSheet(); document.getElementById('formulaBarInput').value=v; };
-      window.sheetBlur = ()=>renderNotes();
+      window.sheetBlur = (r,c,inp)=>{ const raw=rawCell(r,c); if(raw.startsWith('='))inp.value=evalCell(raw); };
 
       function render(){ document.getElementById('activeMonthLabel').textContent=`${MONTHS_FULL[curMonth]} ${curYear}`; renderHome(); renderAccounts(); renderAssets(); renderMonthly(); renderHistory(); renderCalc(); renderNotes(); }
       document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{ curTab=b.dataset.tab; document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b)); document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===`tab-${curTab}`)); });
@@ -491,9 +788,9 @@
       document.getElementById('quickIncomeBtn').onclick=()=>openTxModal('income');
       document.getElementById('quickExpenseBtn').onclick=()=>openTxModal('expense');
       document.getElementById('quickTransferBtn').onclick=()=>openTxModal('transfer');
-      document.getElementById('addAccountBtn').onclick=()=>openModal('Add Account',`<div><label class="form-lbl">Name</label><input class="input" name="name" required /></div><div><label class="form-lbl">Type</label><input class="input" name="type" value="Bank" /></div><div><label class="form-lbl">Opening</label><input class="input tabular" type="number" step="any" name="opening" value="0" /></div><button class="btn-sm btn-primary btn-full" type="submit">Add</button>`,fd=>{ state.accounts.push({id:uid('acc'),name:String(fd.get('name')),type:String(fd.get('type')||'Bank'),opening:Number(fd.get('opening'))||0}); saveState(); closeModal(); render(); });
-      document.getElementById('addAssetBtn').onclick=()=>openModal('Add Asset',`<div><label class="form-lbl">Category</label><select class="select" name="category">${ASSET_CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label class="form-lbl">Name</label><input class="input" name="name" required /></div><div><label class="form-lbl">Qty</label><input class="input" name="qty" /></div><div class="filter-grid"><div><label class="form-lbl">Cost</label><input class="input tabular" type="number" step="any" name="cost" required /></div><div><label class="form-lbl">Value</label><input class="input tabular" type="number" step="any" name="value" required /></div></div><button class="btn-sm btn-primary btn-full" type="submit">Add</button>`,fd=>{ state.assets.push({id:uid('ast'),category:String(fd.get('category')),name:String(fd.get('name')),qty:String(fd.get('qty')||''),cost:Number(fd.get('cost'))||0,value:Number(fd.get('value'))||0}); saveState(); closeModal(); render(); });
-      document.getElementById('addBillBtn').onclick=()=>openModal('Add Bill',`<div><label class="form-lbl">Bill</label><input class="input" name="name" required /></div><div><label class="form-lbl">Account</label><select class="select" name="accountId">${accOpts(state.accounts[0]?.id)}</select></div><div><label class="form-lbl">Amount</label><input class="input tabular" type="number" step="any" name="amount" required /></div><button class="btn-sm btn-primary btn-full" type="submit">Add</button>`,fd=>{ state.bills.push({id:uid('bill'),name:String(fd.get('name')),accountId:String(fd.get('accountId')),amount:Number(fd.get('amount'))||0,paidMonths:{}}); saveState(); closeModal(); render(); });
+      document.getElementById('addAccountBtn').onclick=()=>openAccountModal(null);
+      document.getElementById('addAssetBtn').onclick=()=>openAssetModal(null);
+      document.getElementById('addBillBtn').onclick=()=>openBillModal(null);
       document.getElementById('histSearch').oninput=e=>{ histQuery=e.target.value; renderHistory(); };
       document.getElementById('histAccFilter').onchange=e=>{ histAcc=e.target.value; renderHistory(); };
       document.getElementById('histScopeFilter').onchange=e=>{ histScope=e.target.value; renderHistory(); };
@@ -501,66 +798,28 @@
       document.getElementById('exportBtn').onclick=()=>{ const blob=new Blob([JSON.stringify({state,calcPolicy,calcRows,sheetData},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`my-money-backup-${todayISO()}.json`; a.click(); };
       document.getElementById('importBtn').onclick=()=>document.getElementById('importInput').click();
       document.getElementById('importInput').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const p=JSON.parse(String(r.result)); if(p.state)state=p.state; if(p.calcPolicy)calcPolicy=p.calcPolicy; if(p.calcRows)calcRows=p.calcRows; if(p.sheetData)sheetData=p.sheetData; saveState(); savePol(); saveCalc(); saveSheet(); render(); toast('Restored'); }catch{ toast('Invalid JSON'); } }; r.readAsText(f); };
-      document.getElementById('resetBtn').onclick=()=>openModal('Reset All?',`<button class="btn-sm btn-danger btn-full" type="submit">Confirm Reset</button>`,()=>{ state=starterData(); calcRows=[{id:'c_1',symbol:'OGDC',buyPrice:100,qty:1000,sellPrice:105}]; sheetData={rows:25,cols:6,cells:{}}; saveState(); saveCalc(); saveSheet(); closeModal(); render(); });
-      document.getElementById('policyToggleBtn').onclick=()=>{ policyExpanded=!policyExpanded; document.getElementById('policyGrid').style.display=policyExpanded?'grid':'none'; };
+      document.getElementById('resetBtn').onclick=()=>openModal('Reset All?',`<button class="btn-sm btn-danger btn-full" type="submit">Confirm Reset</button>`,()=>{ state=starterData(); calcRows=[{id:'c_1',symbol:'OGDC',buyPrice:100,qty:1000,sellPrice:110}]; sheetData={rows:25,cols:6,cells:{}}; saveState(); saveCalc(); saveSheet(); closeModal(); render(); });
+      document.getElementById('policyToggleBtn').onclick=()=>{ policyExpanded=!policyExpanded; document.getElementById('policyGrid').style.display=policyExpanded?'grid':'none'; document.getElementById('policyChevron').innerHTML=policyExpanded?'Hide &#9652;':'Edit &#9662;'; };
       document.getElementById('polCommRate').oninput=e=>{ calcPolicy.commRate=Number(e.target.value)||0; savePol(); renderCalc(); };
       document.getElementById('polProvince').onchange=e=>{ calcPolicy.provinceKey=e.target.value; savePol(); renderCalc(); };
       document.getElementById('polCgtStatus').onchange=e=>{ calcPolicy.cgtRate=Number(e.target.value)||0; savePol(); renderCalc(); };
       document.getElementById('polTradeMode').onchange=e=>{ calcPolicy.tradeMode=e.target.value; savePol(); renderCalc(); };
-      document.getElementById('addCalcRowBtn').onclick=()=>{ calcRows.push({id:uid('c'),symbol:'',buyPrice:100,qty:1000,sellPrice:105}); saveCalc(); renderCalc(); };
+      document.getElementById('addCalcRowBtn').onclick=()=>{ calcRows.push({id:uid('c'),symbol:'',buyPrice:100,qty:1000,sellPrice:110}); saveCalc(); renderCalc(); };
       document.getElementById('formulaBarInput').oninput=e=>{ const k=`${colLbl(activeCell.c)}${activeCell.r+1}`; if(!e.target.value)delete sheetData.cells[k]; else sheetData.cells[k]=e.target.value; saveSheet(); };
       document.getElementById('formulaBarInput').onblur=renderNotes;
       document.getElementById('sheetAddRowBtn').onclick=()=>{ sheetData.rows+=5; saveSheet(); renderNotes(); };
       document.getElementById('sheetAddColBtn').onclick=()=>{ sheetData.cols+=1; saveSheet(); renderNotes(); };
+      document.getElementById('sheetZoomOutBtn').onclick=()=>{ sheetFit=false; sheetZoom=Math.max(0.45, Math.round((sheetZoom-0.15)*100)/100); applySheetZoom(); };
+      document.getElementById('sheetZoomInBtn').onclick=()=>{ sheetFit=false; sheetZoom=Math.min(1.5, Math.round((sheetZoom+0.15)*100)/100); applySheetZoom(); };
+      document.getElementById('sheetFitBtn').onclick=()=>{ sheetFit=!sheetFit; applySheetZoom(); };
       document.getElementById('sheetExportCsvBtn').onclick=()=>{ const lines=Array.from({length:sheetData.rows},(_,r)=>Array.from({length:sheetData.cols},(_,c)=>`"${evalCell(rawCell(r,c)).replace(/"/g,'""')}"`).join(',')); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download=`notes-${todayISO()}.csv`; a.click(); };
       document.getElementById('sheetClearBtn').onclick=()=>openModal('Clear Sheet?',`<button class="btn-sm btn-danger btn-full" type="submit">Confirm Clear</button>`,()=>{ sheetData.cells={}; saveSheet(); renderNotes(); closeModal(); });
 
       function applyTheme(t){ const d=t==='dark'; document.documentElement.setAttribute('data-theme',d?'dark':'light'); document.getElementById('themeToggleBtn').textContent=d?'☀️':'🌙'; }
       applyTheme(localStorage.getItem(THEME_KEY)||'light');
-      document.getElementById('themeToggleBtn').onclick=()=>{ const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; localStorage.setItem(THEME_KEY,n); applyTheme(n); renderHome(); };
+      document.getElementById('themeToggleBtn').onclick=()=>{ const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; localStorage.setItem(THEME_KEY,n); applyTheme(n); renderHome(); renderAccounts(); renderAssets(); };
 
       render();
-    })();
-  </script>
-
-  <!-- 4-Digit PIN Lock Screen -->
-  <div id="pinLockOverlay" style="position:fixed;inset:0;z-index:9999;background:var(--bg,#0f172a);display:flex;align-items:center;justify-content:center;padding:20px;">
-    <div style="width:100%;max-width:300px;background:var(--card,#1e293b);border:1px solid var(--border,#334155);border-radius:20px;padding:22px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,0.35);">
-      <div style="font-size:24px;margin-bottom:6px;">🔒</div>
-      <div style="font-size:16px;font-weight:850;color:var(--text,#fff);margin-bottom:4px;">My Money Pro</div>
-      <div style="font-size:12px;color:var(--text-dim,#94a3b8);margin-bottom:14px;">Enter your 4-digit PIN</div>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
-        style="width:100%;text-align:center;font-size:22px;letter-spacing:8px;padding:10px;border-radius:12px;border:1px solid var(--border-strong,#475569);background:var(--card-soft,#0f172a);color:var(--text,#fff);outline:none;margin-bottom:10px;" />
-      <div id="pinError" style="font-size:11.5px;color:#ef4444;min-height:16px;margin-bottom:8px;"></div>
-      <button id="pinUnlockBtn" type="button"
-        style="width:100%;padding:11px;border:none;border-radius:12px;background:#4f46e5;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">
-        Unlock
-      </button>
-    </div>
-  </div>
-  <script>
-    (function () {
-      const APP_PIN = '1995'; // <-- Change these 4 digits to your private PIN
-      const overlay = document.getElementById('pinLockOverlay');
-      const input = document.getElementById('pinInput');
-      const err = document.getElementById('pinError');
-      const btn = document.getElementById('pinUnlockBtn');
-
-      function tryUnlock() {
-        if (input.value === APP_PIN) {
-          overlay.style.display = 'none';
-          input.value = '';
-          err.textContent = '';
-        } else {
-          err.textContent = 'Wrong PIN. Try again.';
-          input.value = '';
-          input.focus();
-        }
-      }
-
-      btn.addEventListener('click', tryUnlock);
-      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
-      input.addEventListener('input', () => { if (input.value.length === 4) tryUnlock(); });
     })();
   </script>
 </body>
