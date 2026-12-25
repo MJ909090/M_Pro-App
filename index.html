@@ -99,6 +99,10 @@
     .m-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .m-cell-lbl { font-size: 10.5px; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.4px; }
     .m-cell-val { font-size: 15px; font-weight: 850; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-edit-inp { width: 100%; border: 1px solid var(--border-strong); background: var(--card-soft); border-radius: 8px; padding: 4px 6px; font-size: 13.5px; font-weight: 850; font-family: var(--font); outline: none; min-width: 0; }
+    .m-edit-inp:focus { border-color: var(--indigo); background: var(--card); }
+    .m-edit-inc { color: var(--green); }
+    .m-edit-sp { color: var(--red); }
     .active-month-row { background: var(--indigo-bg); font-weight: 750; }
     .input, .select, .calc-input, .calc-symbol-input { width: 100%; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-family: var(--font); }
     .filter-grid, .policy-grid, .calc-total-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -136,27 +140,16 @@
     .daily-row-inp:focus { border-color: var(--indigo); }
     .daily-row-amt { text-align: right; font-weight: 800; }
     .daily-chart-svg { width: 100%; height: 132px; display: block; margin-top: 8px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 6px; }
-    .notes-banner { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: #fff; border-radius: 20px; padding: 14px 16px; }
-    .sheet-toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
-    .sheet-toolbar .btn-sm { flex: 1; font-size: 11px; padding: 6px 6px; }
-    .zoom-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 11px; padding: 6px 10px; font-size: 11.5px; font-weight: 750; }
-    .zoom-controls { display: flex; align-items: center; gap: 6px; }
-    .formula-bar { display: flex; align-items: center; background: var(--card); border: 1px solid var(--border-strong); border-radius: 11px; overflow: hidden; }
-    .cell-ref-badge { background: var(--indigo-bg); color: var(--indigo); font-size: 12px; font-weight: 800; padding: 8px 10px; min-width: 56px; text-align: center; }
-    .formula-input { flex: 1; border: none; outline: none; background: transparent; color: var(--text); padding: 8px 10px; font-size: 13px; }
-    .excel-wrap { max-height: 54dvh; overflow: auto; -webkit-overflow-scrolling: touch; }
-    table.excel-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
-    table.excel-grid.fit-mode { width: 100%; table-layout: fixed; }
-    table.excel-grid.fit-mode thead th { min-width: 0; padding: 5px 2px; font-size: 9.5px; }
-    table.excel-grid.fit-mode thead th.corner-cell, table.excel-grid.fit-mode tbody th.row-hdr { min-width: 24px; width: 24px; font-size: 9px; }
-    table.excel-grid.fit-mode .excel-cell-input { padding: 4px 3px; font-size: 10px; }
-    table.excel-grid thead th { position: sticky; top: 0; z-index: 10; background: var(--card-soft); color: var(--text-muted); font-size: 11px; padding: 6px 4px; border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong); min-width: 104px; }
-    table.excel-grid thead th.corner-cell, table.excel-grid tbody th.row-hdr { position: sticky; left: 0; min-width: 34px; width: 34px; background: var(--card-soft); color: var(--text-dim); font-size: 10.5px; border-right: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); z-index: 5; }
-    table.excel-grid thead th.corner-cell { z-index: 12; }
-    table.excel-grid td { padding: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); height: 34px; }
-    table.excel-grid td.active-cell { outline: 2px solid var(--blue); outline-offset: -2px; }
-    .excel-cell-input { width: 100%; height: 100%; border: none; outline: none; background: transparent; color: var(--text); padding: 6px 8px; font-size: 12.5px; }
-
+    .apple-notes-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .apple-notes-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .apple-note-list { display: flex; flex-direction: column; gap: 8px; max-height: 28dvh; overflow-y: auto; }
+    .apple-note-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+    .apple-note-item.active { border-color: var(--indigo); background: var(--indigo-bg); }
+    .apple-note-title { font-size: 13.5px; font-weight: 850; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .apple-note-preview { font-size: 11.5px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .apple-note-editor-card { background: var(--card); border: 1px solid var(--border-strong); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .apple-note-title-inp { width: 100%; border: none; outline: none; background: transparent; color: var(--text); font-size: 18px; font-weight: 850; font-family: var(--font); padding: 2px 0; border-bottom: 1px solid var(--border); }
+    .apple-note-body-inp { width: 100%; min-height: 220px; border: none; outline: none; background: transparent; color: var(--text); font-size: 14.5px; line-height: 1.55; font-family: var(--font); resize: vertical; }
     .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(8, 1fr); padding: 6px 2px calc(8px + env(safe-area-inset-bottom)); z-index: 40; }
     .nav-btn { border: none; background: transparent; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 1px; border-radius: 10px; font-size: 8.5px; font-weight: 700; cursor: pointer; }
     .nav-btn.active { background: var(--indigo-bg); color: var(--indigo); font-weight: 850; }
@@ -172,9 +165,45 @@
     .empty-state { text-align: center; padding: 22px 12px; color: var(--text-dim); font-size: 13px; border: 1px dashed var(--border-strong); border-radius: 16px; }
     .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px); background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 750; padding: 9px 16px; border-radius: 999px; z-index: 80; transition: transform 0.25s ease; }
     .toast.show { transform: translateX(-50%) translateY(0); }
+    .pin-lock-backdrop { position: fixed; inset: 0; background: var(--bg); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .pin-lock-backdrop.unlocked { display: none; }
+    .pin-lock-card { width: 100%; max-width: 360px; background: var(--card); border: 1.5px solid var(--border-strong); border-radius: 24px; padding: 26px 22px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    .pin-dots { display: flex; gap: 12px; margin: 4px 0; }
+    .pin-dot { width: 16px; height: 16px; border-radius: 999px; border: 2px solid var(--indigo); background: transparent; transition: background 0.15s ease; }
+    .pin-dot.filled { background: var(--indigo); }
+    .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin-top: 4px; }
+    .pin-key { height: 54px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--card-soft); color: var(--text); font-size: 20px; font-weight: 850; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pin-key:active { background: var(--indigo-bg); border-color: var(--indigo); color: var(--indigo); }
+    .pin-err { font-size: 12px; font-weight: 800; color: var(--red); min-height: 16px; }
   </style>
 </head>
 <body>
+  <div class="pin-lock-backdrop" id="pinLockBackdrop">
+    <div class="pin-lock-card">
+      <div class="brand-icon" style="width:46px;height:46px;font-size:20px;border-radius:14px;">🔒</div>
+      <div style="font-size:18px;font-weight:900;">My Money Pro</div>
+      <div class="item-sub">Enter 4-digit PIN to unlock</div>
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div class="pin-err" id="pinError"></div>
+      <div class="pin-pad" id="pinPad">
+        <button class="pin-key" type="button" data-pin="1">1</button>
+        <button class="pin-key" type="button" data-pin="2">2</button>
+        <button class="pin-key" type="button" data-pin="3">3</button>
+        <button class="pin-key" type="button" data-pin="4">4</button>
+        <button class="pin-key" type="button" data-pin="5">5</button>
+        <button class="pin-key" type="button" data-pin="6">6</button>
+        <button class="pin-key" type="button" data-pin="7">7</button>
+        <button class="pin-key" type="button" data-pin="8">8</button>
+        <button class="pin-key" type="button" data-pin="9">9</button>
+        <button class="pin-key" type="button" data-pin="clear" style="font-size:13px;">Clear</button>
+        <button class="pin-key" type="button" data-pin="0">0</button>
+        <button class="pin-key" type="button" data-pin="back" style="font-size:16px;">⌫</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
   <div class="app-shell">
     <header class="app-header">
@@ -185,6 +214,7 @@
           <span class="pro-pill">PRO</span>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
+          <button class="theme-toggle-btn" id="lockAppBtn" type="button" title="Lock App">🔒</button>
           <button class="theme-toggle-btn" id="themeToggleBtn" type="button" title="Toggle Light / Dark Mode">🌙</button>
           <div class="net-pill tabular" id="headerNetWorth">Rs. 0</div>
         </div>
@@ -203,11 +233,7 @@
           <div class="hero-amt tabular" id="heroNetWorth">Rs. 0</div>
           <div class="hero-pills" id="heroPills"></div>
         </div>
-        <div class="action-row">
-          <button class="action-btn btn-income" id="quickIncomeBtn">+ Income</button>
-          <button class="action-btn btn-expense" id="quickExpenseBtn">- Expense</button>
-          <button class="action-btn btn-transfer" id="quickTransferBtn">⇄ Transfer</button>
-        </div>
+
         <div class="card">
           <div class="card-head"><span class="card-title">Monthly Cash Flow</span><span class="badge badge-blue tabular" id="savingsBadge">0% saved</span></div>
           <div class="flow-grid">
@@ -219,6 +245,10 @@
         <div class="card">
           <div class="card-head"><span class="card-title">Net Worth Breakdown</span><span class="badge badge-purple" id="safeToSpendBadge">Safe: Rs. 0</span></div>
           <div class="ring-wrap"><svg class="ring-svg" viewBox="0 0 120 120" id="ringChart"></svg><div class="ring-legend" id="ringLegend"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Month-by-Month Summary</span><span class="badge badge-blue">Newest first</span></div>
+          <div id="homeMonthlySummaryBody" class="monthly-card-list"></div>
         </div>
       </section>
 
@@ -249,10 +279,6 @@
         <div class="card">
           <div class="card-head"><div><div class="card-title">Recurring Fixed Bills</div><div class="item-sub tabular" id="billsSummarySub">0 unpaid</div></div><button class="btn-sm btn-primary" id="addBillBtn">+ Bill</button></div>
           <div id="billsList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span class="card-title">Month-by-Month Summary</span><span class="badge badge-blue">Newest first</span></div>
-          <div id="monthlySummaryBody" class="monthly-card-list"></div>
         </div>
       </section>
 
@@ -350,23 +376,27 @@
       </section>
 
       <section class="tab-panel" id="tab-notes">
-        <div class="notes-banner">
-          <div class="header-top"><span style="font-size:15.5px;font-weight:850;">Notes Sheet</span><span class="badge" style="background:rgba(255,255,255,0.22);color:#fff;" id="sheetDimBadge">25 × 6</span></div>
-          <div class="item-sub" style="color:rgba(255,255,255,0.9);">Spreadsheet grid · Supports =SUM(A1:A5) &amp; =100+250</div>
-        </div>
-        <div class="sheet-toolbar">
-          <button class="btn-sm" id="sheetAddRowBtn">+ Row</button><button class="btn-sm" id="sheetAddColBtn">+ Col</button><button class="btn-sm" id="sheetExportCsvBtn">CSV</button><button class="btn-sm btn-danger" id="sheetClearBtn">Clear</button>
-        </div>
-        <div class="zoom-bar">
-          <span id="zoomLabel">Zoom: 100%</span>
-          <div class="zoom-controls">
-            <button class="btn-sm" type="button" id="sheetZoomOutBtn">− Zoom</button>
-            <button class="btn-sm" type="button" id="sheetFitBtn">Fit All Cols</button>
-            <button class="btn-sm" type="button" id="sheetZoomInBtn">+ Zoom</button>
+        <div class="apple-notes-wrap">
+          <div class="card">
+            <div class="apple-notes-top">
+              <div>
+                <div class="card-title">Notes</div>
+                <div class="item-sub" id="appleNotesCount">0 notes · Saved locally</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn-sm btn-primary" type="button" id="newAppleNoteBtn">+ Note</button>
+                <button class="btn-sm btn-danger" type="button" id="delAppleNoteBtn">Delete</button>
+              </div>
+            </div>
+            <div class="apple-note-list" id="appleNotesList" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="apple-note-editor-card">
+            <input class="apple-note-title-inp" id="appleNoteTitle" type="text" placeholder="Title" />
+            <textarea class="apple-note-body-inp" id="appleNoteBody" placeholder="Start typing your note..."></textarea>
+            <div class="item-sub" id="appleNoteMeta">Edited just now</div>
           </div>
         </div>
-        <div class="formula-bar"><div class="cell-ref-badge tabular" id="activeCellRef">A1</div><span style="padding:0 6px;font-style:italic;font-weight:800;color:var(--text-dim);">fx</span><input class="formula-input" id="formulaBarInput" type="text" placeholder="Type value or =SUM(A1:A5)" /></div>
-        <div class="excel-wrap" id="excelWrap"><table class="excel-grid" id="excelTable"><thead id="excelThead"></thead><tbody id="excelTbody"></tbody></table></div>
       </section>
     </main>
 
@@ -374,11 +404,11 @@
       <button class="nav-btn active" data-tab="home"><span>🏠</span><span>Home</span></button>
       <button class="nav-btn" data-tab="accounts"><span>🏦</span><span>Accounts</span></button>
       <button class="nav-btn" data-tab="assets"><span>📈</span><span>Assets</span></button>
+      <button class="nav-btn" data-tab="daily"><span>📝</span><span>Daily</span></button>
       <button class="nav-btn" data-tab="monthly"><span>📅</span><span>Monthly</span></button>
       <button class="nav-btn" data-tab="history"><span>🕒</span><span>History</span></button>
       <button class="nav-btn" data-tab="calc"><span>🧮</span><span>Calc</span></button>
-      <button class="nav-btn" data-tab="daily"><span>📝</span><span>Daily</span></button>
-      <button class="nav-btn" data-tab="notes"><span>📊</span><span>Notes</span></button>
+      <button class="nav-btn" data-tab="notes"><span>🗒️</span><span>Notes</span></button>
     </nav>
   </div>
 
@@ -447,6 +477,24 @@
       const savePol = () => localStorage.setItem(POL_KEY, JSON.stringify(calcPolicy));
       const saveCalc = () => localStorage.setItem(CALC_KEY, JSON.stringify(calcRows));
       const saveSheet = () => localStorage.setItem(SHEET_KEY, JSON.stringify(sheetData));
+      const M_OVR_KEY = 'my_money_monthly_overrides_v1';
+      let monthlyOverrides = loadJSON(M_OVR_KEY, () => ({}));
+      const saveMonthlyOverrides = () => localStorage.setItem(M_OVR_KEY, JSON.stringify(monthlyOverrides));
+
+      function monthTxTotals(m) {
+        const txs = state.transactions.filter(t => t.month === m);
+        const inc = txs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        const sp = txs.filter(t => t.type === 'expense' || t.type === 'bill').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        return { inc, sp };
+      }
+
+      function monthEffectiveTotals(m) {
+        const base = monthTxTotals(m);
+        const ovr = monthlyOverrides[m];
+        const inc = (ovr && ovr.income !== undefined && ovr.income !== null && ovr.income !== '') ? (Number(ovr.income) || 0) : base.inc;
+        const sp = (ovr && ovr.spent !== undefined && ovr.spent !== null && ovr.spent !== '') ? (Number(ovr.spent) || 0) : base.sp;
+        return { inc, sp, net: inc - sp };
+      }
 
       function accountBalance(id) {
         const acc = state.accounts.find(a => a.id === id);
@@ -456,6 +504,16 @@
           if (t.type === 'income' && t.accountId === id) bal += Number(t.amount) || 0;
           else if ((t.type === 'expense' || t.type === 'bill') && t.accountId === id) bal -= Number(t.amount) || 0;
           else if (t.type === 'transfer') { if (t.accountId === id) bal -= Number(t.amount) || 0; if (t.toAccountId === id) bal += Number(t.amount) || 0; }
+        }
+        if (state.accounts[0] && state.accounts[0].id === id && typeof monthlyOverrides !== 'undefined') {
+          const allMonths = new Set([...state.transactions.map(t => t.month).filter(Boolean), ...Object.keys(monthlyOverrides || {})]);
+          let ovrDelta = 0;
+          for (const m of allMonths) {
+            const base = monthTxTotals(m);
+            const eff = monthEffectiveTotals(m);
+            ovrDelta += (eff.net - (base.inc - base.sp));
+          }
+          bal += ovrDelta;
         }
         return bal;
       }
@@ -594,9 +652,9 @@
         const psx = state.assets.filter(a=>a.category==='PSX Shares').reduce((s,a)=>s+(Number(a.value)||0),0);
         const cr = state.assets.filter(a=>a.category==='Crypto').reduce((s,a)=>s+(Number(a.value)||0),0);
         document.getElementById('heroPills').innerHTML = `<div class="hero-pill"><div class="hero-sub">Cash</div><div class="tabular" style="font-weight:850;">${fmtPKR(cash)}</div></div><div class="hero-pill"><div class="hero-sub">PSX</div><div class="tabular" style="font-weight:850;">${fmtPKR(psx)}</div></div><div class="hero-pill"><div class="hero-sub">Crypto</div><div class="tabular" style="font-weight:850;">${fmtPKR(cr)}</div></div>`;
-        const mtx = state.transactions.filter(t=>t.month===mk);
-        const inc = mtx.filter(t=>t.type==='income').reduce((s,t)=>s+(Number(t.amount)||0),0);
-        const sp = mtx.filter(t=>t.type==='expense'||t.type==='bill').reduce((s,t)=>s+(Number(t.amount)||0),0);
+        const effM = monthEffectiveTotals(mk);
+        const inc = effM.inc;
+        const sp = effM.sp;
         document.getElementById('cfIncome').textContent = fmtPKR(inc);
         document.getElementById('cfSpent').textContent = fmtPKR(sp);
         const nEl = document.getElementById('cfNet'); nEl.textContent = fmtPKR(inc - sp); nEl.className = `tabular ${inc-sp>=0?'c-green':'c-red'}`;
@@ -643,73 +701,158 @@
         cb.querySelectorAll('[data-af]').forEach(b => b.onclick = () => { assetFilter = b.dataset.af; renderAssets(); });
         document.getElementById('assetsList').innerHTML = state.assets.filter(a => assetFilter==='All'||a.category===assetFilter).map(a => {
           const p = (Number(a.value)||0) - (Number(a.cost)||0);
-          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(a.name)} <span class="badge badge-purple">${esc(a.category)}</span></div><div class="item-sub">Qty: ${esc(a.qty||'-')} · Cost ${fmtPKR(a.cost)}</div></div><div class="item-amt tabular">${fmtPKR(a.value)}<div class="item-sub ${p>=0?'c-green':'c-red'}">${p>=0?'+':''}${fmtPKR(p)}</div></div></div><div class="item-actions"><button class="link-btn c-blue" data-es="${a.id}">Edit</button><button class="link-btn c-red" data-ds="${a.id}">Delete</button></div></div>`;
+          return `<div class="item-card"><div class="item-top"><div><div class="item-title">${esc(a.name)} <span class="badge badge-purple">${esc(a.category)}</span></div><div class="item-sub">Qty: ${esc(a.qty||'-')} · Cost ${fmtPKR(a.cost)}</div></div><div class="item-amt tabular">${fmtPKR(a.value)}<div class="item-sub ${p>=0?'c-green':'c-red'}" style="font-weight:850;">${p>=0?'+':''}${fmtPKR(p)}</div></div></div><div class="item-actions"><button class="link-btn c-blue" data-es="${a.id}">Edit</button><button class="link-btn c-red" data-ds="${a.id}">Delete</button></div></div>`;
         }).join('');
         document.querySelectorAll('[data-es]').forEach(b => b.onclick = () => openAssetModal(state.assets.find(x => x.id === b.dataset.es)));
         document.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { state.assets = state.assets.filter(x => x.id !== b.dataset.ds); saveState(); render(); });
       }
 
-      function renderMonthly() {
-        const mk = toMonthKey(curYear, curMonth), set = new Set([mk, ...state.transactions.map(t=>t.month).filter(Boolean)]);
-        const monthsAsc = Array.from(set).sort();
+      function computeMonthlyChain() {
+        const mk = toMonthKey(curYear, curMonth);
+        const set = new Set([
+          mk,
+          ...state.transactions.map(t => t.month).filter(Boolean),
+          ...Object.keys(monthlyOverrides || {})
+        ]);
+        const existingSorted = Array.from(set).sort();
+        const monthsAsc = [];
+        if (existingSorted.length > 0) {
+          const [sy, sm] = existingSorted[0].split('-').map(Number);
+          const [ey, em] = existingSorted[existingSorted.length - 1].split('-').map(Number);
+          let y = sy, m = sm - 1;
+          while (y < ey || (y === ey && m <= em - 1)) {
+            monthsAsc.push(toMonthKey(y, m));
+            m++;
+            if (m > 11) { m = 0; y++; }
+          }
+        }
         const assetsTotal = totalAssets();
-        const exactAccountsTotal = totalCash();
-        const exactCashOnly = state.accounts.filter(a => String(a.type||'').trim().toLowerCase() === 'cash').reduce((s, a) => s + accountBalance(a.id), 0);
-        const fmtNum = (n) => `${(Number(n)||0)<0?'-':''}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
-        const fmtSigned = (n) => `${(Number(n)||0)>=0?'+':'-'}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
+        const exactCashOnly = state.accounts
+          .filter(a => String(a.type || '').trim().toLowerCase() === 'cash')
+          .reduce((s, a) => s + accountBalance(a.id), 0);
+        const liveBanksOnly = state.accounts
+          .filter(a => String(a.type || '').trim().toLowerCase() !== 'cash')
+          .reduce((s, a) => s + accountBalance(a.id), 0);
 
         const monthStats = {};
         let prevNW = null;
-        for (let i = 0; i < monthsAsc.length; i++) {
-          const m = monthsAsc[i];
-          const txs = state.transactions.filter(t => t.month === m);
-          const inc = txs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount)||0), 0);
-          const sp = txs.filter(t => t.type === 'expense' || t.type === 'bill').reduce((s, t) => s + (Number(t.amount)||0), 0);
 
-          let adjAccounts = exactAccountsTotal;
-          for (const t of state.transactions) {
-            if (!t.month || t.month <= m) continue;
-            const amt = Number(t.amount) || 0;
-            if (t.type === 'income') adjAccounts -= amt;
-            else if (t.type === 'expense' || t.type === 'bill') adjAccounts += amt;
+        for (const m of monthsAsc) {
+          const eff = monthEffectiveTotals(m);
+          let adjBanks = liveBanksOnly;
+          for (const other of monthsAsc) {
+            if (other <= m) continue;
+            const baseO = monthTxTotals(other);
+            const effO = monthEffectiveTotals(other);
+            adjBanks -= (effO.net - (baseO.inc - baseO.sp));
           }
-          const nw = adjAccounts + assetsTotal;
+          const nw = adjBanks + exactCashOnly + assetsTotal;
           const delta = prevNW === null ? null : (nw - prevNW);
-          monthStats[m] = { inc, sp, net: inc - sp, banks: adjAccounts, cash: exactCashOnly, assets: assetsTotal, nw, delta };
+          monthStats[m] = {
+            inc: eff.inc,
+            sp: eff.sp,
+            net: eff.net,
+            banks: adjBanks,
+            cash: exactCashOnly,
+            assets: assetsTotal,
+            nw,
+            delta
+          };
           prevNW = nw;
         }
+        return { monthsAsc, monthStats, mk };
+      }
 
-        const listEl = document.getElementById('monthlySummaryBody');
-        listEl.innerHTML = monthsAsc.slice().reverse().map(m => {
+      function syncMonthlyCardsOnly() {
+        const { monthsAsc, monthStats } = computeMonthlyChain();
+        const fmtNum = (n) => `${(Number(n)||0)<0?'-':''}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
+        const fmtSigned = (n) => `${(Number(n)||0)>=0?'+':'-'}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
+
+        for (const m of monthsAsc) {
+          document.querySelectorAll(`[data-pm="${m}"]`).forEach(card => {
+            const st = monthStats[m];
+            const nwEl = card.querySelector('.js-m-nw');
+            if (nwEl) nwEl.textContent = fmtNum(st.nw);
+            const deltaEl = card.querySelector('.js-m-delta');
+            if (deltaEl) {
+              if (st.delta !== null && st.delta !== 0) {
+                const up = st.delta > 0;
+                deltaEl.className = `m-delta-pill tabular js-m-delta ${up ? 'm-delta-up' : 'm-delta-down'}`;
+                deltaEl.textContent = `${up ? '▲' : '▼'} ${fmtSigned(st.delta)}`;
+              } else {
+                deltaEl.className = 'm-delta-pill tabular js-m-delta';
+                deltaEl.textContent = '0';
+              }
+            }
+            const netEl = card.querySelector('.js-m-net');
+            if (netEl) {
+              netEl.textContent = fmtNum(st.net);
+              netEl.className = `m-cell-val js-m-net ${st.net >= 0 ? 'c-green' : 'c-red'}`;
+            }
+            const banksEl = card.querySelector('.js-m-banks');
+            if (banksEl) banksEl.textContent = fmtNum(st.banks);
+            const incInp = card.querySelector('.js-m-inc-inp');
+            if (incInp && document.activeElement !== incInp) incInp.value = String(st.inc);
+            const spInp = card.querySelector('.js-m-sp-inp');
+            if (spInp && document.activeElement !== spInp) spInp.value = String(st.sp);
+          });
+        }
+      }
+
+      window.monthlyEdit = (m, field, val) => {
+        const num = val === '' ? 0 : Math.max(0, Number(val) || 0);
+        monthlyOverrides[m] = monthlyOverrides[m] || {};
+        monthlyOverrides[m][field] = num;
+        saveMonthlyOverrides();
+        syncMonthlyCardsOnly();
+        renderHome();
+        renderAccounts();
+      };
+
+      function renderMonthly() {
+        const { monthsAsc, monthStats, mk } = computeMonthlyChain();
+        const fmtNum = (n) => `${(Number(n)||0)<0?'-':''}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
+        const fmtSigned = (n) => `${(Number(n)||0)>=0?'+':'-'}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
+
+        const cardsHtml = monthsAsc.filter(m => m <= mk).reverse().map(m => {
           const [y, mo] = m.split('-');
           const st = monthStats[m];
-          let deltaBadge = '';
+          let deltaBadge = `<span class="m-delta-pill tabular js-m-delta" style="background:var(--card);color:var(--text-dim);">0</span>`;
           if (st.delta !== null && st.delta !== 0) {
             const up = st.delta > 0;
-            deltaBadge = `<span class="m-delta-pill tabular ${up?'m-delta-up':'m-delta-down'}">${up?'▲':'▼'} ${fmtSigned(st.delta)}</span>`;
-          } else if (st.delta === 0) {
-            deltaBadge = `<span class="m-delta-pill tabular" style="background:var(--card);color:var(--text-dim);">0</span>`;
+            deltaBadge = `<span class="m-delta-pill tabular js-m-delta ${up ? 'm-delta-up' : 'm-delta-down'}">${up ? '▲' : '▼'} ${fmtSigned(st.delta)}</span>`;
           }
           return `<div class="m-summary-card ${m===mk?'active-month-card':''}" data-pm="${m}">
             <div class="m-card-head">
               <span class="m-card-month">${MONTHS_SHORT[(parseInt(mo,10)||1)-1]} ${y}</span>
               <div class="m-card-nw-wrap">
                 <span class="m-card-nw-lbl">Net Worth</span>
-                <span class="m-card-nw-val tabular">${fmtNum(st.nw)}</span>
+                <span class="m-card-nw-val tabular js-m-nw">${fmtNum(st.nw)}</span>
                 ${deltaBadge}
               </div>
             </div>
             <div class="m-card-grid tabular">
-              <div class="m-cell"><span class="m-cell-lbl">Income</span><span class="m-cell-val c-green">${fmtNum(st.inc)}</span></div>
-              <div class="m-cell"><span class="m-cell-lbl">Spent</span><span class="m-cell-val c-red">${fmtNum(st.sp)}</span></div>
-              <div class="m-cell"><span class="m-cell-lbl">Net</span><span class="m-cell-val ${st.net>=0?'c-green':'c-red'}">${fmtNum(st.net)}</span></div>
-              <div class="m-cell"><span class="m-cell-lbl">Banks</span><span class="m-cell-val">${fmtNum(st.banks)}</span></div>
+              <div class="m-cell">
+                <span class="m-cell-lbl">Income</span>
+                <input class="m-edit-inp m-edit-inc tabular js-m-inc-inp" type="number" step="any" min="0" value="${st.inc}" oninput="monthlyEdit('${m}','income',this.value)" onclick="event.stopPropagation()" />
+              </div>
+              <div class="m-cell">
+                <span class="m-cell-lbl">Spent</span>
+                <input class="m-edit-inp m-edit-sp tabular js-m-sp-inp" type="number" step="any" min="0" value="${st.sp}" oninput="monthlyEdit('${m}','spent',this.value)" onclick="event.stopPropagation()" />
+              </div>
+              <div class="m-cell"><span class="m-cell-lbl">Net</span><span class="m-cell-val js-m-net ${st.net>=0?'c-green':'c-red'}">${fmtNum(st.net)}</span></div>
+              <div class="m-cell"><span class="m-cell-lbl">Banks</span><span class="m-cell-val js-m-banks">${fmtNum(st.banks)}</span></div>
               <div class="m-cell"><span class="m-cell-lbl">Cash</span><span class="m-cell-val">${fmtNum(st.cash)}</span></div>
               <div class="m-cell"><span class="m-cell-lbl">Assets</span><span class="m-cell-val c-purple">${fmtNum(st.assets)}</span></div>
             </div>
           </div>`;
         }).join('');
-        listEl.querySelectorAll('[data-pm]').forEach(card => card.onclick = () => { const [y,m]=card.dataset.pm.split('-').map(Number); curYear=y; curMonth=m-1; render(); });
+        const homeListEl = document.getElementById('homeMonthlySummaryBody');
+        if (homeListEl) {
+          homeListEl.innerHTML = cardsHtml;
+          homeListEl.querySelectorAll('[data-pm]').forEach(card => card.onclick = () => { const [y,m]=card.dataset.pm.split('-').map(Number); curYear=y; curMonth=m-1; render(); });
+        }
+
         const unpaid = state.bills.filter(b => !b.paidMonths?.[mk]);
         document.getElementById('billsSummarySub').textContent = `${unpaid.length} unpaid · ${fmtPKR(unpaid.reduce((s,b)=>s+(Number(b.amount)||0),0))}`;
         document.getElementById('billsList').innerHTML = state.bills.map(b => {
@@ -898,7 +1041,6 @@
       window.calcRowDel = (id) => { calcRows = calcRows.filter(x => x.id !== id); saveCalc(); renderCalc(); };
       window.calcToggleBd = (id) => { expandedBreakdowns[id] = !expandedBreakdowns[id]; renderCalc(); };
 
-      /* Standalone Daily Expense Notes (NOT linked to state / accounts / net worth) */
       const DAILY_KEY = 'my_money_daily_notes_v1';
       let dailyYear = curYear, dailyMonth = curMonth;
       let dailyStore = loadJSON(DAILY_KEY, () => ({}));
@@ -1013,42 +1155,46 @@
         syncDailyTotalsAndGraph();
       };
 
-      const colLbl = (i)=>{ let s='',n=i; while(n>=0){ s=String.fromCharCode((n%26)+65)+s; n=Math.floor(n/26)-1; } return s; };
-      const refRC = (ref)=>{ const m=String(ref).toUpperCase().match(/^([A-Z]+)(\d+)$/); if(!m)return null; let c=0; for(let i=0;i<m[1].length;i++)c=c*26+(m[1].charCodeAt(i)-64); return {r:parseInt(m[2],10)-1,c:c-1}; };
-      const rawCell = (r,c)=>sheetData.cells[`${colLbl(c)}${r+1}`]||'';
-      function evalCell(raw, d=0){ if(d>5||!raw.startsWith('='))return raw; const ex=raw.slice(1).trim(); const sm=ex.match(/^SUM\(([^)]+)\)$/i); if(sm){ let t=0; sm[1].split(',').forEach(p=>{ p=p.trim(); if(p.includes(':')){ const [a,b]=p.split(':').map(refRC); if(a&&b)for(let r=Math.min(a.r,b.r);r<=Math.max(a.r,b.r);r++)for(let c=Math.min(a.c,b.c);c<=Math.max(a.c,b.c);c++)t+=Number(evalCell(rawCell(r,c),d+1))||0; } else { const rc=refRC(p); t+=rc?Number(evalCell(rawCell(rc.r,rc.c),d+1))||0:Number(p)||0; } }); return String(t); } const rep=ex.replace(/[A-Z]+\d+/gi,ref=>{ const rc=refRC(ref); return rc?String(Number(evalCell(rawCell(rc.r,rc.c),d+1))||0):'0'; }); if(/^[0-9+\-*/().\s]+$/.test(rep)){ try{ return String(Function(`"use strict";return(${rep})`)()); }catch{} } return raw; }
-      function applySheetZoom() {
-        const tbl = document.getElementById('excelTable');
-        const lbl = document.getElementById('zoomLabel');
-        if (sheetFit) {
-          tbl.classList.add('fit-mode');
-          tbl.style.zoom = '1';
-          lbl.textContent = 'Fit: All Cols';
-        } else {
-          tbl.classList.remove('fit-mode');
-          tbl.style.zoom = String(sheetZoom);
-          lbl.textContent = `Zoom: ${Math.round(sheetZoom * 100)}%`;
-        }
-      }
+      const APPLE_NOTES_KEY = 'my_money_apple_notes_v1';
+      let appleNotes = loadJSON(APPLE_NOTES_KEY, () => ([
+        { id: 'note_1', title: 'Shop & Personal Notes', body: 'Write quick notes here just like Apple Notes.', updatedAt: Date.now() }
+      ]));
+      let activeNoteId = (appleNotes[0] && appleNotes[0].id) || '';
+      const saveAppleNotes = () => localStorage.setItem(APPLE_NOTES_KEY, JSON.stringify(appleNotes));
+
       function renderNotes() {
-        document.getElementById('sheetDimBadge').textContent = `${sheetData.rows} × ${sheetData.cols}`;
-        document.getElementById('excelThead').innerHTML = `<tr><th class="corner-cell"></th>${Array.from({length:sheetData.cols},(_,c)=>`<th>${colLbl(c)}</th>`).join('')}</tr>`;
-        document.getElementById('excelTbody').innerHTML = Array.from({length:sheetData.rows},(_,r)=>`<tr><th class="row-hdr">${r+1}</th>${Array.from({length:sheetData.cols},(_,c)=>{ const raw=rawCell(r,c), act=activeCell.r===r&&activeCell.c===c; return `<td class="${act?'active-cell':''}"><input class="excel-cell-input" value="${esc(raw.startsWith('=')?evalCell(raw):raw)}" onfocus="sheetFocus(${r},${c},this)" oninput="sheetInput(${r},${c},this.value)" onblur="sheetBlur(${r},${c},this)" /></td>`; }).join('')}</tr>`).join('');
-        document.getElementById('activeCellRef').textContent = `${colLbl(activeCell.c)}${activeCell.r+1}`;
-        document.getElementById('formulaBarInput').value = rawCell(activeCell.r,activeCell.c);
-        applySheetZoom();
+        if (!appleNotes.length) {
+          const n = { id: uid('note'), title: 'New Note', body: '', updatedAt: Date.now() };
+          appleNotes = [n];
+          activeNoteId = n.id;
+          saveAppleNotes();
+        }
+        const cur = appleNotes.find(n => n.id === activeNoteId) || appleNotes[0];
+        activeNoteId = cur.id;
+        document.getElementById('appleNotesCount').textContent = `${appleNotes.length} ${appleNotes.length===1?'note':'notes'} · Saved locally`;
+        document.getElementById('appleNotesList').innerHTML = appleNotes.slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).map(n => {
+          const firstLine = (n.body || '').split('\n').find(l => l.trim()) || 'No additional text';
+          return `<div class="apple-note-item ${n.id===cur.id?'active':''}" onclick="selectAppleNote('${n.id}')">
+            <div class="apple-note-title">${esc(n.title || 'Untitled Note')}</div>
+            <div class="apple-note-preview">${esc(firstLine)}</div>
+          </div>`;
+        }).join('');
+        const titleEl = document.getElementById('appleNoteTitle');
+        const bodyEl = document.getElementById('appleNoteBody');
+        if (document.activeElement !== titleEl) titleEl.value = cur.title || '';
+        if (document.activeElement !== bodyEl) bodyEl.value = cur.body || '';
+        const dt = new Date(cur.updatedAt || Date.now());
+        document.getElementById('appleNoteMeta').textContent = `Updated ${dt.toLocaleDateString()} ${dt.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}`;
       }
-      window.sheetFocus = (r,c,inp)=>{ activeCell={r,c}; document.getElementById('activeCellRef').textContent=`${colLbl(c)}${r+1}`; document.getElementById('formulaBarInput').value=rawCell(r,c); inp.value=rawCell(r,c); };
-      window.sheetInput = (r,c,v)=>{ const k=`${colLbl(c)}${r+1}`; if(!v)delete sheetData.cells[k]; else sheetData.cells[k]=v; saveSheet(); document.getElementById('formulaBarInput').value=v; };
-      window.sheetBlur = (r,c,inp)=>{ const raw=rawCell(r,c); if(raw.startsWith('='))inp.value=evalCell(raw); };
+      window.selectAppleNote = (id) => { activeNoteId = id; renderNotes(); };
 
       function render(){ document.getElementById('activeMonthLabel').textContent=`${MONTHS_FULL[curMonth]} ${curYear}`; renderHome(); renderAccounts(); renderAssets(); renderMonthly(); renderHistory(); renderCalc(); renderDaily(); renderNotes(); }
       document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>{ curTab=b.dataset.tab; document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b)); document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===`tab-${curTab}`)); });
       document.getElementById('prevMonthBtn').onclick=()=>{ const d=new Date(curYear,curMonth-1,1); curYear=d.getFullYear(); curMonth=d.getMonth(); render(); };
       document.getElementById('nextMonthBtn').onclick=()=>{ const d=new Date(curYear,curMonth+1,1); curYear=d.getFullYear(); curMonth=d.getMonth(); render(); };
-      document.getElementById('quickIncomeBtn').onclick=()=>openTxModal('income');
-      document.getElementById('quickExpenseBtn').onclick=()=>openTxModal('expense');
-      document.getElementById('quickTransferBtn').onclick=()=>openTxModal('transfer');
+      const _quickIncomeBtn=document.getElementById('quickIncomeBtn'); if(_quickIncomeBtn) _quickIncomeBtn.onclick=()=>openTxModal('income');
+      const _quickExpenseBtn=document.getElementById('quickExpenseBtn'); if(_quickExpenseBtn) _quickExpenseBtn.onclick=()=>openTxModal('expense');
+      const _quickTransferBtn=document.getElementById('quickTransferBtn'); if(_quickTransferBtn) _quickTransferBtn.onclick=()=>openTxModal('transfer');
       document.getElementById('addAccountBtn').onclick=()=>openAccountModal(null);
       document.getElementById('addAssetBtn').onclick=()=>openAssetModal(null);
       document.getElementById('addBillBtn').onclick=()=>openBillModal(null);
@@ -1056,9 +1202,9 @@
       document.getElementById('histAccFilter').onchange=e=>{ histAcc=e.target.value; renderHistory(); };
       document.getElementById('histScopeFilter').onchange=e=>{ histScope=e.target.value; renderHistory(); };
       document.querySelectorAll('#histTypeChips .chip').forEach(b=>b.onclick=()=>{ histType=b.dataset.type; document.querySelectorAll('#histTypeChips .chip').forEach(x=>x.classList.toggle('active',x===b)); renderHistory(); });
-      document.getElementById('exportBtn').onclick=()=>{ const blob=new Blob([JSON.stringify({state,calcPolicy,calcRows,sheetData,dailyStore},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`my-money-backup-${todayISO()}.json`; a.click(); };
+      document.getElementById('exportBtn').onclick=()=>{ const blob=new Blob([JSON.stringify({state,calcPolicy,calcRows,appleNotes,dailyStore,monthlyOverrides},null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`my-money-backup-${todayISO()}.json`; a.click(); };
       document.getElementById('importBtn').onclick=()=>document.getElementById('importInput').click();
-      document.getElementById('importInput').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const p=JSON.parse(String(r.result)); if(p.state)state=p.state; if(p.calcPolicy)calcPolicy=p.calcPolicy; if(p.calcRows)calcRows=p.calcRows; if(p.sheetData)sheetData=p.sheetData; if(p.dailyStore){dailyStore=p.dailyStore;saveDaily();} saveState(); savePol(); saveCalc(); saveSheet(); render(); toast('Restored'); }catch{ toast('Invalid JSON'); } }; r.readAsText(f); };
+      document.getElementById('importInput').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ const p=JSON.parse(String(r.result)); if(p.state)state=p.state; if(p.calcPolicy)calcPolicy=p.calcPolicy; if(p.calcRows)calcRows=p.calcRows; if(p.sheetData)sheetData=p.sheetData; if(p.dailyStore){dailyStore=p.dailyStore;saveDaily();} if(p.monthlyOverrides){monthlyOverrides=p.monthlyOverrides;saveMonthlyOverrides();} if(p.appleNotes){appleNotes=p.appleNotes;saveAppleNotes();} saveState(); savePol(); saveCalc(); saveSheet(); render(); toast('Restored'); }catch{ toast('Invalid JSON'); } }; r.readAsText(f); };
       document.getElementById('resetBtn').onclick=()=>openModal('Reset All?',`<button class="btn-sm btn-danger btn-full" type="submit">Confirm Reset</button>`,()=>{ state=starterData(); calcRows=[{id:'c_1',symbol:'OGDC',buyPrice:100,qty:1000,sellPrice:110}]; sheetData={rows:25,cols:6,cells:{}}; saveState(); saveCalc(); saveSheet(); closeModal(); render(); });
       document.getElementById('policyToggleBtn').onclick=()=>{ policyExpanded=!policyExpanded; document.getElementById('policyGrid').style.display=policyExpanded?'grid':'none'; document.getElementById('policyChevron').innerHTML=policyExpanded?'Hide &#9652;':'Edit &#9662;'; };
       document.getElementById('polCommRate').oninput=e=>{ calcPolicy.commRate=Number(e.target.value)||0; savePol(); renderCalc(); };
@@ -1066,14 +1212,35 @@
       document.getElementById('polCgtStatus').onchange=e=>{ calcPolicy.cgtRate=Number(e.target.value)||0; savePol(); renderCalc(); };
       document.getElementById('polTradeMode').onchange=e=>{ calcPolicy.tradeMode=e.target.value; savePol(); renderCalc(); };
       document.getElementById('addCalcRowBtn').onclick=()=>{ calcRows.push({id:uid('c'),symbol:'',buyPrice:100,qty:1000,sellPrice:110}); saveCalc(); renderCalc(); };
-      document.getElementById('formulaBarInput').oninput=e=>{ const k=`${colLbl(activeCell.c)}${activeCell.r+1}`; if(!e.target.value)delete sheetData.cells[k]; else sheetData.cells[k]=e.target.value; saveSheet(); };
-      document.getElementById('formulaBarInput').onblur=renderNotes;
-      document.getElementById('sheetAddRowBtn').onclick=()=>{ sheetData.rows+=5; saveSheet(); renderNotes(); };
-      document.getElementById('sheetAddColBtn').onclick=()=>{ sheetData.cols+=1; saveSheet(); renderNotes(); };
-      document.getElementById('sheetZoomOutBtn').onclick=()=>{ sheetFit=false; sheetZoom=Math.max(0.45, Math.round((sheetZoom-0.15)*100)/100); applySheetZoom(); };
-      document.getElementById('sheetZoomInBtn').onclick=()=>{ sheetFit=false; sheetZoom=Math.min(1.5, Math.round((sheetZoom+0.15)*100)/100); applySheetZoom(); };
-      document.getElementById('sheetFitBtn').onclick=()=>{ sheetFit=!sheetFit; applySheetZoom(); };
-      document.getElementById('sheetExportCsvBtn').onclick=()=>{ const lines=Array.from({length:sheetData.rows},(_,r)=>Array.from({length:sheetData.cols},(_,c)=>`"${evalCell(rawCell(r,c)).replace(/"/g,'""')}"`).join(',')); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download=`notes-${todayISO()}.csv`; a.click(); };
+      document.getElementById('newAppleNoteBtn').onclick = () => {
+        const n = { id: uid('note'), title: '', body: '', updatedAt: Date.now() };
+        appleNotes.unshift(n);
+        activeNoteId = n.id;
+        saveAppleNotes();
+        renderNotes();
+        document.getElementById('appleNoteTitle').focus();
+      };
+      document.getElementById('delAppleNoteBtn').onclick = () => {
+        appleNotes = appleNotes.filter(n => n.id !== activeNoteId);
+        activeNoteId = appleNotes[0]?.id || '';
+        saveAppleNotes();
+        renderNotes();
+        toast('Note deleted');
+      };
+      document.getElementById('appleNoteTitle').oninput = (e) => {
+        const n = appleNotes.find(x => x.id === activeNoteId);
+        if (!n) return;
+        n.title = e.target.value;
+        n.updatedAt = Date.now();
+        saveAppleNotes();
+      };
+      document.getElementById('appleNoteBody').oninput = (e) => {
+        const n = appleNotes.find(x => x.id === activeNoteId);
+        if (!n) return;
+        n.body = e.target.value;
+        n.updatedAt = Date.now();
+        saveAppleNotes();
+      };
       document.getElementById('dailyPrevMonthBtn').onclick = () => { const d = new Date(dailyYear, dailyMonth - 1, 1); dailyYear = d.getFullYear(); dailyMonth = d.getMonth(); renderDaily(); };
       document.getElementById('dailyNextMonthBtn').onclick = () => { const d = new Date(dailyYear, dailyMonth + 1, 1); dailyYear = d.getFullYear(); dailyMonth = d.getMonth(); renderDaily(); };
       document.getElementById('dailyMonthSelect').onchange = (e) => { const [y, m] = e.target.value.split('-').map(Number); if (y && m) { dailyYear = y; dailyMonth = m - 1; renderDaily(); } };
@@ -1100,11 +1267,48 @@
           toast('Month cleared');
         });
       };
-      document.getElementById('sheetClearBtn').onclick=()=>openModal('Clear Sheet?',`<button class="btn-sm btn-danger btn-full" type="submit">Confirm Clear</button>`,()=>{ sheetData.cells={}; saveSheet(); renderNotes(); closeModal(); });
 
       function applyTheme(t){ const d=t==='dark'; document.documentElement.setAttribute('data-theme',d?'dark':'light'); document.getElementById('themeToggleBtn').textContent=d?'☀️':'🌙'; }
       applyTheme(localStorage.getItem(THEME_KEY)||'light');
       document.getElementById('themeToggleBtn').onclick=()=>{ const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; localStorage.setItem(THEME_KEY,n); applyTheme(n); renderHome(); renderAccounts(); renderAssets(); };
+
+      const APP_PIN = '9999';
+      let enteredPin = '';
+      const pinBackdrop = document.getElementById('pinLockBackdrop');
+      const pinError = document.getElementById('pinError');
+      function updatePinDots() {
+        document.querySelectorAll('#pinDots .pin-dot').forEach((d, idx) => d.classList.toggle('filled', idx < enteredPin.length));
+      }
+      function lockApp() {
+        enteredPin = '';
+        updatePinDots();
+        pinError.textContent = '';
+        pinBackdrop.classList.remove('unlocked');
+      }
+      document.querySelectorAll('#pinPad .pin-key').forEach(btn => {
+        btn.onclick = () => {
+          const k = btn.dataset.pin;
+          pinError.textContent = '';
+          if (k === 'clear') { enteredPin = ''; updatePinDots(); return; }
+          if (k === 'back') { enteredPin = enteredPin.slice(0, -1); updatePinDots(); return; }
+          if (enteredPin.length >= 4) return;
+          enteredPin += k;
+          updatePinDots();
+          if (enteredPin.length === 4) {
+            if (enteredPin === APP_PIN) {
+              pinBackdrop.classList.add('unlocked');
+              enteredPin = '';
+              updatePinDots();
+              toast('Unlocked');
+            } else {
+              pinError.textContent = 'Wrong PIN. Try again.';
+              setTimeout(() => { enteredPin = ''; updatePinDots(); }, 350);
+            }
+          }
+        };
+      });
+      const lockBtn = document.getElementById('lockAppBtn');
+      if (lockBtn) lockBtn.onclick = lockApp;
 
       render();
     })();
