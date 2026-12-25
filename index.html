@@ -76,11 +76,30 @@
     .ring-legend { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
     .legend-row, .bd-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; }
     .legend-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; margin-right: 6px; }
-    .table-wrap, .excel-wrap { overflow: auto; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--card); }
-    table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    table.data-table th, table.data-table td { padding: 8px 9px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    table.data-table th { background: var(--card-soft); text-align: left; }
+    .table-wrap, .excel-wrap { overflow-x: auto; overflow-y: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--card); max-width: 100%; }
+    table.data-table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+    table.data-table th, table.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); white-space: nowrap; text-align: right; }
+    table.data-table th:first-child, table.data-table td:first-child { position: sticky; left: 0; z-index: 4; background: var(--card); text-align: left; font-weight: 750; border-right: 1px solid var(--border-strong); }
+    table.data-table th { position: sticky; top: 0; z-index: 5; background: var(--card-soft); text-align: right; font-weight: 800; color: var(--text-muted); border-bottom: 1px solid var(--border-strong); }
+    table.data-table th:first-child { z-index: 6; background: var(--card-soft); text-align: left; }
+    table.data-table tr.active-month-row td { background: var(--indigo-bg); }
+    table.data-table tr.active-month-row td:first-child { background: var(--indigo-bg); }
     .active-month-row { background: var(--indigo-bg); font-weight: 750; }
+    .monthly-card-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .m-summary-card { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 11px; cursor: pointer; display: flex; flex-direction: column; gap: 7px; }
+    .m-summary-card.active-month-card { background: var(--indigo-bg); border-color: var(--indigo); }
+    .m-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+    .m-card-month { font-size: 13px; font-weight: 850; color: var(--text); }
+    .m-card-nw-wrap { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .m-card-nw-lbl { font-size: 10px; font-weight: 750; color: var(--text-dim); }
+    .m-card-nw-val { font-size: 12.5px; font-weight: 850; color: var(--blue); }
+    .m-delta-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
+    .m-delta-up { background: var(--green-bg); color: var(--green-dark); }
+    .m-delta-down { background: var(--red-bg); color: var(--red-dark); }
+    .m-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 8px; }
+    .m-cell { display: flex; flex-direction: column; min-width: 0; }
+    .m-cell-lbl { font-size: 9.5px; font-weight: 750; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.2px; }
+    .m-cell-val { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .input, .select, .calc-input, .calc-symbol-input { width: 100%; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-family: var(--font); }
     .filter-grid, .policy-grid, .calc-total-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .chip { border: 1px solid var(--border); background: var(--card); color: var(--text-muted); border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 750; cursor: pointer; }
@@ -92,7 +111,9 @@
     .calc-symbol-input { background: var(--card-soft); font-weight: 850; letter-spacing: 0.3px; }
     .calc-label { font-size: 9.5px; font-weight: 800; color: var(--text-dim); text-transform: uppercase; display: block; margin-bottom: 3px; }
     .calc-input { font-weight: 750; }
-    .calc-fee-box { width: 100%; border: 1px solid rgba(217, 119, 6, 0.35); background: var(--amber-bg); color: var(--amber-dark); border-radius: 10px; padding: 8px 6px; font-size: 12px; font-weight: 850; text-align: center; }
+    .calc-fee-box { width: 100%; border: 1px solid rgba(217, 119, 6, 0.35); background: var(--amber-bg); color: var(--amber-dark); border-radius: 10px; padding: 8px 6px; font-size: 11.5px; font-weight: 850; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .calc-result-strip > div { min-width: 0; overflow: hidden; }
+    .calc-result-strip strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .calc-del-btn { width: 28px; height: 28px; flex-shrink: 0; border-radius: 8px; border: 1px solid rgba(220,38,38,0.25); background: var(--red-bg); color: var(--red-dark); font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
     .calc-sub-strip { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 800; padding: 2px 2px 4px; flex-wrap: wrap; }
     .breakdown-toggle { width: 100%; border: 1px dashed rgba(13,148,136,0.45); background: var(--teal-bg); color: var(--teal-dark); border-radius: 10px; padding: 7px 10px; font-size: 11.5px; font-weight: 800; display: flex; justify-content: space-between; cursor: pointer; }
@@ -209,12 +230,12 @@
 
       <section class="tab-panel" id="tab-monthly">
         <div class="card">
-          <div class="card-head"><span class="card-title">Month-by-Month Summary</span><span class="badge badge-blue">Tap row</span></div>
-          <div class="table-wrap"><table class="data-table tabular"><thead><tr><th>Month</th><th>Income</th><th>Spent</th><th>Net</th><th>Cash</th></tr></thead><tbody id="monthlySummaryBody"></tbody></table></div>
-        </div>
-        <div class="card">
           <div class="card-head"><div><div class="card-title">Recurring Fixed Bills</div><div class="item-sub tabular" id="billsSummarySub">0 unpaid</div></div><button class="btn-sm btn-primary" id="addBillBtn">+ Bill</button></div>
           <div id="billsList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Month-by-Month Summary</span><span class="badge badge-blue">Newest first</span></div>
+          <div id="monthlySummaryBody" class="monthly-card-list"></div>
         </div>
       </section>
 
@@ -552,16 +573,68 @@
         document.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { state.assets = state.assets.filter(x => x.id !== b.dataset.ds); saveState(); render(); });
       }
 
-      function renderMonthly() {
+function renderMonthly() {
         const mk = toMonthKey(curYear, curMonth), set = new Set([mk, ...state.transactions.map(t=>t.month).filter(Boolean)]);
-        const tb = document.getElementById('monthlySummaryBody');
-        tb.innerHTML = Array.from(set).sort().reverse().map(m => {
-          const [y,mo]=m.split('-'), txs=state.transactions.filter(t=>t.month===m);
-          const inc=txs.filter(t=>t.type==='income').reduce((s,t)=>s+(Number(t.amount)||0),0);
-          const sp=txs.filter(t=>t.type==='expense'||t.type==='bill').reduce((s,t)=>s+(Number(t.amount)||0),0);
-          return `<tr class="${m===mk?'active-month-row':''}" data-pm="${m}" style="cursor:pointer;"><td>${MONTHS_SHORT[(parseInt(mo,10)||1)-1]} ${y.slice(-2)}</td><td class="c-green">${fmtCompact(inc)}</td><td class="c-red">${fmtCompact(sp)}</td><td class="${inc-sp>=0?'c-green':'c-red'}">${fmtCompact(inc-sp)}</td><td>${fmtCompact(totalCash())}</td></tr>`;
+        const monthsAsc = Array.from(set).sort();
+        const assetsTotal = totalAssets();
+        const fmtNum = (n) => `${(Number(n)||0)<0?'-':''}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
+        const fmtSigned = (n) => `${(Number(n)||0)>=0?'+':'-'}${Math.round(Math.abs(Number(n)||0)).toLocaleString('en-US')}`;
+
+        // Show total across all liquid accounts in Banks (matching Accounts tab)
+        const exactAccountsTotal = totalCash();
+        const exactCashOnly = state.accounts.filter(a => String(a.type||'').trim().toLowerCase() === 'cash').reduce((s, a) => s + accountBalance(a.id), 0);
+
+        const monthStats = {};
+        let prevNW = null;
+        for (let i = 0; i < monthsAsc.length; i++) {
+          const m = monthsAsc[i];
+          const txs = state.transactions.filter(t => t.month === m);
+          const inc = txs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount)||0), 0);
+          const sp = txs.filter(t => t.type === 'expense' || t.type === 'bill').reduce((s, t) => s + (Number(t.amount)||0), 0);
+          let adjAccounts = exactAccountsTotal;
+          for (const t of state.transactions) {
+            if (!t.month || t.month <= m) continue;
+            const amt = Number(t.amount) || 0;
+            if (t.type === 'income') adjAccounts -= amt;
+            else if (t.type === 'expense' || t.type === 'bill') adjAccounts += amt;
+          }
+          const nw = adjAccounts + assetsTotal;
+          const delta = prevNW === null ? null : (nw - prevNW);
+          monthStats[m] = { inc, sp, net: inc - sp, banks: adjAccounts, cash: exactCashOnly, assets: assetsTotal, nw, delta };
+          prevNW = nw;
+        }
+
+        const listEl = document.getElementById('monthlySummaryBody');
+        listEl.innerHTML = monthsAsc.slice().reverse().map(m => {
+          const [y, mo] = m.split('-');
+          const st = monthStats[m];
+          let deltaBadge = '';
+          if (st.delta !== null && st.delta !== 0) {
+            const up = st.delta > 0;
+            deltaBadge = `<span class="m-delta-pill tabular ${up?'m-delta-up':'m-delta-down'}">${up?'▲':'▼'} ${fmtSigned(st.delta)}</span>`;
+          } else if (st.delta === 0) {
+            deltaBadge = `<span class="m-delta-pill tabular" style="background:var(--card);color:var(--text-dim);">0</span>`;
+          }
+          return `<div class="m-summary-card ${m===mk?'active-month-card':''}" data-pm="${m}">
+            <div class="m-card-head">
+              <span class="m-card-month">${MONTHS_SHORT[(parseInt(mo,10)||1)-1]} ${y}</span>
+              <div class="m-card-nw-wrap">
+                <span class="m-card-nw-lbl">Net Worth</span>
+                <span class="m-card-nw-val tabular">${fmtNum(st.nw)}</span>
+                ${deltaBadge}
+              </div>
+            </div>
+            <div class="m-card-grid tabular">
+              <div class="m-cell"><span class="m-cell-lbl">Income</span><span class="m-cell-val c-green">${fmtNum(st.inc)}</span></div>
+              <div class="m-cell"><span class="m-cell-lbl">Spent</span><span class="m-cell-val c-red">${fmtNum(st.sp)}</span></div>
+              <div class="m-cell"><span class="m-cell-lbl">Net</span><span class="m-cell-val ${st.net>=0?'c-green':'c-red'}">${fmtNum(st.net)}</span></div>
+              <div class="m-cell"><span class="m-cell-lbl">Banks</span><span class="m-cell-val">${fmtNum(st.banks)}</span></div>
+              <div class="m-cell"><span class="m-cell-lbl">Accounts</span><span class="m-cell-val">${fmtNum(st.banks)}</span></div>
+              <div class="m-cell"><span class="m-cell-lbl">Assets</span><span class="m-cell-val c-purple">${fmtNum(st.assets)}</span></div>
+            </div>
+          </div>`;
         }).join('');
-        tb.querySelectorAll('[data-pm]').forEach(tr => tr.onclick = () => { const [y,m]=tr.dataset.pm.split('-').map(Number); curYear=y; curMonth=m-1; render(); });
+        listEl.querySelectorAll('[data-pm]').forEach(card => card.onclick = () => { const [y,m]=card.dataset.pm.split('-').map(Number); curYear=y; curMonth=m-1; render(); });
         const unpaid = state.bills.filter(b => !b.paidMonths?.[mk]);
         document.getElementById('billsSummarySub').textContent = `${unpaid.length} unpaid · ${fmtPKR(unpaid.reduce((s,b)=>s+(Number(b.amount)||0),0))}`;
         document.getElementById('billsList').innerHTML = state.bills.map(b => {
@@ -708,8 +781,6 @@
         ggEl.style.color = gg>=0?'#34d399':'#f87171';
         document.getElementById('calcGrandFees').textContent = fmtPKRDec(gf);
         document.getElementById('calcGrandCgt').textContent = fmtPKRDec(gc);
-        const gnEl = document.getElementById('calcGrandNet');
-        if (gnEl) { gnEl.textContent = fmtPKRSignedDec(gn); gnEl.style.color = gn>=0?'#34d399':'#f87171'; }
         const netPct = gw>0?((gn/gw)*100):0;
         const pctEl = document.getElementById('calcGrandNetPct');
         pctEl.textContent = `${netPct>=0?'+':''}${netPct.toFixed(2)}%`;
