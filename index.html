@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -234,6 +233,141 @@
     .security-card { width:100%; max-width:360px; background:var(--card); border:1px solid var(--border); border-radius:22px; padding:26px; box-shadow:var(--shadow-md); text-align:center; }
     .security-card input { text-align:center; font-size:24px; letter-spacing:12px; margin:18px 0 10px; }
     .security-error { color:var(--red); font-size:12px; min-height:18px; }
+
+    /* iPhone Safari responsive polish — visual-only overrides */
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-width: 0;
+      overflow-x: clip;
+    }
+    .app-header, .app-main, .tab-panel, .card, .item-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+    /* Keep the brand and all header actions inside the iPhone viewport. */
+    .header-top {
+      width: 100%;
+      min-width: 0;
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+    .header-top > .brand {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+    .header-top > div:last-child {
+      width: 100%;
+      min-width: 0;
+      display: flex !important;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 6px !important;
+    }
+    .header-top > div:last-child > button {
+      flex: 0 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+    #headerNetWorth {
+      flex: 0 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .month-bar {
+      width: 100%;
+      min-width: 0;
+    }
+    .month-label {
+      min-width: 0;
+      text-align: center;
+      font-size: clamp(14px, 4vw, 18px);
+    }
+
+    /* Larger, clearer bottom navigation icons while retaining all 8 tabs. */
+    .bottom-nav {
+      width: 100%;
+      max-width: 460px;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      overflow-x: hidden;
+      padding-left: 2px;
+      padding-right: 2px;
+    }
+    .nav-btn {
+      min-width: 0;
+      width: 100%;
+      padding: 7px 0 6px;
+      gap: 3px;
+      font-size: 9px;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .nav-btn span:first-child {
+      display: block;
+      font-size: 19px;
+      line-height: 1.15;
+    }
+    .nav-btn span:last-child {
+      display: block;
+      font-size: 9px;
+      letter-spacing: -0.15px;
+    }
+
+    /* Daily rows: more room for the expense name, compact amount and bank selector. */
+    .daily-simple-row {
+      width: 100%;
+      min-width: 0;
+      grid-template-columns: 54px minmax(0, 1.7fr) minmax(58px, .72fr) minmax(76px, .9fr);
+      gap: 5px;
+    }
+    .daily-date-tag {
+      min-width: 0;
+      padding: 8px 2px;
+      font-size: 10.5px;
+    }
+    .daily-row-inp {
+      min-width: 0;
+      width: 100%;
+      padding: 9px 7px;
+      font-size: 13px;
+    }
+    .daily-row-inp[type="text"] {
+      text-align: left;
+    }
+    .daily-row-amt {
+      padding-left: 4px;
+      padding-right: 6px;
+      font-size: 12px;
+    }
+    .daily-simple-row select.daily-row-inp {
+      padding-left: 5px;
+      padding-right: 3px;
+      font-size: 11px;
+    }
+
+    @media (max-width: 380px) {
+      .header-top > div:last-child > button {
+        font-size: 10px;
+        padding-left: 6px;
+        padding-right: 6px;
+      }
+      .nav-btn span:first-child { font-size: 18px; }
+      .nav-btn span:last-child { font-size: 8px; }
+      .daily-simple-row {
+        grid-template-columns: 48px minmax(0, 1.55fr) minmax(52px, .68fr) minmax(68px, .82fr);
+        gap: 4px;
+      }
+      .daily-row-inp { padding-left: 5px; padding-right: 5px; }
+      .daily-simple-row select.daily-row-inp { font-size: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -495,7 +629,7 @@
       };
       document.getElementById('unlockBtn').addEventListener('click', unlock);
       passInput.addEventListener('input', () => {
-        passInput.value = passInput.value.replace(/\\D/g, '').slice(0, 4);
+        passInput.value = passInput.value.replace(/\D/g, '').slice(0, 4);
         if (passInput.value.length === 4) unlock();
       });
       passInput.addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
@@ -1525,5 +1659,4 @@
   </script>
 </body>
 </html>
-
-```
+```[cite: 29]
